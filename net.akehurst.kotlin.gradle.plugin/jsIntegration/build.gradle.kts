@@ -63,9 +63,10 @@ gradlePlugin {
 }
 
 fun getProjectProperty(s: String) = project.findProperty(s) as String?
-val sonatype_pwd =  getProjectProperty("SONATYPE_PASSWORD")
-    ?: error("Must set project property with Sonatype Password (-P SONATYPE_PASSWORD=<...> or set in ~/.gradle/gradle.properties)")
-project.ext.set("signing.password", sonatype_pwd)
+// Credentials are only needed to sign and publish, so they are checked by the tasks that use them,
+// not when the build is configured. This lets `build` run without any credentials (for example in CI).
+val sonatype_pwd = getProjectProperty("SONATYPE_PASSWORD")
+if (sonatype_pwd != null) project.ext.set("signing.password", sonatype_pwd)
 
 configure<PublishingExtension> {
     repositories {

@@ -84,9 +84,10 @@ gradlePlugin {
 }
 
 fun getProjectProperty(s: String) = project.findProperty(s) as String?
-val sonatype_pwd =  getProjectProperty("SONATYPE_PASSWORD")
-    ?: error("Must set project property with Sonatype Password (-P SONATYPE_PASSWORD=<...> or set in ~/.gradle/gradle.properties)")
-project.ext.set("signing.password", sonatype_pwd)
+// Credentials are only needed to sign and publish, so they are checked by the tasks that use them,
+// not when the build is configured. This lets `build` run without any credentials (for example in CI).
+val sonatype_pwd = getProjectProperty("SONATYPE_PASSWORD")
+if (sonatype_pwd != null) project.ext.set("signing.password", sonatype_pwd)
 
 configure<PublishingExtension> {
     repositories {
@@ -95,7 +96,6 @@ configure<PublishingExtension> {
             setUrl("https://oss.sonatype.org/service/local/staging/deploy/maven2/")
             credentials {
                 username = getProjectProperty("SONATYPE_USERNAME")
-                    ?: error("Must set project property with Sonatype Username (-P SONATYPE_USERNAME=<...> or set in ~/.gradle/gradle.properties)")
                 password = sonatype_pwd
             }
         }
@@ -130,6 +130,13 @@ configure<PublishingExtension> {
                 url.set("https://github.com/dhakehurst/kotlin.gradle.plugin.exportPublic")
             }
         }
+    }
+}
+
+val sonatypeCredentialsSet = getProjectProperty("SONATYPE_USERNAME") != null && sonatype_pwd != null
+tasks.withType<PublishToMavenRepository>().matching { it.repository.name == "sonatype" }.configureEach {
+    doFirst {
+        check(sonatypeCredentialsSet) { "Must set project properties SONATYPE_USERNAME and SONATYPE_PASSWORD (-P SONATYPE_USERNAME=<...> -P SONATYPE_PASSWORD=<...> or set in ~/.gradle/gradle.properties)" }
     }
 }
 
