@@ -16,6 +16,7 @@ import org.jetbrains.kotlin.ir.backend.js.utils.isJsExport
 import org.jetbrains.kotlin.ir.backend.js.utils.realOverrideTarget
 import org.jetbrains.kotlin.ir.builders.irAnnotation
 import org.jetbrains.kotlin.ir.declarations.*
+import org.jetbrains.kotlin.ir.expressions.IrConst
 import org.jetbrains.kotlin.ir.symbols.IrClassSymbol
 import org.jetbrains.kotlin.ir.types.*
 import org.jetbrains.kotlin.ir.util.*
@@ -35,6 +36,8 @@ class ExportPublicIrGenerationExtension(
         //val javaPackageFqn = FqName.fromSegments(listOf("java"))
         val kotlinCollectionsPackageFqn = FqName.fromSegments(listOf("kotlin", "collections"))
         val kotlinReflectPackageFqn = FqName.fromSegments(listOf("kotlin", "reflect"))
+        val deprecatedFqName = FqName("kotlin.Deprecated")
+        val jsNameFqName = FqName("kotlin.js.JsName")
     }
 
     private val exportPatternsRegex = exportPatterns.mapNotNull {
@@ -104,6 +107,10 @@ class ExportPublicIrGenerationExtension(
                         checkIfLog(
                             { declaration.isPublic.not() },
                             { "$msg it is not a public class" }) -> super.visitClass(declaration)
+
+                        checkIfInfo(
+                            { declaration.isDeprecated },
+                            { "$msg it is deprecated" }) -> super.visitClass(declaration)
                         //checkIfLog({ declaration.isTopLevel.not() }, { "$msg it is not a top-level class" }) -> super.visitClass(declaration)
                         checkIfInfo(
                             { declaration.isJsExport() },
@@ -184,6 +191,10 @@ class ExportPublicIrGenerationExtension(
                             { declaration.isPublic.not() },
                             { "$msg it is not a public function" }) -> super.visitFunction(declaration)
 
+                        checkIfInfo(
+                            { declaration.isDeprecated },
+                            { "$msg it is deprecated" }) -> super.visitFunction(declaration)
+
                         checkIfLog(
                             { declaration.isTopLevel.not() },
                             { "$msg it is not a top-level function" }) -> super.visitFunction(declaration)
@@ -260,6 +271,10 @@ class ExportPublicIrGenerationExtension(
                         checkIfLog(
                             { declaration.isPublic.not() },
                             { "$msg not a public property" }) -> super.visitProperty(declaration)
+
+                        checkIfInfo(
+                            { declaration.isDeprecated },
+                            { "$msg deprecated" }) -> super.visitProperty(declaration)
 
                         checkIfLog(
                             { declaration.isTopLevel.not() },
@@ -345,6 +360,12 @@ class ExportPublicIrGenerationExtension(
         }
 
     private val IrDeclarationWithVisibility.isPublic: Boolean get() = this.visibility == DescriptorVisibilities.PUBLIC
+
+    /**
+     * Deprecated declarations are not exported: JS has no deprecation warnings, and a deprecated forwarder
+     * left for Kotlin callers would otherwise clash in JS with the declaration that replaces it.
+     */
+    private val IrAnnotationContainer.isDeprecated: Boolean get() = this.hasAnnotation(deprecatedFqName)
     private val IrFunction.isExportable: Boolean
         get() = try {
             when {
@@ -474,8 +495,16 @@ class ExportPublicIrGenerationExtension(
         get() = this.functions
             .filter { it.isPublic }
             .filter { it.realOverrideTarget.parentAsClass.typeWith().isBuiltInExportable.not() }
-            .groupBy { it.name }
+            .groupBy { it.jsNameOrName } // overloads with different @JsName names do not clash in JS
             .filter { it.value.size != 1 }.values.flatten()
+
+    /** the name a function has in JS: its @JsName if it has one, else its Kotlin name */
+    private val IrFunction.jsNameOrName: String
+        get() {
+            val jsName = this.getAnnotation(jsNameFqName)
+            val value = (jsName?.arguments?.getOrNull(0) as? IrConst)?.value as? String
+            return value ?: this.name.asString()
+        }
 
 
     private val IrType.isBuiltInExportable: Boolean
