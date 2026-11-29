@@ -24,6 +24,10 @@ println("===============================================")
 // Build scripts may not add their own: the build fails if one does.
 pluginManagement {
     repositories {
+        // Maven Central first: most plug-ins used here (Kotlin, Dokka, buildconfig) are published
+        // there, and the Plugin Portal's copies of their marker POMs differ from Central's, which
+        // would not match the checksums in gradle/verification-metadata.xml.
+        mavenCentral()
         gradlePluginPortal()
     }
 }
