@@ -44,3 +44,26 @@ repositories {
     ...
 }
 ```
+
+## Building
+
+The Gradle build is in `net.akehurst.kotlin.gradle.plugin/` and needs JDK 17.
+
+Dependencies are pinned and verified:
+
+- Versions are in `gradle/libs.versions.toml`.
+- The exact resolved versions, including transitive ones, are in the committed `*gradle.lockfile` files.
+- The SHA-256 checksum of every downloaded artefact, and the PGP key of each publisher that signs, are in
+  `gradle/verification-metadata.xml` and `gradle/verification-keyring.keys`. The build fails if an
+  artefact does not match.
+
+After changing a version in the catalogue, update the lock files and the verification data in the same change:
+
+```
+./gradlew --refresh-dependencies --write-verification-metadata sha256 resolveAndLockAll --write-locks build publishToMavenLocal dokkaGenerate
+./gradlew --write-verification-metadata sha256,pgp --export-keys build publishToMavenLocal dokkaGenerate
+```
+
+Check the diff of both files before committing. Never update them only to make an unexplained
+verification failure go away. Delete `gradle/verification-keyring.gpg` if Gradle creates it; only the
+`.keys` file is committed.

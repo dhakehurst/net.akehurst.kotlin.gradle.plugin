@@ -10,6 +10,13 @@ import java.time.Instant
 import java.time.format.DateTimeFormatter
 import java.time.ZoneId
 
+// Lock the plug-in classpath of this build script too (buildscript-gradle.lockfile).
+buildscript {
+    configurations.classpath {
+        resolutionStrategy.activateDependencyLocking()
+    }
+}
+
 plugins {
     alias(libs.plugins.kotlin.jvm) apply true
     alias(libs.plugins.dokka) apply true
@@ -17,7 +24,7 @@ plugins {
     `java-gradle-plugin`
     `maven-publish`
     signing
-    id("com.gradle.plugin-publish") version "1.3.0"
+    alias(libs.plugins.plugin.publish)
     alias(libs.plugins.kotlin.kapt) apply true
 }
 
@@ -34,8 +41,8 @@ java {
 dependencies {
     compileOnly("org.jetbrains.kotlin:kotlin-compiler-embeddable")
     implementation(kotlin("gradle-plugin-api"))
-    compileOnly("com.google.auto.service:auto-service:1.1.1")
-    kapt("com.google.auto.service:auto-service:1.1.1")
+    compileOnly(libs.auto.service)
+    kapt(libs.auto.service)
     "implementation"(kotlin("test-junit"))
 }
 

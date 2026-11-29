@@ -15,6 +15,13 @@
  */
 
 
+// Lock the plug-in classpath of this build script too (buildscript-gradle.lockfile).
+buildscript {
+    configurations.classpath {
+        resolutionStrategy.activateDependencyLocking()
+    }
+}
+
 plugins {
     alias(libs.plugins.kotlin.jvm) apply false
     alias(libs.plugins.dokka) apply false
@@ -26,8 +33,22 @@ plugins {
 allprojects {
     fun getProjectProperty(s: String) = project.findProperty(s) as String?
 
-    repositories {
-        mavenCentral()
+    // Every resolved configuration is locked; the lock files (gradle.lockfile) are committed, so
+    // the exact versions, including transitive ones, are in the repository and can be scanned
+    // (DEP-02, DEP-05 / KMP-05). After changing a version in gradle/libs.versions.toml, run
+    // `./gradlew resolveAndLockAll --write-locks` and commit the changed lock files.
+    dependencyLocking {
+        lockAllConfigurations()
+    }
+    tasks.register("resolveAndLockAll") {
+        description = "Resolves every resolvable configuration, so that --write-locks updates all lock files."
+        notCompatibleWithConfigurationCache("Resolves configurations at execution time")
+        doFirst {
+            require(gradle.startParameter.isWriteDependencyLocks) { "Run with --write-locks" }
+        }
+        doLast {
+            configurations.filter { it.isCanBeResolved }.forEach { it.resolve() }
+        }
     }
 
     group = rootProject.name

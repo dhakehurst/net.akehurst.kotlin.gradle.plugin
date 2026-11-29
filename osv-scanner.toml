@@ -1,0 +1,7 @@
+# Recorded assessments for OSV findings that do not affect these plug-ins (DEP-05).
+# Each entry needs the vulnerability id, a reason and a review date, for example:
+#
+# [[IgnoredVulns]]
+# id = "GHSA-xxxx-xxxx-xxxx"
+# ignoreUntil = 2027-03-01
+# reason = "Only in the Dokka documentation tool's classpath; not in the published plug-ins."

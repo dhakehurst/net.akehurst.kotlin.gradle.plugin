@@ -20,9 +20,17 @@ println("Gradle: ${GradleVersion.current()}")
 println("JVM: ${Jvm.current()} '${Jvm.current().javaHome}'")
 println("===============================================")
 
+// Repositories are declared only here (Secure Development Requirements, DEP-01 / KMP-03).
+// Build scripts may not add their own: the build fails if one does.
 pluginManagement {
     repositories {
         gradlePluginPortal()
+    }
+}
+dependencyResolutionManagement {
+    repositoriesMode.set(RepositoriesMode.FAIL_ON_PROJECT_REPOS)
+    repositories {
+        mavenCentral()
     }
 }
 

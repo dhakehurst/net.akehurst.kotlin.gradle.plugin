@@ -2,6 +2,13 @@ import java.time.Instant
 import java.time.format.DateTimeFormatter
 import java.time.ZoneId
 
+// Lock the plug-in classpath of this build script too (buildscript-gradle.lockfile).
+buildscript {
+    configurations.classpath {
+        resolutionStrategy.activateDependencyLocking()
+    }
+}
+
 plugins {
     alias(libs.plugins.kotlin.jvm) apply true
     alias(libs.plugins.dokka) apply true
