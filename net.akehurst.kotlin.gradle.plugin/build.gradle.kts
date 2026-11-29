@@ -39,6 +39,8 @@ allprojects {
     // `./gradlew resolveAndLockAll --write-locks` and commit the changed lock files.
     dependencyLocking {
         lockAllConfigurations()
+        // A configuration with no lock state fails instead of resolving unlocked.
+        lockMode.set(LockMode.STRICT)
     }
     tasks.register("resolveAndLockAll") {
         description = "Resolves every resolvable configuration, so that --write-locks updates all lock files."

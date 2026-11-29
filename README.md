@@ -62,8 +62,13 @@ After changing a version in the catalogue, update the lock files and the verific
 ```
 ./gradlew --refresh-dependencies --write-verification-metadata sha256 resolveAndLockAll --write-locks build publishToMavenLocal dokkaGenerate
 ./gradlew --write-verification-metadata sha256,pgp --export-keys build publishToMavenLocal dokkaGenerate
+python3 gradle/scripts/pin-trusted-keys.py
 ```
 
+The last step narrows each trusted PGP key to the exact component versions in the file. Without it,
+Gradle trusts a key for a whole group, and a new version from that group would be accepted without a
+recorded checksum.
+
 Check the diff of both files before committing. Never update them only to make an unexplained
-verification failure go away. Delete `gradle/verification-keyring.gpg` if Gradle creates it; only the
-`.keys` file is committed.
+verification failure go away. Gradle also creates `gradle/verification-keyring.gpg`; it is ignored, and only the `.keys` file
+is committed. The build never contacts a key server (`key-servers enabled="false"`).
