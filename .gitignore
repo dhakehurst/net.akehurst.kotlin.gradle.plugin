@@ -27,3 +27,7 @@ out/
 
 # virtual machine crash logs, see http://www.java.com/en/download/help/error_hotspot.xml
 hs_err_pid*
+
+# Gradle output: dependency-verification reports, and the binary keyring (only the .keys file is committed)
+build/
+net.akehurst.kotlin.gradle.plugin/gradle/verification-keyring.gpg

@@ -2,6 +2,13 @@ import java.time.Instant
 import java.time.format.DateTimeFormatter
 import java.time.ZoneId
 
+// Lock the plug-in classpath of this build script too (buildscript-gradle.lockfile).
+buildscript {
+    configurations.classpath {
+        resolutionStrategy.activateDependencyLocking()
+    }
+}
+
 plugins {
     alias(libs.plugins.kotlin.jvm) apply true
     alias(libs.plugins.dokka) apply true
@@ -9,7 +16,7 @@ plugins {
     `java-gradle-plugin`
     `maven-publish`
     signing
-    id("com.gradle.plugin-publish") version "1.1.0"
+    alias(libs.plugins.plugin.publish)
 }
 
 val kotlin_languageVersion = org.jetbrains.kotlin.gradle.dsl.KotlinVersion.KOTLIN_2_4
@@ -64,8 +71,8 @@ gradlePlugin {
 }
 
 fun getProjectProperty(s: String) = project.findProperty(s) as String?
-// Credentials are only needed to sign and publish, so they are checked by the tasks that use them,
-// not when the build is configured. This lets `build` run without any credentials (for example in CI).
+// SONATYPE_PASSWORD is used as the signing passphrase. It is not required when the build is configured,
+// so `build` runs without any credentials (for example in CI).
 val sonatype_pwd = getProjectProperty("SONATYPE_PASSWORD")
 if (sonatype_pwd != null) project.ext.set("signing.password", sonatype_pwd)
 

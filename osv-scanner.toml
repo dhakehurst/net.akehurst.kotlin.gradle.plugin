@@ -1,0 +1,102 @@
+# Recorded assessments for OSV findings that do not affect these plug-ins (DEP-05).
+# Each entry has the vulnerability id and the reason. There is no expiry date: an assessment is
+# checked again when the dependency is updated, when the advisory changes, or when the plug-ins
+# start to use the affected code. For example:
+#
+# [[IgnoredVulns]]
+# id = "GHSA-xxxx-xxxx-xxxx"
+# reason = "Only in the Dokka documentation tool's classpath; not in the published plug-ins."
+
+[[IgnoredVulns]]
+id = "GHSA-72hv-8253-57qq"
+reason = "jackson-core 2.15.3, only in the Dokka plug-in and its HTML generator (build-time documentation). It reads only Dokka's own configuration from this build; no untrusted JSON. Not in the published plug-ins."
+
+[[IgnoredVulns]]
+id = "GHSA-7hhh-6rmp-j9qf"
+reason = "jackson-core 2.15.3, only in the Dokka plug-in and its HTML generator (build-time documentation). It reads only Dokka's own configuration from this build; no untrusted JSON. Not in the published plug-ins."
+
+[[IgnoredVulns]]
+id = "GHSA-r7wm-3cxj-wff9"
+reason = "jackson-core 2.15.3, only in the Dokka plug-in and its HTML generator (build-time documentation). It reads only Dokka's own configuration from this build; no untrusted JSON. Not in the published plug-ins."
+
+
+[[IgnoredVulns]]
+id = "GHSA-3pjw-73gf-8qr5"
+reason = "jackson-databind 2.15.3, only in the Dokka plug-in and its HTML generator (build-time documentation). It reads only Dokka's own configuration from this build; no untrusted JSON. Not in the published plug-ins."
+
+[[IgnoredVulns]]
+id = "GHSA-5gvw-p9qm-jgwh"
+reason = "jackson-databind 2.15.3, only in the Dokka plug-in and its HTML generator (build-time documentation). It reads only Dokka's own configuration from this build; no untrusted JSON. Not in the published plug-ins."
+
+[[IgnoredVulns]]
+id = "GHSA-5jmj-h7xm-6q6v"
+reason = "jackson-databind 2.15.3, only in the Dokka plug-in and its HTML generator (build-time documentation). It reads only Dokka's own configuration from this build; no untrusted JSON. Not in the published plug-ins."
+
+[[IgnoredVulns]]
+id = "GHSA-cxp5-3px4-pw24"
+reason = "jackson-databind 2.15.3, only in the Dokka plug-in and its HTML generator (build-time documentation). It reads only Dokka's own configuration from this build; no untrusted JSON. Not in the published plug-ins."
+
+[[IgnoredVulns]]
+id = "GHSA-gx83-3vf8-gh7j"
+reason = "jackson-databind 2.15.3, only in the Dokka plug-in and its HTML generator (build-time documentation). It reads only Dokka's own configuration from this build; no untrusted JSON. Not in the published plug-ins."
+
+[[IgnoredVulns]]
+id = "GHSA-hgj6-7826-r7m5"
+reason = "jackson-databind 2.15.3, only in the Dokka plug-in and its HTML generator (build-time documentation). It reads only Dokka's own configuration from this build; no untrusted JSON. Not in the published plug-ins."
+
+[[IgnoredVulns]]
+id = "GHSA-j3rv-43j4-c7qm"
+reason = "jackson-databind 2.15.3, only in the Dokka plug-in and its HTML generator (build-time documentation). It reads only Dokka's own configuration from this build; no untrusted JSON. Not in the published plug-ins."
+
+[[IgnoredVulns]]
+id = "GHSA-q4xh-88c3-wmh7"
+reason = "jackson-databind 2.15.3, only in the Dokka plug-in and its HTML generator (build-time documentation). It reads only Dokka's own configuration from this build; no untrusted JSON. Not in the published plug-ins."
+
+[[IgnoredVulns]]
+id = "GHSA-rmj7-2vxq-3g9f"
+reason = "jackson-databind 2.15.3, only in the Dokka plug-in and its HTML generator (build-time documentation). It reads only Dokka's own configuration from this build; no untrusted JSON. Not in the published plug-ins."
+
+[[IgnoredVulns]]
+id = "GHSA-vvgp-rfg2-7rr6"
+reason = "jackson-databind 2.15.3, only in the Dokka plug-in and its HTML generator (build-time documentation). It reads only Dokka's own configuration from this build; no untrusted JSON. Not in the published plug-ins."
+
+[[IgnoredVulns]]
+id = "GHSA-wjgm-6hv5-3cvf"
+reason = "jackson-databind 2.15.3, only in the Dokka plug-in and its HTML generator (build-time documentation). It reads only Dokka's own configuration from this build; no untrusted JSON. Not in the published plug-ins."
+
+[[IgnoredVulns]]
+id = "GHSA-wv8q-qhhj-9h54"
+reason = "jackson-databind 2.15.3, only in the Dokka plug-in and its HTML generator (build-time documentation). It reads only Dokka's own configuration from this build; no untrusted JSON. Not in the published plug-ins."
+
+
+[[IgnoredVulns]]
+id = "GHSA-27j2-h3m2-8237"
+reason = "freemarker 2.3.32, only in Dokka's HTML generator (build-time documentation). Templates and locale come from Dokka itself, not from untrusted input. Not in the published plug-ins."
+
+
+[[IgnoredVulns]]
+id = "GHSA-65r4-943x-97jj"
+reason = "jsoup 1.16.1, only in Dokka's HTML generator (build-time documentation). It processes only this repository's own sources and docs; no remote XML and no custom Safelist. Not in the published plug-ins."
+
+[[IgnoredVulns]]
+id = "GHSA-pmhh-3w7g-xqp8"
+reason = "jsoup 1.16.1, only in Dokka's HTML generator (build-time documentation). It processes only this repository's own sources and docs; no remote XML and no custom Safelist. Not in the published plug-ins."
+
+
+[[IgnoredVulns]]
+id = "GHSA-xxph-c9ww-hj94"
+reason = "guava 32.0.1-jre, only in auto-service's annotation processor (compileOnly and kapt). No Java deserialization of untrusted data. Not in the published plug-ins."
+
+
+[[IgnoredVulns]]
+id = "GHSA-9pwp-9qqc-pr26"
+reason = "bcprov 1.84, only in kotlinBouncyCastleConfiguration, which the Kotlin Gradle plug-in uses for its optional PGP helper tasks (generatePgpKeys, signing checks). This build does not run them; it signs with the gpg command. Not in the published plug-ins."
+
+[[IgnoredVulns]]
+id = "GHSA-qp49-qgx5-5m26"
+reason = "bcprov 1.84, only in kotlinBouncyCastleConfiguration, which the Kotlin Gradle plug-in uses for its optional PGP helper tasks (generatePgpKeys, signing checks). This build does not run them; it signs with the gpg command. Not in the published plug-ins."
+
+
+[[IgnoredVulns]]
+id = "GHSA-r937-wjx7-w2jp"
+reason = "kotlin-gradle-plugin 2.4.10: unsafe deserialization of build cache metadata, needs local access with high privileges (CVSS AV:L/PR:H). Only in this build and in jsIntegration's compileClasspath (compileOnly since 212833e), so the published plug-ins do not carry it: a user's build runs jsIntegration on its own Kotlin Gradle plug-in. Fixed in Kotlin 2.4.20 (2.4.20 and 2.4.21 are released); this repository stays on 2.4.10 for now and takes the fix with its next Kotlin upgrade."

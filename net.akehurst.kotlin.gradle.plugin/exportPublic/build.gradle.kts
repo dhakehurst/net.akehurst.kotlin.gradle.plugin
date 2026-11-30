@@ -10,6 +10,13 @@ import java.time.Instant
 import java.time.format.DateTimeFormatter
 import java.time.ZoneId
 
+// Lock the plug-in classpath of this build script too (buildscript-gradle.lockfile).
+buildscript {
+    configurations.classpath {
+        resolutionStrategy.activateDependencyLocking()
+    }
+}
+
 plugins {
     alias(libs.plugins.kotlin.jvm) apply true
     alias(libs.plugins.dokka) apply true
@@ -17,7 +24,7 @@ plugins {
     `java-gradle-plugin`
     `maven-publish`
     signing
-    id("com.gradle.plugin-publish") version "1.3.0"
+    alias(libs.plugins.plugin.publish)
     alias(libs.plugins.kotlin.kapt) apply true
 }
 
@@ -34,8 +41,8 @@ java {
 dependencies {
     compileOnly("org.jetbrains.kotlin:kotlin-compiler-embeddable")
     implementation(kotlin("gradle-plugin-api"))
-    compileOnly("com.google.auto.service:auto-service:1.1.1")
-    kapt("com.google.auto.service:auto-service:1.1.1")
+    compileOnly(libs.auto.service)
+    kapt(libs.auto.service)
     "implementation"(kotlin("test-junit"))
 }
 
@@ -84,8 +91,9 @@ gradlePlugin {
 }
 
 fun getProjectProperty(s: String) = project.findProperty(s) as String?
-// Credentials are only needed to sign and publish, so they are checked by the tasks that use them,
-// not when the build is configured. This lets `build` run without any credentials (for example in CI).
+// Credentials are only needed to sign and publish. They are not required when the build is configured,
+// so `build` runs without any (for example in CI). Publishing to the sonatype repository without
+// SONATYPE_USERNAME / SONATYPE_PASSWORD fails at that task, because its credentials have no value.
 val sonatype_pwd = getProjectProperty("SONATYPE_PASSWORD")
 if (sonatype_pwd != null) project.ext.set("signing.password", sonatype_pwd)
 
@@ -130,13 +138,6 @@ configure<PublishingExtension> {
                 url.set("https://github.com/dhakehurst/kotlin.gradle.plugin.exportPublic")
             }
         }
-    }
-}
-
-val sonatypeCredentialsSet = getProjectProperty("SONATYPE_USERNAME") != null && sonatype_pwd != null
-tasks.withType<PublishToMavenRepository>().matching { it.repository.name == "sonatype" }.configureEach {
-    doFirst {
-        check(sonatypeCredentialsSet) { "Must set project properties SONATYPE_USERNAME and SONATYPE_PASSWORD (-P SONATYPE_USERNAME=<...> -P SONATYPE_PASSWORD=<...> or set in ~/.gradle/gradle.properties)" }
     }
 }
 

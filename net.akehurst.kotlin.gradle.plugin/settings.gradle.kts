@@ -20,9 +20,21 @@ println("Gradle: ${GradleVersion.current()}")
 println("JVM: ${Jvm.current()} '${Jvm.current().javaHome}'")
 println("===============================================")
 
+// Repositories are declared only here (Secure Development Requirements, DEP-01 / KMP-03).
+// Build scripts may not add their own: the build fails if one does.
 pluginManagement {
     repositories {
+        // Maven Central first: most plug-ins used here (Kotlin, Dokka, buildconfig) are published
+        // there, and the Plugin Portal's copies of their marker POMs differ from Central's, which
+        // would not match the checksums in gradle/verification-metadata.xml.
+        mavenCentral()
         gradlePluginPortal()
+    }
+}
+dependencyResolutionManagement {
+    repositoriesMode.set(RepositoriesMode.FAIL_ON_PROJECT_REPOS)
+    repositories {
+        mavenCentral()
     }
 }
 
