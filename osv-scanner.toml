@@ -99,4 +99,4 @@ reason = "bcprov 1.84, only in kotlinBouncyCastleConfiguration, which the Kotlin
 
 [[IgnoredVulns]]
 id = "GHSA-r937-wjx7-w2jp"
-reason = "kotlin-gradle-plugin 2.4.10: unsafe deserialization of build cache metadata, needs local access with high privileges (CVSS AV:L/PR:H). jsIntegration depends on it, but a user's build uses its own Kotlin Gradle plug-in. Fixed in Kotlin 2.4.20; check again when this repository moves to it."
+reason = "kotlin-gradle-plugin 2.4.10: unsafe deserialization of build cache metadata, needs local access with high privileges (CVSS AV:L/PR:H). Only in this build and in jsIntegration's compileClasspath (compileOnly since 212833e), so the published plug-ins do not carry it: a user's build runs jsIntegration on its own Kotlin Gradle plug-in. Fixed in Kotlin 2.4.20 (2.4.20 and 2.4.21 are released); this repository stays on 2.4.10 for now and takes the fix with its next Kotlin upgrade."
