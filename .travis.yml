@@ -1,8 +1,0 @@
-language: java
-
-before_install:
-  - cd exportPublic
-  - chmod +x gradlew
-
-script: ./gradlew clean build
-

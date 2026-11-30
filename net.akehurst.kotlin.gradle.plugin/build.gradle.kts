@@ -64,4 +64,12 @@ subprojects {
 
     apply(plugin = "maven-publish")
 
+    // Every jar (classes, sources, javadoc) carries the licence and notice files (DEP-08).
+    tasks.withType<Jar>().configureEach {
+        from(rootProject.layout.projectDirectory.dir("..")) {
+            include("LICENSE.txt", "NOTICE.txt")
+            into("META-INF")
+        }
+    }
+
 }
