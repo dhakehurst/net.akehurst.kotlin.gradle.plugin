@@ -133,7 +133,8 @@ open class JsIntegrationGradlePlugin : Plugin<ProjectInternal> {
                     exec.group = "nodejs"
                     //exec.dependsOn(NodeJsSetupTask.NAME, YarnSetupTask.NAME)
                     exec.workingDir = nodeSrcDirProd
-                    val args = listOf(yarn, "add", "all", "--outputPath=${nodeOutDirProd}")
+                    // was 'yarn add all --outputPath=…', which adds an npm package named "all"; yarn has no --outputPath
+                    val args = listOf(yarn, "install")
                     exec.commandLine(args)
                 }
 
@@ -165,7 +166,8 @@ open class JsIntegrationGradlePlugin : Plugin<ProjectInternal> {
                     exec.group = "nodejs"
                     //exec.dependsOn(NodeJsSetupTask.NAME, YarnSetupTask.NAME)
                     exec.workingDir = nodeSrcDirDev
-                    val args = listOf(yarn, "add", "all", "--outputPath=${nodeOutDirDev}")
+                    // was 'yarn add all --outputPath=…', which adds an npm package named "all"; yarn has no --outputPath
+                    val args = listOf(yarn, "install")
                     exec.commandLine(args)
                 }
 
