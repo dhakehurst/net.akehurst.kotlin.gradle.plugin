@@ -93,18 +93,21 @@ open class JsIntegrationGradlePlugin : Plugin<ProjectInternal> {
         project.pluginManager.apply(BasePlugin::class.java)
 
         val ext = project.extensions.create<JsIntegrationGradlePluginExtension>(JsIntegrationGradlePluginExtension.NAME, JsIntegrationGradlePluginExtension::class.java, project)
-        val jsTargetName = ext.jsTargetName.get()
-
-        val nodeKotlinConfig = project.configurations.create(ext.nodeModuleConfigurationName.get()) {
-            //it.extendsFrom(project.configurations.getByName("${jsTargetName}MainImplementation"))
-            it.attributes {
+        fun nodeModuleConfiguration(name: String) = project.configurations.maybeCreate(name).also { cnf ->
+            cnf.attributes {
                 it.attribute(KotlinPlatformType.attribute, KotlinPlatformType.js)
                 it.attribute(Usage.USAGE_ATTRIBUTE, project.objects.named(Usage::class.java, KotlinUsages.KOTLIN_RUNTIME))
                 it.attribute(KotlinJsCompilerAttribute.jsCompilerAttribute, KotlinJsCompilerAttribute.ir)
             }
         }
+        // created now with the default name, so the build script can add dependencies to it
+        nodeModuleConfiguration(ext.nodeModuleConfigurationName.get())
 
         project.gradle.projectsEvaluated {
+            // read the extension only now, after the build script has set its values
+            val jsTargetName = ext.jsTargetName.get()
+            val nodeKotlinConfig = nodeModuleConfiguration(ext.nodeModuleConfigurationName.get())
+
             val prodCommands = ext.productionCommand.get().entries.associate { (k, v) -> Pair(k, v.split(Regex("\\s+")).toTypedArray()) }
             val devCommands = ext.developmentCommand.get().entries.associate { (k, v) -> Pair(k, v.split(Regex("\\s+")).toTypedArray()) }
 
@@ -113,9 +116,10 @@ open class JsIntegrationGradlePlugin : Plugin<ProjectInternal> {
             val yarn = kotlinYarnSetup.destinationProvider.asFile.get().resolve("bin/yarn")
 
             val isProduction = ext.production.get()
+            val targetSuffix = jsTargetName.replaceFirstChar { it.uppercase() }
             val compileTaskName = when (isProduction) {
-                true -> "compileProductionLibraryKotlinJs"  //TODO: construct task name, JS name
-                false -> "compileDevelopmentLibraryKotlinJs"
+                true -> "compileProductionLibraryKotlin$targetSuffix"
+                false -> "compileDevelopmentLibraryKotlin$targetSuffix"
             }
 
             if (ext.nodeSrcDirectoryProd.isPresent && ext.nodeOutDirectoryProd.isPresent) {
@@ -129,7 +133,8 @@ open class JsIntegrationGradlePlugin : Plugin<ProjectInternal> {
                     exec.group = "nodejs"
                     //exec.dependsOn(NodeJsSetupTask.NAME, YarnSetupTask.NAME)
                     exec.workingDir = nodeSrcDirProd
-                    val args = listOf(yarn, "add", "all", "--outputPath=${nodeOutDirProd}")
+                    // was 'yarn add all --outputPath=…', which adds an npm package named "all"; yarn has no --outputPath
+                    val args = listOf(yarn, "install")
                     exec.commandLine(args)
                 }
 
@@ -161,7 +166,8 @@ open class JsIntegrationGradlePlugin : Plugin<ProjectInternal> {
                     exec.group = "nodejs"
                     //exec.dependsOn(NodeJsSetupTask.NAME, YarnSetupTask.NAME)
                     exec.workingDir = nodeSrcDirDev
-                    val args = listOf(yarn, "add", "all", "--outputPath=${nodeOutDirDev}")
+                    // was 'yarn add all --outputPath=…', which adds an npm package named "all"; yarn has no --outputPath
+                    val args = listOf(yarn, "install")
                     exec.commandLine(args)
                 }
 

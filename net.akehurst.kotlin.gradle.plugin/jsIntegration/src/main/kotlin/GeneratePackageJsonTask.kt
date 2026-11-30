@@ -89,12 +89,10 @@ open class GeneratePackageJsonTask : DefaultTask() {
         this.moduleGroup.convention(moduleGAV.map { it.split(':')[0] })
         this.moduleName.convention(moduleGAV.map { it.split(':')[1] })
         this.moduleVersion.convention(moduleGAV.map { it.split(':')[2] })
-        val defaultMainFileName = if (moduleName.get().endsWith("-js")) {
-            "${moduleGroup.get()}-${moduleName.get().substringBeforeLast("-js")}.js"
-        } else {
-            "${moduleGroup.get()}-${moduleName.get()}.js"
-        }
-        this.mainFileName.convention(defaultMainFileName)
+        // lazy, so values set in the build script are used
+        this.mainFileName.convention(moduleGroup.zip(moduleName) { group, name ->
+            if (name.endsWith("-js")) "$group-${name.substringBeforeLast("-js")}.js" else "$group-$name.js"
+        })
     }
 
     @TaskAction
@@ -119,16 +117,14 @@ open class GeneratePackageJsonTask : DefaultTask() {
         val mutable = mutableMapOf<String, JsonElement>()
         mutable.putAll(json)
         //mutable["types"] = JsonLiteral("./${_moduleGroup}-${_moduleName}.d.ts")
-        val newJson = Json {
-            buildJsonObject {
-               mutable.forEach{
-                   put(it.key, it.value)
-               }
-                put("types", "./${_moduleGroup}-${_moduleName}.d.ts")
+        val newJson = buildJsonObject {
+            mutable.forEach {
+                put(it.key, it.value)
             }
+            put("types", "./${_moduleGroup}-${_moduleName}.d.ts")
         }
         _packageJsonFile.printWriter().use { out ->
-            out.println(Json.encodeToString(newJson))
+            out.println(Json.encodeToString(JsonObject.serializer(), newJson))
         }
     }
 
