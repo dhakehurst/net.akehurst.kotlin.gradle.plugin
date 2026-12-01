@@ -45,6 +45,55 @@ repositories {
 }
 ```
 
+## What the plug-ins do to your build
+
+Gradle plug-ins run inside your build with its full permissions. This section lists everything these
+two do, so you can judge that before applying them.
+
+### exportPublic
+
+- Adds the extension `exportPublic` (`exportPatterns`).
+- Adds its compiler plug-in to the `main` compilation of each Kotlin/JS target only. The Kotlin Gradle
+  plug-in resolves the compiler plug-in jar (`net.akehurst.kotlin.gradle.plugin:exportPublic`) from your
+  project's dependency repositories, which is why `gradlePluginPortal()` must be listed there.
+- During compilation it marks public declarations that match `exportPatterns` (all, by default) as
+  exported to JavaScript, as if they had `@JsExport`. It changes only the compiled JS output.
+- It starts no processes, makes no network connections, reads no environment variables and writes no
+  files of its own. It collects no telemetry.
+
+### jsIntegration
+
+jsIntegration lets a build run yarn on a Node.js project that uses the Kotlin/JS output, using the
+Node.js and yarn that the Kotlin Gradle plug-in installs.
+
+When applied, it:
+
+- applies Gradle's `base` plug-in, adds the extension `jsIntegration`, and creates a dependency
+  configuration (`nodeModule` by default, set by `nodeModuleConfigurationName`) for Kotlin/JS modules;
+- after all projects are evaluated, creates the output directories `nodeOutDirectoryDev` and
+  `nodeOutDirectoryProd` (default `build/node`), and registers the tasks below. If a source and an output
+  directory are not both set, it logs an error and registers no tasks for that mode.
+
+Tasks, all in the group `nodejs`, for each mode (`Dev`/`Development` with `nodeSrcDirectoryDev`,
+`Prod`/`Production` with `nodeSrcDirectoryProd`):
+
+| Task | Runs | Depends on |
+|---|---|---|
+| `yarnInstallAllDev`, `yarnInstallAllProd` | `yarn install` in the Node.js source directory | the Kotlin yarn set-up, the `nodeModule` configuration, the Kotlin/JS library compilation |
+| `<name>_jsIntegrationBuildDevelopment`, `<name>_jsIntegrationBuildProduction` | `yarn <command>` in the Node.js source directory, one task for each entry `name to "command"` in `developmentCommand` / `productionCommand` (the command is split at spaces) | `:kotlinNodeJsSetup` and the matching `yarnInstallAll…` task |
+
+The tasks run only when you run them (or a task that depends on them). When they run:
+
+- **Processes:** yarn (from the Kotlin Gradle plug-in's yarn set-up) runs as a child process of Gradle,
+  with Gradle's environment. `yarn install` runs the install scripts of the npm packages it installs, so
+  their code runs with your permissions. Your own commands run whatever your `package.json` scripts say.
+- **Network:** `yarn install` downloads the packages listed in the Node.js project's `package.json` and
+  `yarn.lock` from the npm registry configured for yarn (the public registry unless `.npmrc`/`.yarnrc`
+  say otherwise).
+- **Files:** yarn writes `node_modules/` and updates `yarn.lock` in the Node.js **source** directory,
+  outside the build directory. Commit `yarn.lock` and review its changes.
+- The plug-in itself makes no network connections and collects no telemetry.
+
 ## Security, defects and contributions
 
 - Security vulnerabilities: report privately, see [SECURITY.md](SECURITY.md).
