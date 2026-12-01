@@ -90,5 +90,18 @@ Portal key. The workflow builds and tests, signs every artefact with the CI key,
 the tag `v<version>` and a GitHub release with a CycloneDX SBOM for each plug-in, the plug-in jars and
 their SHA-256 checksums. A version that already has a tag is refused.
 
+The jars, SBOMs and checksums attached to the GitHub release come from the same Gradle run that
+uploads to the Plugin Portal. The version must match `project` in `gradle/libs.versions.toml`
+(with or without `-SNAPSHOT`).
+
+Owner set-up of the `release` environment: required reviewer (the owner), deployment branches limited to
+`main`, and the secrets `SIGNING_KEY`, `SIGNING_KEY_PASSWORD`, `GRADLE_PUBLISH_KEY`, `GRADLE_PUBLISH_SECRET`.
+
+If a release fails part-way: before `publishPlugins` uploads, nothing is published and the workflow can be
+run again. If the Plugin Portal already has the version (it never replaces one) but the GitHub release is
+missing, create it by hand from the run's commit with the assets saved on the run
+(`gh release create v<version> <assets> --target <commit>`); if only one plug-in was uploaded, bump `project`
+in `gradle/libs.versions.toml` on `main` (through the usual pull request) and release the next patch version.
+
 The CI job "Release dry run" runs the same build on every change, signing with a throwaway key and
 publishing only to the runner's Maven local.

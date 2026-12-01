@@ -1,8 +1,9 @@
 // *************************************************
 //
-// NOTE: This is a kotlin compiler plugin and needs
-// to be published to a maven repo as well as
-// the gradle plugin portal (i.e. mavenCentral)
+// NOTE: This is a Kotlin compiler plugin. The Kotlin
+// Gradle plugin fetches its jar from the user's project
+// repositories, so users add gradlePluginPortal() there.
+// It is published to the Gradle Plugin Portal only.
 //
 // *************************************************
 
