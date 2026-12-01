@@ -173,7 +173,7 @@ class ExportPublicIrGenerationExtension(
                 } catch (t: Throwable) {
                     messageCollector.report(
                         CompilerMessageSeverity.ERROR,
-                        "Error exporting class : ${declaration.kotlinFqName}"
+                        "Error exporting class : ${declaration.kotlinFqName} - $t"
                     )
                     super.visitClass(declaration)
                 }
@@ -254,7 +254,7 @@ class ExportPublicIrGenerationExtension(
                 } catch (t: Throwable) {
                     messageCollector.report(
                         CompilerMessageSeverity.ERROR,
-                        "Error exporting function : ${declaration.kotlinFqName} - ${t.message}"
+                        "Error exporting function : ${declaration.kotlinFqName} - $t"
                     )
                     super.visitFunction(declaration)
                 }
@@ -312,7 +312,7 @@ class ExportPublicIrGenerationExtension(
                 } catch (t: Throwable) {
                     messageCollector.report(
                         CompilerMessageSeverity.ERROR,
-                        "Error exporting property : ${declaration.kotlinFqName}"
+                        "Error exporting property : ${declaration.kotlinFqName} - $t"
                     )
                     super.visitProperty(declaration)
                 }
