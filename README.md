@@ -66,8 +66,8 @@ Dependencies are pinned and verified:
 After changing a version in the catalogue, update the lock files and the verification data in the same change:
 
 ```
-./gradlew --refresh-dependencies --write-verification-metadata sha256 resolveAndLockAll --write-locks build publishToMavenLocal dokkaGenerate
-./gradlew --write-verification-metadata sha256,pgp --export-keys build publishToMavenLocal dokkaGenerate
+./gradlew --refresh-dependencies --write-verification-metadata sha256 resolveAndLockAll --write-locks build publishToMavenLocal dokkaGenerate cyclonedxBom
+./gradlew --write-verification-metadata sha256,pgp --export-keys build publishToMavenLocal dokkaGenerate cyclonedxBom
 python3 gradle/scripts/pin-trusted-keys.py
 ```
 
@@ -78,3 +78,17 @@ recorded checksum.
 Check the diff of both files before committing. Never update them only to make an unexplained
 verification failure go away. Gradle also creates `gradle/verification-keyring.gpg`; it is ignored, and only the `.keys` file
 is committed. The build never contacts a key server (`key-servers enabled="false"`).
+
+`publishToMavenLocal` needs no signing key: artefacts are signed only when a key is given.
+
+## Releasing
+
+Releases are published to the Gradle Plugin Portal only, from GitHub Actions, never from a personal
+computer. The owner starts the `Release` workflow by hand on `main` with the version (for example `2.4.10`),
+and approves the deployment to the `release` environment, which holds the signing key and the Plugin
+Portal key. The workflow builds and tests, signs every artefact with the CI key, publishes, then creates
+the tag `v<version>` and a GitHub release with a CycloneDX SBOM for each plug-in, the plug-in jars and
+their SHA-256 checksums. A version that already has a tag is refused.
+
+The CI job "Release dry run" runs the same build on every change, signing with a throwaway key and
+publishing only to the runner's Maven local.

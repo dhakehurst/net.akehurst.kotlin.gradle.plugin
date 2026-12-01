@@ -70,24 +70,7 @@ gradlePlugin {
     }
 }
 
-fun getProjectProperty(s: String) = project.findProperty(s) as String?
-// SONATYPE_PASSWORD is used as the signing passphrase. It is not required when the build is configured,
-// so `build` runs without any credentials (for example in CI).
-val sonatype_pwd = getProjectProperty("SONATYPE_PASSWORD")
-if (sonatype_pwd != null) project.ext.set("signing.password", sonatype_pwd)
-
 configure<PublishingExtension> {
-    repositories {
-//        maven {
-//            name = "Other"
-//            setUrl(getProjectProperty("PUB_URL") ?: "<use -P PUB_URL=<...> to set>")
-//            credentials {
-//                username = getProjectProperty("PUB_USERNAME")
-//                    ?: error("Must set project property with Username (-P PUB_USERNAME=<...> or set in ~/.gradle/gradle.properties)")
-//                password = getProjectProperty("PUB_PASSWORD") ?: error("Must set project property with Sonatype Password (-P PUB_PASSWORD=<...> or set in ~/.gradle/gradle.properties)")
-//            }
-//        }
-    }
     publications.withType<MavenPublication> {
         pom {
             name.set("jsIntegration")
@@ -111,21 +94,4 @@ configure<PublishingExtension> {
             }
         }
     }
-}
-
-configure<SigningExtension> {
-    useGpgCmd()
-    val publishing = project.properties["publishing"] as PublishingExtension
-    sign(publishing.publications)
-}
-
-tasks.named {
-    it=="publishJsIntegrationPluginMarkerMavenPublicationToSonatypeRepository"
-}.configureEach {
-    dependsOn("signPluginMavenPublication", "signJsIntegrationPluginMarkerMavenPublication")
-}
-tasks.named {
-    it=="publishPluginMavenPublicationToSonatypeRepository"
-}.configureEach {
-    dependsOn( "signJsIntegrationPluginMarkerMavenPublication")
 }
