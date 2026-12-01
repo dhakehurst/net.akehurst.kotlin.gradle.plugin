@@ -74,6 +74,11 @@ subprojects {
         failOnUnresolvedDependencies = true
         xmlOutput.unsetConvention()
         jsonOutput = layout.buildDirectory.file("reports/sbom/${project.name}-${project.version}-cyclonedx.json")
+        // Supplier of the plug-in itself (DEP-09). Suppliers of dependencies come from their POMs.
+        organizationalEntity = org.cyclonedx.model.OrganizationalEntity().apply {
+            name = "Dr. David H. Akehurst"
+            urls = listOf("https://github.com/dhakehurst/net.akehurst.kotlin.gradle.plugin")
+        }
     }
 
     // Signing (BLD-06, KMP-21). Releases are signed in CI with an in-memory key from the 'release'
@@ -95,7 +100,7 @@ subprojects {
         // Each publish task may read the signatures of the other publications (the plug-in marker
         // publication), so it runs after all signing tasks.
         tasks.withType<AbstractPublishToMaven>().configureEach { dependsOn(tasks.withType<Sign>()) }
-        tasks.matching { it.name == "publishPlugins" }.configureEach {
+        tasks.named { it == "publishPlugins" }.configureEach {
             val hasKey = signingKey != null
             doFirst { require(hasKey) { "Releases must be signed: set signingInMemoryKey" } }
         }

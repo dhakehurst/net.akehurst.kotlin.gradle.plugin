@@ -117,6 +117,9 @@ jobs:
         run: |
           repo="$HOME/.m2/repository/net/akehurst/kotlin/gradle/plugin"
           missing=0
+          # 2 plug-ins x (jar, sources, javadoc, pom, module) + 2 marker POMs
+          n=$(find "$repo" -path "*/$VERSION/*" -type f \( -name '*.jar' -o -name '*.pom' -o -name '*.module' \) | wc -l)
+          if [ "$n" -ne 12 ]; then echo "::error::Expected 12 published files, found $n"; missing=1; fi
           for f in $(find "$repo" -path "*/$VERSION/*" -type f \( -name '*.jar' -o -name '*.pom' -o -name '*.module' \)); do
             if [ ! -f "$f.asc" ]; then echo "::error::No signature for $f"; missing=1; fi
           done
