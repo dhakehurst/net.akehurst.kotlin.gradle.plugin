@@ -40,7 +40,6 @@ dependencies {
     implementation(kotlin("gradle-plugin-api"))
     compileOnly(libs.auto.service)
     kapt(libs.auto.service)
-    "implementation"(kotlin("test-junit"))
 }
 
 // Build information baked into the plug-in: the version and the git commit it was built from. No
