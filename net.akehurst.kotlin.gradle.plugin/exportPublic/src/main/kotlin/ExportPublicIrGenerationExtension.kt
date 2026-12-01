@@ -5,7 +5,6 @@ package net.akehurst.kotlin.gradle.plugin.exportPublic
 import org.jetbrains.kotlin.backend.common.extensions.IrGenerationExtension
 import org.jetbrains.kotlin.backend.common.extensions.IrPluginContext
 import org.jetbrains.kotlin.backend.common.lower.DeclarationIrBuilder
-import org.jetbrains.kotlin.backend.wasm.ir2wasm.allSuperInterfaces
 import org.jetbrains.kotlin.backend.wasm.ir2wasm.getRuntimeClass
 import org.jetbrains.kotlin.cli.common.messages.CompilerMessageSeverity
 import org.jetbrains.kotlin.cli.common.messages.MessageCollector
@@ -325,19 +324,6 @@ class ExportPublicIrGenerationExtension(
     private fun noPatternsOrMatchesOn(qName: String, exportPatternsRegex: List<Regex>): Boolean =
         exportPatternsRegex.isEmpty() || exportPatternsRegex.any { it.matches(qName) }
 
-    private fun noOverloadedMethods(declaration: IrClass): Map<Name, List<IrSimpleFunction>> {
-        val nameGroups = declaration.functions.groupBy { it.name }
-        return nameGroups.filter { it.value.size != 1 }
-    }
-
-    private fun implementsPublicInterface(declaration: IrClass): Boolean {
-        messageCollector.report(CompilerMessageSeverity.LOGGING, "checking super interfaces of ${declaration.name}")
-        return declaration.allSuperInterfaces().any {
-            messageCollector.report(CompilerMessageSeverity.LOGGING, "  checking ${it.name}")
-            it.visibility == DescriptorVisibilities.PUBLIC
-        }
-    }
-
     private val IrProperty.type: IrType
         get() = this.getter?.returnType ?: this.backingField?.type ?: error("property has no getter or backingField")
 
@@ -399,7 +385,7 @@ class ExportPublicIrGenerationExtension(
                 this.isAnonymousObject -> false
                 this.isEnumClass -> true //false
                 else -> {
-                    (this.visibility == DescriptorVisibilities.PUBLIC)// || implementsPublicInterface(this))
+                    (this.visibility == DescriptorVisibilities.PUBLIC)
                 }
             }
         }
@@ -511,7 +497,6 @@ class ExportPublicIrGenerationExtension(
         get() = when {
             //this.isJavaType() -> false
             //this.isException() -> false
-            //this.isRuntimeException() -> false
             this.isKClass() -> true
 
             this.isUnit() -> true
@@ -645,8 +630,6 @@ class ExportPublicIrGenerationExtension(
     fun IrType.isEnum(): Boolean = isTypeFromPackage(kotlinPackageFqn) { name -> name.asString() == "Enum" }
 
     //fun IrType.isException(): Boolean = isTypeFromPackage(kotlinPackageFqn) { name -> name.asString() == "Exception" }
-    fun IrType.isRuntimeException(): Boolean =
-        isTypeFromPackage(kotlinPackageFqn) { name -> name.asString() == "RuntimeException" }
 
     fun IrType.isList(): Boolean = isTypeFromPackage(kotlinCollectionsPackageFqn) { name -> name.asString() == "List" }
     fun IrType.isMutableList(): Boolean =
