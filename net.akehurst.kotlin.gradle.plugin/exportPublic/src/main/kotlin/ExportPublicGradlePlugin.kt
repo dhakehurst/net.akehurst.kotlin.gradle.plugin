@@ -23,13 +23,6 @@ class ExportPublicGradlePlugin : KotlinCompilerPluginSupportPlugin {
         version = KotlinPluginInfo.PROJECT_VERSION
     )
 
-//    @Suppress("OVERRIDE_DEPRECATION")
-//    override fun getPluginArtifactForNative(): SubpluginArtifact = SubpluginArtifact(
-//        groupId = KotlinPluginInfo.PROJECT_GROUP,
-//        artifactId = KotlinPluginInfo.PROJECT_NAME+"-native",
-//        version = KotlinPluginInfo.PROJECT_VERSION
-//    )
-
     override fun isApplicable(kotlinCompilation: KotlinCompilation<*>): Boolean =
         kotlinCompilation.name == KotlinCompilation.MAIN_COMPILATION_NAME &&
                 kotlinCompilation.target.platformType ==  KotlinPlatformType.js
