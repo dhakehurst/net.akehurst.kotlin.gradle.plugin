@@ -1,6 +1,7 @@
 package net.akehurst.kotlin.gradle.plugin.exportPublic
 
 import com.google.auto.service.AutoService
+import org.gradle.api.GradleException
 import org.gradle.api.Project
 import org.gradle.api.model.ObjectFactory
 import org.gradle.api.provider.Provider
@@ -28,7 +29,11 @@ class ExportPublicGradlePlugin : KotlinCompilerPluginSupportPlugin {
                 kotlinCompilation.target.platformType ==  KotlinPlatformType.js
 
     override fun apply(target: Project) {
-        val ext = target.extensions.create(ExportPublicGradlePluginExtension.NAME, ExportPublicGradlePluginExtension::class.java)
+        // Fails as soon as the Kotlin Gradle plug-in is applied, whichever order the plug-ins are applied in.
+        target.plugins.withType(KotlinBasePlugin::class.java).configureEach { kotlinPlugin ->
+            KotlinVersionCheck.mismatchMessage(kotlinPlugin.pluginVersion)?.let { throw GradleException(it) }
+        }
+        target.extensions.create(ExportPublicGradlePluginExtension.NAME, ExportPublicGradlePluginExtension::class.java)
     }
 
     override fun applyToCompilation(kotlinCompilation: KotlinCompilation<*>): Provider<List<SubpluginOption>> {

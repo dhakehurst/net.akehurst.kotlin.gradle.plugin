@@ -20,6 +20,16 @@ plugins {
 }
 ```
 
+### Kotlin version
+
+Use the exportPublic version that matches your Kotlin version: exportPublic 2.4.10 is for Kotlin 2.4.10.
+exportPublic changes the compiler's intermediate code through the Kotlin compiler's internal API,
+which changes between Kotlin versions, so each release is built against exactly one Kotlin version.
+
+- If your build uses a newer Kotlin, exportPublic fails your build with a message that names both versions.
+- If your build uses an older Kotlin, Gradle raises your Kotlin Gradle plug-in to exportPublic's Kotlin
+  version, because exportPublic depends on that version of the Kotlin Gradle plug-in API.
+
 By default it exports all public declarations.
 To limit this add some configuration
 

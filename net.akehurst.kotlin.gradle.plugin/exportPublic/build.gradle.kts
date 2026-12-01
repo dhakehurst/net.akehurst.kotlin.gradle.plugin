@@ -40,6 +40,12 @@ dependencies {
     implementation(kotlin("gradle-plugin-api"))
     compileOnly(libs.auto.service)
     kapt(libs.auto.service)
+
+    testImplementation(kotlin("test-junit5"))
+}
+
+tasks.test {
+    useJUnitPlatform()
 }
 
 // Build information baked into the plug-in: the version and the git commit it was built from. No
@@ -64,6 +70,10 @@ buildConfig {
     buildConfigField("String", "PROJECT_GROUP", "\"${project.group}\"")
     buildConfigField("String", "PROJECT_NAME", "\"${project.name}\"")
     buildConfigField("String", "PROJECT_VERSION", "\"${project.version}\"")
+    // The plug-in is compiled against the internal IR API of exactly this Kotlin compiler version,
+    // which changes between Kotlin releases. It fails the user's build on any other Kotlin version
+    // (see KotlinVersionCheck), instead of failing later with an obscure compiler error (DEP-02).
+    buildConfigField("String", "KOTLIN_VERSION", "\"${libs.versions.kotlin.get()}\"")
 }
 
 tasks.withType<org.jetbrains.kotlin.gradle.tasks.KotlinCompilationTask<org.jetbrains.kotlin.gradle.dsl.KotlinJvmCompilerOptions>>().configureEach {
