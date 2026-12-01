@@ -30,6 +30,8 @@ jobs:
     environment: release
     permissions:
       contents: write # create the tag and the GitHub release with the SBOMs and checksums
+      id-token: write # Sigstore certificate for the build provenance attestation
+      attestations: write # store the attestation
     defaults:
       run:
         working-directory: net.akehurst.kotlin.gradle.plugin
@@ -102,6 +104,12 @@ jobs:
           done
           (cd ../release-assets && sha256sum * > SHA256SUMS)
           cat ../release-assets/SHA256SUMS
+
+      # Signed SLSA build provenance for the jars and SBOMs: proves which workflow run, commit and
+      # repository built each file. Check with: gh attestation verify <file> --repo <owner/repo>
+      - uses: actions/attest-build-provenance@4d101475d8b20a2381f78447822ac1eab6504dd8 # v4.2.2
+        with:
+          subject-checksums: release-assets/SHA256SUMS
 
       # Kept with the run, so the assets survive if creating the GitHub release fails.
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2

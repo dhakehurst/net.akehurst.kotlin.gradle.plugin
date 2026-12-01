@@ -90,6 +90,14 @@ Portal key. The workflow builds and tests, signs every artefact with the CI key,
 the tag `v<version>` and a GitHub release with a CycloneDX SBOM for each plug-in, the plug-in jars and
 their SHA-256 checksums. A version that already has a tag is refused.
 
+Each release has a signed build provenance attestation for its jars and SBOMs, issued by GitHub for
+the release workflow run. Check a jar with
+`gh attestation verify <jar> --repo dhakehurst/net.akehurst.kotlin.gradle.plugin`.
+
+The jars are reproducible: they contain the version, git commit and commit time, but no build time,
+host or file timestamps, so rebuilding a release tag with the same JDK (Temurin 17) gives
+byte-identical jars. CI checks this on every change.
+
 The jars, SBOMs and checksums attached to the GitHub release come from the same Gradle run that
 uploads to the Plugin Portal. The version must match `project` in `gradle/libs.versions.toml`
 (with or without `-SNAPSHOT`).
