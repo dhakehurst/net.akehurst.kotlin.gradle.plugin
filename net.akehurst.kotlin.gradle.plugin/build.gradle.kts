@@ -74,7 +74,8 @@ subprojects {
         failOnUnresolvedDependencies = true
         xmlOutput.unsetConvention()
         jsonOutput = layout.buildDirectory.file("reports/sbom/${project.name}-${project.version}-cyclonedx.json")
-        // Supplier of the plug-in itself (DEP-09). Suppliers of dependencies come from their POMs.
+        // Manufacturer (creator) of the plug-in, as metadata.manufacturer (DEP-09). Plug-in 3.6.1 has no
+        // setting for metadata.supplier. Suppliers of dependencies come from their POMs.
         organizationalEntity = org.cyclonedx.model.OrganizationalEntity().apply {
             name = "Dr. David H. Akehurst"
             urls = listOf("https://github.com/dhakehurst/net.akehurst.kotlin.gradle.plugin")

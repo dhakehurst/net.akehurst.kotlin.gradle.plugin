@@ -100,8 +100,8 @@ Owner set-up of the `release` environment: required reviewer (the owner), deploy
 If a release fails part-way: before `publishPlugins` uploads, nothing is published and the workflow can be
 run again. If the Plugin Portal already has the version (it never replaces one) but the GitHub release is
 missing, create it by hand from the run's commit with the assets saved on the run
-(`gh release create v<version> <assets> --target <commit>`); if only one plug-in was uploaded, release
-the next patch version.
+(`gh release create v<version> <assets> --target <commit>`); if only one plug-in was uploaded, bump `project`
+in `gradle/libs.versions.toml` on `main` (through the usual pull request) and release the next patch version.
 
 The CI job "Release dry run" runs the same build on every change, signing with a throwaway key and
 publishing only to the runner's Maven local.
