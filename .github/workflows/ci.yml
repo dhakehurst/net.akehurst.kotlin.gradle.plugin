@@ -128,3 +128,10 @@ jobs:
           done
           find "$repo" -path "*/$VERSION/*" -name '*.asc' | sort
           exit $missing
+      # KMP-11: a second clean build from the same commit must give byte-identical jars.
+      - name: Check the jars are reproducible
+        run: |
+          sha256sum .gradle-build/*/libs/*.jar | tee "$RUNNER_TEMP/first.sha256"
+          ./gradlew clean
+          ./gradlew assemble -PPUB_VERSION="$VERSION"
+          sha256sum --check "$RUNNER_TEMP/first.sha256"
