@@ -27,6 +27,8 @@ plugins {
     alias(libs.plugins.dokka) apply false
     alias(libs.plugins.buildconfig) apply false
     alias(libs.plugins.kotlin.kapt) apply false
+    // SBOM (DEP-09). Applied to the root, it registers cyclonedxDirectBom in every project.
+    alias(libs.plugins.cyclonedx)
 }
 
 
@@ -63,6 +65,41 @@ allprojects {
 subprojects {
 
     apply(plugin = "maven-publish")
+
+    // One CycloneDX SBOM per plug-in, published with each release as a GitHub release asset (the
+    // Plugin Portal does not take it). It lists what the plug-in brings into a user's build: its
+    // runtime classpath. compileOnly dependencies (the Kotlin Gradle plug-in) come from the user's build.
+    tasks.named<org.cyclonedx.gradle.CyclonedxDirectTask>("cyclonedxDirectBom") {
+        includeConfigs = listOf("runtimeClasspath")
+        failOnUnresolvedDependencies = true
+        xmlOutput.unsetConvention()
+        jsonOutput = layout.buildDirectory.file("reports/sbom/${project.name}-${project.version}-cyclonedx.json")
+    }
+
+    // Signing (BLD-06, KMP-21). Releases are signed in CI with an in-memory key from the 'release'
+    // environment's secrets, passed as the Gradle properties signingInMemoryKey and
+    // signingInMemoryKeyPassword (environment variables ORG_GRADLE_PROJECT_...). Without a key,
+    // nothing is signed, so local builds and publishToMavenLocal need no key; publishing to the
+    // Plugin Portal without one fails.
+    pluginManager.withPlugin("signing") {
+        val signingKey = findProperty("signingInMemoryKey") as String?
+        val signingPassword = findProperty("signingInMemoryKeyPassword") as String?
+        configure<SigningExtension> {
+            // com.gradle.plugin-publish adds its own signing tasks; without a key they are skipped.
+            isRequired = signingKey != null
+            if (signingKey != null) {
+                useInMemoryPgpKeys(signingKey, signingPassword)
+                sign(the<PublishingExtension>().publications)
+            }
+        }
+        // Each publish task may read the signatures of the other publications (the plug-in marker
+        // publication), so it runs after all signing tasks.
+        tasks.withType<AbstractPublishToMaven>().configureEach { dependsOn(tasks.withType<Sign>()) }
+        tasks.matching { it.name == "publishPlugins" }.configureEach {
+            val hasKey = signingKey != null
+            doFirst { require(hasKey) { "Releases must be signed: set signingInMemoryKey" } }
+        }
+    }
 
     // Every jar (classes, sources, javadoc) carries the licence and notice files (DEP-08).
     tasks.withType<Jar>().configureEach {

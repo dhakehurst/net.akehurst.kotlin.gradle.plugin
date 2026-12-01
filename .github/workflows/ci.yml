@@ -77,3 +77,51 @@ jobs:
             net.akehurst.kotlin.gradle.plugin/.gradle-build/*/test-results/
           include-hidden-files: true
           retention-days: 14
+
+  # Runs the release build without publishing: signs every artefact with a throwaway key made in
+  # this job (no secrets), publishes to the runner's Maven local, generates the SBOMs and checks
+  # that every artefact has a signature. Keeps release.yml's build path working between releases.
+  release-dry-run:
+    name: Release dry run
+    needs: wrapper-validation
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    defaults:
+      run:
+        working-directory: net.akehurst.kotlin.gradle.plugin
+    env:
+      VERSION: 0.0.0-dryrun
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880 # v6.3.0
+        with:
+          distribution: temurin
+          java-version: '17'
+      - uses: gradle/actions/setup-gradle@8da46b539cd8fe6ab27ca75128919a18d757604c # v6.4.1
+        with:
+          cache-provider: basic
+      - name: Throwaway signing key
+        run: |
+          export GNUPGHOME="$RUNNER_TEMP/gnupg"
+          mkdir -m 700 "$GNUPGHOME"
+          gpg --batch --passphrase dryrun --quick-gen-key "dry run <dry-run@example.invalid>" rsa3072 sign never
+          gpg --batch --pinentry-mode loopback --passphrase dryrun --armor --export-secret-keys > "$RUNNER_TEMP/key.asc"
+      - name: Sign, publish to Maven local, SBOMs
+        run: |
+          export ORG_GRADLE_PROJECT_signingInMemoryKey="$(cat "$RUNNER_TEMP/key.asc")"
+          export ORG_GRADLE_PROJECT_signingInMemoryKeyPassword=dryrun
+          ./gradlew publishToMavenLocal cyclonedxDirectBom -PPUB_VERSION="$VERSION"
+      - name: Check signatures and SBOMs
+        run: |
+          repo="$HOME/.m2/repository/net/akehurst/kotlin/gradle/plugin"
+          missing=0
+          for f in $(find "$repo" -path "*/$VERSION/*" -type f \( -name '*.jar' -o -name '*.pom' -o -name '*.module' \)); do
+            if [ ! -f "$f.asc" ]; then echo "::error::No signature for $f"; missing=1; fi
+          done
+          for p in exportPublic jsIntegration; do
+            test -s ".gradle-build/$p/reports/sbom/$p-$VERSION-cyclonedx.json" || { echo "::error::No SBOM for $p"; missing=1; }
+          done
+          find "$repo" -path "*/$VERSION/*" -name '*.asc' | sort
+          exit $missing

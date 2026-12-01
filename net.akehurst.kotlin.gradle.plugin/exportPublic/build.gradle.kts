@@ -90,32 +90,7 @@ gradlePlugin {
     }
 }
 
-fun getProjectProperty(s: String) = project.findProperty(s) as String?
-// Credentials are only needed to sign and publish. They are not required when the build is configured,
-// so `build` runs without any (for example in CI). Publishing to the sonatype repository without
-// SONATYPE_USERNAME / SONATYPE_PASSWORD fails at that task, because its credentials have no value.
-val sonatype_pwd = getProjectProperty("SONATYPE_PASSWORD")
-if (sonatype_pwd != null) project.ext.set("signing.password", sonatype_pwd)
-
 configure<PublishingExtension> {
-    repositories {
-        maven {
-            name = "sonatype"
-            setUrl("https://oss.sonatype.org/service/local/staging/deploy/maven2/")
-            credentials {
-                username = getProjectProperty("SONATYPE_USERNAME")
-                password = sonatype_pwd
-            }
-        }
-//        maven {
-//            name = "Other"
-//            setUrl(getProjectProperty("PUB_URL") ?: "<use -P PUB_URL=<...> to set>")
-//            credentials {
-//                username = getProjectProperty("PUB_USERNAME") ?: error("Must set project property with Username (-P PUB_USERNAME=<...> or set in ~/.gradle/gradle.properties)")
-//                password = getProjectProperty("PUB_PASSWORD") ?: error("Must set project property with Password (-P PUB_PASSWORD=<...> or set in ~/.gradle/gradle.properties)")
-//            }
-//        }
-    }
     publications.withType<MavenPublication> {
         pom {
             name.set("Export Public Declarations")
@@ -139,22 +114,4 @@ configure<PublishingExtension> {
             }
         }
     }
-}
-
-configure<SigningExtension> {
-    useGpgCmd()
-    val publishing = project.properties["publishing"] as PublishingExtension
-    sign(publishing.publications)
-}
-
-
-tasks.named {
-    it=="publishExportPublicPluginMarkerMavenPublicationToSonatypeRepository"
-}.configureEach {
-    dependsOn("signPluginMavenPublication", "signExportPublicPluginMarkerMavenPublication")
-}
-tasks.named {
-    it=="publishPluginMavenPublicationToSonatypeRepository"
-}.configureEach {
-    dependsOn( "signExportPublicPluginMarkerMavenPublication")
 }
