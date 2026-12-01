@@ -64,7 +64,7 @@ gradlePlugin {
             id = "${project.group}.${project.name}"
             implementationClass = "${project.group}.${project.name}.JsIntegrationGradlePlugin"
             displayName = project.name
-            description = "Gradle plugin enable use of Kotlin's node/yarn infrastructure for building "
+            description = "Gradle plugin to use Kotlin's node/yarn infrastructure for building"
             tags.set(listOf("kotlin", "javascript", "typescript", "kotlin-js", "kotlin-multiplatform", "node", "yarn"))
         }
     }
