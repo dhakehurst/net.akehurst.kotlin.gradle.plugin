@@ -47,11 +47,14 @@ dependencies {
 // wall-clock time, host or user, so a rebuild from the same commit gives identical jars (KMP-11).
 // Where and when a release was built is recorded in its signed build provenance attestation.
 buildConfig {
-    fun git(vararg args: String): String =
-        providers.exec { commandLine("git", *args); isIgnoreExitValue = true }.standardOutput.asText.get().trim().ifEmpty { "unknown" }
+    // "unknown" without git or outside a git checkout; "-dirty" when there are uncommitted changes.
+    fun git(vararg args: String): String = runCatching {
+        providers.exec { commandLine("git", *args); isIgnoreExitValue = true }.standardOutput.asText.get().trim()
+    }.getOrDefault("").ifEmpty { "unknown" }
+    val dirty = git("status", "--porcelain").let { it != "unknown" }
 
     buildConfigField("String", "version", "\"${project.version}\"")
-    buildConfigField("String", "gitCommit", "\"${git("rev-parse", "HEAD")}\"")
+    buildConfigField("String", "gitCommit", "\"${git("rev-parse", "HEAD")}${if (dirty) "-dirty" else ""}\"")
     buildConfigField("String", "commitTime", "\"${git("log", "-1", "--format=%cI")}\"")
 }
 buildConfig {

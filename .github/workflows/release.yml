@@ -105,18 +105,23 @@ jobs:
           (cd ../release-assets && sha256sum * > SHA256SUMS)
           cat ../release-assets/SHA256SUMS
 
-      # Signed SLSA build provenance for the jars and SBOMs: proves which workflow run, commit and
-      # repository built each file. Check with: gh attestation verify <file> --repo <owner/repo>
-      - uses: actions/attest-build-provenance@4d101475d8b20a2381f78447822ac1eab6504dd8 # v4.2.2
-        with:
-          subject-checksums: release-assets/SHA256SUMS
-
       # Kept with the run, so the assets survive if creating the GitHub release fails.
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: release-assets-${{ inputs.version }}
           path: release-assets/
           retention-days: 90
+
+      # Signed SLSA build provenance for the jars and SBOMs: proves which workflow run, commit and
+      # repository built each file. Check with: gh attestation verify <file> --repo <owner/repo>
+      # Runs after the assets are saved; if it fails, the GitHub release is still created (the
+      # plug-ins are already on the Portal) and the job fails at the end, so it can be attested later.
+      - name: Attest build provenance
+        id: attest
+        continue-on-error: true
+        uses: actions/attest-build-provenance@4d101475d8b20a2381f78447822ac1eab6504dd8 # v4.2.2
+        with:
+          subject-checksums: release-assets/SHA256SUMS
 
       # DEP-09: the SBOMs are published with the release; the Plugin Portal does not take them.
       - name: Tag and create the GitHub release
@@ -126,3 +131,9 @@ jobs:
           gh release create "v$VERSION" ../release-assets/* \
             --repo "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" \
             --title "$VERSION" --notes "Published to the Gradle Plugin Portal. SBOMs (CycloneDX) and SHA-256 checksums attached."
+
+      - name: Fail if the attestation failed
+        if: steps.attest.outcome == 'failure'
+        run: |
+          echo "::error::Published and released, but the build provenance attestation failed. Attest the saved assets in a new run."
+          exit 1
