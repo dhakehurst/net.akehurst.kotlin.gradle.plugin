@@ -57,14 +57,14 @@ tasks.withType<org.jetbrains.kotlin.gradle.tasks.KotlinCompilationTask<org.jetbr
 }
 
 gradlePlugin {
-    website.set("https://github.com/dhakehurst/kotlin.gradle.plugin.exportPublic")
-    vcsUrl.set("https://github.com/dhakehurst/kotlin.gradle.plugin.exportPublic")
+    website.set("https://github.com/dhakehurst/net.akehurst.kotlin.gradle.plugin")
+    vcsUrl.set("https://github.com/dhakehurst/net.akehurst.kotlin.gradle.plugin")
     plugins {
         create(project.name) {
             id = "${project.group}.${project.name}"
             implementationClass = "${project.group}.${project.name}.JsIntegrationGradlePlugin"
             displayName = project.name
-            description = "Gradle plugin enable use of Kotlin's node/yarn infrastructure for building "
+            description = "Gradle plugin to use Kotlin's node/yarn infrastructure for building"
             tags.set(listOf("kotlin", "javascript", "typescript", "kotlin-js", "kotlin-multiplatform", "node", "yarn"))
         }
     }
@@ -87,6 +87,29 @@ configure<PublishingExtension> {
 //                password = getProjectProperty("PUB_PASSWORD") ?: error("Must set project property with Sonatype Password (-P PUB_PASSWORD=<...> or set in ~/.gradle/gradle.properties)")
 //            }
 //        }
+    }
+    publications.withType<MavenPublication> {
+        pom {
+            name.set("jsIntegration")
+            description.set("Gradle plugin to use Kotlin's node/yarn infrastructure for building")
+            url.set("https://github.com/dhakehurst/net.akehurst.kotlin.gradle.plugin")
+
+            licenses {
+                license {
+                    name.set("The Apache License, Version 2.0")
+                    url.set("https://www.apache.org/licenses/LICENSE-2.0.txt")
+                }
+            }
+            developers {
+                developer {
+                    name.set("Dr. David H. Akehurst")
+                    email.set("dr.david.h@akehurst.net")
+                }
+            }
+            scm {
+                url.set("https://github.com/dhakehurst/net.akehurst.kotlin.gradle.plugin")
+            }
+        }
     }
 }
 

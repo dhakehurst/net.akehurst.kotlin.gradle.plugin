@@ -45,6 +45,12 @@ repositories {
 }
 ```
 
+## Security, defects and contributions
+
+- Security vulnerabilities: report privately, see [SECURITY.md](SECURITY.md).
+- Defects and questions: use the [issue tracker](https://github.com/dhakehurst/net.akehurst.kotlin.gradle.plugin/issues).
+- Public contributions are not accepted at the moment, see [CONTRIBUTING.md](CONTRIBUTING.md).
+
 ## Building
 
 The Gradle build is in `net.akehurst.kotlin.gradle.plugin/` and needs JDK 17.

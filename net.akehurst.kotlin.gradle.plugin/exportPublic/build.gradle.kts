@@ -77,8 +77,8 @@ tasks.withType<org.jetbrains.kotlin.gradle.tasks.KotlinCompilationTask<org.jetbr
 }
 
 gradlePlugin {
-    website.set("https://github.com/dhakehurst/kotlin.gradle.plugin.exportPublic")
-    vcsUrl.set("https://github.com/dhakehurst/kotlin.gradle.plugin.exportPublic")
+    website.set("https://github.com/dhakehurst/net.akehurst.kotlin.gradle.plugin")
+    vcsUrl.set("https://github.com/dhakehurst/net.akehurst.kotlin.gradle.plugin")
     plugins {
         create(project.name) {
             id = "${project.group}.${project.name}"
@@ -120,12 +120,12 @@ configure<PublishingExtension> {
         pom {
             name.set("Export Public Declarations")
             description.set("Kotlin compiler plugin to export all public declarations")
-            url.set("https://github.com/dhakehurst/kotlin.gradle.plugin.exportPublic")
+            url.set("https://github.com/dhakehurst/net.akehurst.kotlin.gradle.plugin")
 
             licenses {
                 license {
                     name.set("The Apache License, Version 2.0")
-                    url.set("http://www.apache.org/licenses/LICENSE-2.0.txt")
+                    url.set("https://www.apache.org/licenses/LICENSE-2.0.txt")
                 }
             }
             developers {
@@ -135,7 +135,7 @@ configure<PublishingExtension> {
                 }
             }
             scm {
-                url.set("https://github.com/dhakehurst/kotlin.gradle.plugin.exportPublic")
+                url.set("https://github.com/dhakehurst/net.akehurst.kotlin.gradle.plugin")
             }
         }
     }
