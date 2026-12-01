@@ -1,7 +1,3 @@
-import java.time.Instant
-import java.time.format.DateTimeFormatter
-import java.time.ZoneId
-
 // Lock the plug-in classpath of this build script too (buildscript-gradle.lockfile).
 buildscript {
     configurations.classpath {
@@ -28,16 +24,19 @@ java {
         languageVersion.set(JavaLanguageVersion.of(17))
     }
 }
+// Build information baked into the plug-in: the version and the git commit it was built from. No
+// wall-clock time, host or user, so a rebuild from the same commit gives identical jars (KMP-11).
+// Where and when a release was built is recorded in its signed build provenance attestation.
 buildConfig {
-    val now = Instant.now()
-    fun fBbuildStamp(): String = DateTimeFormatter.ISO_DATE_TIME.withZone(ZoneId.of("UTC")).format(now)
-    fun fBuildDate(): String = DateTimeFormatter.ofPattern("yyyy-MMM-dd").withZone(ZoneId.of("UTC")).format(now)
-    fun fBuildTime(): String = DateTimeFormatter.ofPattern("HH:mm:ss z").withZone(ZoneId.of("UTC")).format(now)
+    // "unknown" without git or outside a git checkout; "-dirty" when there are uncommitted changes.
+    fun git(vararg args: String): String = runCatching {
+        providers.exec { commandLine("git", *args); isIgnoreExitValue = true }.standardOutput.asText.get().trim()
+    }.getOrDefault("").ifEmpty { "unknown" }
+    val dirty = git("status", "--porcelain").let { it != "unknown" }
 
     buildConfigField("String", "version", "\"${project.version}\"")
-    buildConfigField("String", "buildStamp", "\"${fBbuildStamp()}\"")
-    buildConfigField("String", "buildDate", "\"${fBuildDate()}\"")
-    buildConfigField("String", "buildTime", "\"${fBuildTime()}\"")
+    buildConfigField("String", "gitCommit", "\"${git("rev-parse", "HEAD")}${if (dirty) "-dirty" else ""}\"")
+    buildConfigField("String", "commitTime", "\"${git("log", "-1", "--format=%cI")}\"")
 }
 
 dependencies {

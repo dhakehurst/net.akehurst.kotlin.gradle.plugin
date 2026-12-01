@@ -107,6 +107,12 @@ subprojects {
         }
     }
 
+    // Reproducible archives (KMP-11): no file timestamps, fixed file order.
+    tasks.withType<AbstractArchiveTask>().configureEach {
+        isPreserveFileTimestamps = false
+        isReproducibleFileOrder = true
+    }
+
     // Every jar (classes, sources, javadoc) carries the licence and notice files (DEP-08).
     tasks.withType<Jar>().configureEach {
         from(rootProject.layout.projectDirectory.dir("..")) {
