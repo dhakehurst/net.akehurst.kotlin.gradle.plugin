@@ -20,6 +20,20 @@ plugins {
 }
 ```
 
+### Kotlin version
+
+Use the exportPublic version that matches your Kotlin version: each exportPublic release has the version number
+of the Kotlin version it is for.
+exportPublic changes the compiler's intermediate code through the Kotlin compiler's internal API,
+which changes between Kotlin versions, so each release is built against exactly one Kotlin version.
+
+- If your build uses a newer Kotlin, exportPublic fails your build with a message that names both versions.
+- If your build uses an older Kotlin, what happens depends on where the plug-ins are declared. When both are
+  resolved together, for example in the same `plugins {}` block, Gradle raises your Kotlin Gradle plug-in to
+  exportPublic's Kotlin version, because exportPublic depends on that version of the Kotlin Gradle plug-in API.
+  When Kotlin is resolved first, for example declared in the root project with `apply false` and exportPublic
+  applied in a subproject, exportPublic fails your build with the same message.
+
 By default it exports all public declarations.
 To limit this add some configuration
 
