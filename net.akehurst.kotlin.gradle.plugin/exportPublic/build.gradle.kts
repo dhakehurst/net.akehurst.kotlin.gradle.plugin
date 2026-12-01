@@ -44,7 +44,6 @@ dependencies {
     implementation(kotlin("gradle-plugin-api"))
     compileOnly(libs.auto.service)
     kapt(libs.auto.service)
-    "implementation"(kotlin("test-junit"))
 }
 
 buildConfig {
