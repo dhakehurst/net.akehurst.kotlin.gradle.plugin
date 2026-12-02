@@ -297,6 +297,18 @@ class RegexFromGlobTest {
             TestData("a*b", '^', "a^b", false),
             TestData("a*b", '^', "axb", true),
             TestData("a\\]b", '/', "a]b", true),
+
+            // qualified names ('.' separator)
+            TestData("pkg.*", '.', "pkg.A", true),
+            TestData("pkg.*", '.', "pkg.sub.A", false),
+            TestData("pkg.**", '.', "pkg.A", true),
+            TestData("pkg.**", '.', "pkg.sub.A", true),
+            TestData("pkg.**", '.', "other.A", false),
+            TestData("a.**.b", '.', "a.b", true),
+            TestData("a.**.b", '.', "a.x.y.b", true),
+            TestData("a**", '.', "ax.b", false),
+            TestData("a[!x]b", '.', "a.b", false),
+            TestData("a]", '.', "a]", false, shouldThrow = true),
         )
 
     }
