@@ -40,3 +40,4 @@ There is no deputy.
 
 This repository follows the Secure Development Requirements for Libraries, version 0.11:
 https://github.com/dhakehurst/requirements-secure-development/tree/4853791e1a81023457cd56f3506780c380dfdddf
+Compliance checklist: [docs/security/compliance-checklist.md](docs/security/compliance-checklist.md)
