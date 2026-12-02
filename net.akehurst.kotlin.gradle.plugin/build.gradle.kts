@@ -107,6 +107,45 @@ subprojects {
         }
     }
 
+    // Functional tests (KMP-13): src/functionalTest runs real builds with Gradle TestKit. Each test
+    // build applies the plug-in as a user would, by id and version, from a repository in this
+    // build's output that the plug-in is published to first; the Kotlin Gradle plug-in and other
+    // dependencies of the test builds come from the Plugin Portal and Maven Central. Part of `check`.
+    pluginManager.withPlugin("org.jetbrains.kotlin.jvm") {
+        val functionalTestRepo = layout.buildDirectory.dir("functional-test-repo")
+        the<PublishingExtension>().repositories.maven {
+            name = "functionalTest"
+            url = uri(functionalTestRepo)
+        }
+        // Emptied before each publish, so only the current SNAPSHOT is in it.
+        val cleanFunctionalTestRepo = tasks.register<Delete>("cleanFunctionalTestRepo") { delete(functionalTestRepo) }
+        tasks.withType<PublishToMavenRepository>().matching { it.name.endsWith("ToFunctionalTestRepository") }.configureEach {
+            dependsOn(cleanFunctionalTestRepo)
+        }
+        val functionalTest = the<SourceSetContainer>().create("functionalTest")
+        dependencies {
+            "functionalTestImplementation"(kotlin("test-junit5"))
+            "functionalTestImplementation"(gradleTestKit())
+        }
+        val functionalTestTask = tasks.register<Test>("functionalTest") {
+            description = "Runs builds that apply the plug-in, with Gradle TestKit."
+            group = LifecycleBasePlugin.VERIFICATION_GROUP
+            testClassesDirs = functionalTest.output.classesDirs
+            classpath = functionalTest.runtimeClasspath
+            useJUnitPlatform()
+            dependsOn("publishAllPublicationsToFunctionalTestRepository")
+            // The jars, not the repository: each SNAPSHOT publish gets a new timestamp, but the jars
+            // are reproducible, so the tests run again only when the plug-in changes.
+            inputs.files(tasks.named("jar")).withPropertyName("pluginJar")
+            inputs.files(tasks.withType<GenerateMavenPom>(), tasks.withType<GenerateModuleMetadata>()).withPropertyName("pluginMetadata")
+            systemProperty("functionalTest.repo", functionalTestRepo.get().asFile.absolutePath)
+            systemProperty("functionalTest.pluginVersion", project.version.toString())
+            systemProperty("functionalTest.kotlinVersion", rootProject.libs.versions.kotlin.get())
+            shouldRunAfter(tasks.named("test"))
+        }
+        tasks.named("check") { dependsOn(functionalTestTask) }
+    }
+
     // Reproducible archives (KMP-11): no file timestamps, fixed file order.
     tasks.withType<AbstractArchiveTask>().configureEach {
         isPreserveFileTimestamps = false

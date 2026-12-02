@@ -152,6 +152,12 @@ is committed. The build never contacts a key server (`key-servers enabled="false
 
 `publishToMavenLocal` needs no signing key: artefacts are signed only when a key is given.
 
+`./gradlew build` also runs the functional tests (`functionalTest`, in `src/functionalTest`). They run
+real Gradle builds with TestKit that apply each plug-in by id and version, with the Kotlin version in the
+catalogue. The plug-in comes from a repository in the build output that it is published to first. The
+test builds download the Kotlin Gradle plug-in and their other dependencies from the Plugin Portal and
+Maven Central; those downloads are not covered by this build's lock files and verification metadata.
+
 ## Releasing
 
 Releases are published to the Gradle Plugin Portal only, from GitHub Actions, never from a personal
