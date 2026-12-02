@@ -107,6 +107,37 @@ subprojects {
         }
     }
 
+    // Functional tests (KMP-13): src/functionalTest runs real builds with Gradle TestKit. Each test
+    // build applies the plug-in as a user would, by id and version, from a repository in this
+    // build's output that the plug-in is published to first; the Kotlin Gradle plug-in and other
+    // dependencies of the test builds come from the Plugin Portal and Maven Central. Part of `check`.
+    pluginManager.withPlugin("org.jetbrains.kotlin.jvm") {
+        val functionalTestRepo = layout.buildDirectory.dir("functional-test-repo")
+        the<PublishingExtension>().repositories.maven {
+            name = "functionalTest"
+            url = uri(functionalTestRepo)
+        }
+        val functionalTest = the<SourceSetContainer>().create("functionalTest")
+        dependencies {
+            "functionalTestImplementation"(kotlin("test-junit5"))
+            "functionalTestImplementation"(gradleTestKit())
+        }
+        val functionalTestTask = tasks.register<Test>("functionalTest") {
+            description = "Runs builds that apply the plug-in, with Gradle TestKit."
+            group = LifecycleBasePlugin.VERIFICATION_GROUP
+            testClassesDirs = functionalTest.output.classesDirs
+            classpath = functionalTest.runtimeClasspath
+            useJUnitPlatform()
+            dependsOn("publishAllPublicationsToFunctionalTestRepository")
+            inputs.dir(functionalTestRepo).withPropertyName("functionalTestRepo")
+            systemProperty("functionalTest.repo", functionalTestRepo.get().asFile.absolutePath)
+            systemProperty("functionalTest.pluginVersion", project.version.toString())
+            systemProperty("functionalTest.kotlinVersion", rootProject.libs.versions.kotlin.get())
+            shouldRunAfter(tasks.named("test"))
+        }
+        tasks.named("check") { dependsOn(functionalTestTask) }
+    }
+
     // Reproducible archives (KMP-11): no file timestamps, fixed file order.
     tasks.withType<AbstractArchiveTask>().configureEach {
         isPreserveFileTimestamps = false
