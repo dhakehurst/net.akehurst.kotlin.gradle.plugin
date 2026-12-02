@@ -14,11 +14,11 @@ Last checked: 2026-12-02, against `inwork-2.4.10`.
 | GOV-01 | Named owner (a person) | met | [SECURITY.md](../../SECURITY.md#owner) |
 | GOV-03 | Set and version recorded | met | [SECURITY.md](../../SECURITY.md#secure-development-requirements), [AGENTS.md](../../AGENTS.md) |
 | GOV-09 | Public compliance record | met | This file |
-| GOV-10 | No user or sector information in public repositories | met | [AGENTS.md](../../AGENTS.md); review records on each pull request |
+| GOV-10 | No user or sector information in public repositories | met | [AGENTS.md](../../AGENTS.md) |
 | SRC-02 | Least-privilege repository access | met | Repository settings |
 | SRC-03 | Multi-factor authentication | not met | Target 2026-12-31 |
-| SRC-04 | Protected main branch | partly | Branch ruleset on `main` and `inwork-*`: pull request, required checks, no force-push or deletion; target 2027-01-31 |
-| SRC-05 | Every change reviewed by another session | partly | Review records on the pull requests since [#6](https://github.com/dhakehurst/net.akehurst.kotlin.gradle.plugin/pull/6); target 2027-01-31 |
+| SRC-04 | Protected main branch | partly | Target 2027-01-31 |
+| SRC-05 | Every change reviewed by another session | partly | Target 2027-01-31 |
 | SRC-07 | No secrets in repository or files | met | Secret scan of the full history in [CI](../../.github/workflows/ci.yml) |
 | SRC-08 | Secret scanning | met | GitHub secret scanning with push protection; gitleaks in [CI](../../.github/workflows/ci.yml) |
 | DEP-01 | Trusted dependency sources | met | Repositories only in [settings.gradle.kts](../../net.akehurst.kotlin.gradle.plugin/settings.gradle.kts) (Maven Central, Gradle Plugin Portal) |
@@ -29,7 +29,7 @@ Last checked: 2026-12-02, against `inwork-2.4.10`.
 | DEP-09 | SBOM per release | met | CycloneDX SBOM per plug-in attached to each GitHub release by the [Release workflow](../../.github/workflows/release.yml) |
 | BLD-02 | Releases built in CI | met | [Release workflow](../../.github/workflows/release.yml) |
 | BLD-04 | Least-privilege CI | met | Read-only token by default; write permissions and secrets only in the release job |
-| BLD-06 | Signed artefacts with checksums | met | Signed jars, SHA-256 checksums and build provenance attestation on each release |
+| BLD-06 | Signed artefacts with checksums | met | Signed jars and SHA-256 checksums on each release, and a build provenance attestation by the [Release workflow](../../.github/workflows/release.yml) |
 | LIB-01 | Published from CI by the person, with scoped credentials | met | Release workflow started by the owner, in the `release` environment, from `main` only |
 | LIB-03 | Published versions never changed | met | Release workflow refuses an existing tag; the Plugin Portal does not accept a version twice |
 | TST-01 | Automated tests block merges | met | Unit and functional tests in [CI](../../.github/workflows/ci.yml), required checks in the branch ruleset |
