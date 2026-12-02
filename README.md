@@ -48,6 +48,11 @@ exportPublic {
 }
 ```
 
+A glob matches qualified names, with `.` as separator: `*` matches within one name segment, `?` one character,
+`**` as a whole segment any number of segments (so `a.**.b` also matches `a.b`), `[...]` / `[!...]` one
+character from (or not from) a set, `{x,y}` either alternative, and `\` makes the next character literal.
+The same matcher is used by `toRegexFromGlob` in kotlinx-utils.
+
 This is a kotlin compiler plugin, published as a gradle-plugin, thus the gradlePluginPortal
 must be added as a repository in order for dependencies to be resolved.
 
