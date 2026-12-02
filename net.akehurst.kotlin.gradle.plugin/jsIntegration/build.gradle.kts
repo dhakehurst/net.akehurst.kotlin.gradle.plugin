@@ -43,7 +43,6 @@ dependencies {
     // compileOnly: the build that applies jsIntegration already has the Kotlin Gradle plugin; use its version, do not ship ours
     compileOnly(kotlin("gradle-plugin-api"))
     compileOnly(libs.kotlin.gradle.plugin)
-    implementation(libs.kotlinx.serialization.json)
 }
 
 tasks.withType<org.jetbrains.kotlin.gradle.tasks.KotlinCompilationTask<org.jetbrains.kotlin.gradle.dsl.KotlinJvmCompilerOptions>>().configureEach {
