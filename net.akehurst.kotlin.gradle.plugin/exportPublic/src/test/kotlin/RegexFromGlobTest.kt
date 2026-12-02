@@ -314,7 +314,6 @@ class RegexFromGlobTest {
     }
 
     @Test
-    // Test currently fails on JVM for some inputs (and JS all inputs) due to issue KT-48382
     fun testGlobs() {
         val failed = mutableListOf<TestData>()
         for (td in testData) {
