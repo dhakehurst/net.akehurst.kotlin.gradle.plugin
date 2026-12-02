@@ -30,9 +30,9 @@ Where these instructions and the person who owns the repository differ, ask the 
   permissions), start the Release workflow or publish a release, publish an advisory, or approve your
   own pull request (AGT-05). Propose them to the owner instead.
 - A new direct runtime dependency of a plug-in (one declared with `implementation`, `api` or
-  `runtimeOnly`) needs the owner's approval on its pull request before it is merged (DEP-03). New
-  transitive dependencies show up in the lock files and the SBOM; name them in the pull request text. Ask in the conversation with the owner,
-  not in the pull request text.
+  `runtimeOnly`) needs the owner's approval on its pull request before it is merged (DEP-03). Ask the
+  owner for that approval in your conversation with them, not in the pull request text. New transitive
+  dependencies show up in the lock files; name them in the pull request text.
 - Commits made by an agent say so with a `Co-Authored-By` line, and name the person who asked for the
   work with a `Requested-by:` line giving their GitHub user name.
 - Never disable, skip or weaken a test, a check or the verification files to make a change pass

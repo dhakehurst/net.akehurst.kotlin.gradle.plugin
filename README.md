@@ -126,6 +126,9 @@ The tasks run only when you run them (or a task that depends on them). When they
 - Security vulnerabilities: report privately, see [SECURITY.md](SECURITY.md).
 - Defects and questions: use the [issue tracker](https://github.com/dhakehurst/net.akehurst.kotlin.gradle.plugin/issues).
 - Public contributions are not accepted at the moment, see [CONTRIBUTING.md](CONTRIBUTING.md).
+- Secure development: this repository follows the Secure Development Requirements for Libraries;
+  see [SECURITY.md](SECURITY.md#secure-development-requirements) and the
+  [compliance checklist](docs/security/compliance-checklist.md).
 
 ## Building
 
