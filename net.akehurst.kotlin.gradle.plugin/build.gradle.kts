@@ -117,6 +117,11 @@ subprojects {
             name = "functionalTest"
             url = uri(functionalTestRepo)
         }
+        // Emptied before each publish, so only the current SNAPSHOT is in it.
+        val cleanFunctionalTestRepo = tasks.register<Delete>("cleanFunctionalTestRepo") { delete(functionalTestRepo) }
+        tasks.withType<PublishToMavenRepository>().matching { it.name.endsWith("ToFunctionalTestRepository") }.configureEach {
+            dependsOn(cleanFunctionalTestRepo)
+        }
         val functionalTest = the<SourceSetContainer>().create("functionalTest")
         dependencies {
             "functionalTestImplementation"(kotlin("test-junit5"))
@@ -129,7 +134,10 @@ subprojects {
             classpath = functionalTest.runtimeClasspath
             useJUnitPlatform()
             dependsOn("publishAllPublicationsToFunctionalTestRepository")
-            inputs.dir(functionalTestRepo).withPropertyName("functionalTestRepo")
+            // The jars, not the repository: each SNAPSHOT publish gets a new timestamp, but the jars
+            // are reproducible, so the tests run again only when the plug-in changes.
+            inputs.files(tasks.named("jar")).withPropertyName("pluginJar")
+            inputs.files(tasks.withType<GenerateMavenPom>(), tasks.withType<GenerateModuleMetadata>()).withPropertyName("pluginMetadata")
             systemProperty("functionalTest.repo", functionalTestRepo.get().asFile.absolutePath)
             systemProperty("functionalTest.pluginVersion", project.version.toString())
             systemProperty("functionalTest.kotlinVersion", rootProject.libs.versions.kotlin.get())

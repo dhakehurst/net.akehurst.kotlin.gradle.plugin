@@ -48,8 +48,10 @@ class ExportPublicFunctionalTest {
             class Other
             """.trimIndent()
         )
-        build.build("jsProductionLibraryCompileSync")
-        val dts = dir.walkTopDown().filter { it.isFile && it.name.endsWith(".d.ts") && "productionLibrary" in it.path }.toList()
+        // Only compiles. The TypeScript validation task that follows the compile would download Node.js,
+        // yarn and npm packages, so it is excluded.
+        build.build("compileProductionLibraryKotlinJs", "-x", "jsProductionLibraryValidateGeneratedByCompilerTypeScript")
+        val dts = dir.walkTopDown().filter { it.isFile && it.name.endsWith(".d.ts") }.toList()
         assertTrue(dts.isNotEmpty(), "no .d.ts file generated")
         return dts.joinToString("\n") { it.readText() }
     }

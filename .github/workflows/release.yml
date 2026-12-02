@@ -78,8 +78,11 @@ jobs:
         with:
           cache-disabled: true
 
+      # Without the functional tests: their test builds download and run code that this build's
+      # verification metadata does not cover (the Kotlin Gradle plug-in and its dependencies), and it
+      # must not run on the runner before the step with the secrets. CI runs them on every change.
       - name: Build and test
-        run: ./gradlew build -PPUB_VERSION="$VERSION"
+        run: ./gradlew build -x functionalTest -PPUB_VERSION="$VERSION"
 
       # The only step that sees the secrets. First checks the Portal credentials, that the version
       # is not there yet and the metadata of both plug-ins, without uploading; then signs every
