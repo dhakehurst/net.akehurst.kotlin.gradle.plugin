@@ -44,7 +44,7 @@ jobs:
                   | select(.body | startswith("## Review record"))
                   | (.body | split("\n") | map(rtrimstr("\r") | rtrimstr(" "))) as $lines
                   | select($lines | any(. == "Head commit: " + $sha or . == "Head commit: `" + $sha + "`"))
-                  | ([$lines[] | select(startswith("Result: "))] | last // "Result: none") + " " + .html_url
+                  | ([$lines[] | select(startswith("Result: "))] | last // "Result: none") + "\t" + .html_url
                   ' <<<"$comments")
             if [ -n "$records" ]; then latest=$(tail -n 1 <<<"$records"); fi
             page=$((page + 1))
@@ -53,11 +53,11 @@ jobs:
             echo "::error::No review record names head commit $HEAD_SHA. The reviewing session posts one (see AGENTS.md) and then re-runs this job."
             exit 1
           fi
-          case "$latest" in
-            "Result: approve "*) ;;
-            *)
-              echo "::error::The latest review record for $HEAD_SHA does not approve it: $latest"
-              exit 1
-              ;;
-          esac
-          echo "Review record approving $HEAD_SHA: ${latest#Result: approve }"
+          # The result line must be exactly "Result: approve"; anything else does not approve.
+          result=${latest%%$'\t'*}
+          url=${latest#*$'\t'}
+          if [ "$result" != "Result: approve" ]; then
+            echo "::error::The latest review record for $HEAD_SHA does not approve it ($result): $url"
+            exit 1
+          fi
+          echo "Review record approving $HEAD_SHA: $url"
