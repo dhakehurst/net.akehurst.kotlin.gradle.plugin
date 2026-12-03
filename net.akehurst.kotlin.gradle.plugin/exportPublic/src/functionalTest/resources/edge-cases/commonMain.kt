@@ -1,4 +1,4 @@
-
+// Test data for ExportPublicFunctionalTest: declarations that exportPublic must handle. Not compiled by this build.
 package test.exportPublic
 
 import kotlin.js.JsExport
