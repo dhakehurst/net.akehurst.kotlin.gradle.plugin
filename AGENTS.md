@@ -49,9 +49,10 @@ Where these instructions and the person who owns the repository differ, ask the 
   until it is reviewed. That review may refer to the earlier record and cover only the new commits.
 - Merge an `inwork` pull request only when CI is green on its current head, including the "Review"
   check, and it is up to date with its base. The pull request from `inwork-<version>`
-  into `main` is made for a release, and the owner reviews and merges it. The owner also approves
-  every change to CI workflows, publishing or signing configuration, and these instruction files
-  before it reaches `main`.
+  into `main` is made for a release. Like every pull request, a separate agent session reviews it,
+  posts its review record and re-runs the "Review" check; the owner then reviews it too and merges it.
+  The owner also approves every change to CI workflows, publishing or signing configuration, and
+  these instruction files before it reaches `main`.
 - Never change the settings of the repository, the CI system or the registry (branch protection,
   access rights, the `release` environment and its secrets, signing and publishing credentials, agent
   permissions), start the Release workflow or publish a release, publish an advisory, or approve your
