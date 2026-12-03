@@ -2,7 +2,8 @@
 # Started only by hand by the owner (Actions > Release > Run workflow), only on main, and only
 # after the owner approves the deployment to the 'release' environment, which holds the secrets.
 # Agents never start it (AGT-05). Actions are pinned by full commit SHA; the version is in the
-# trailing comment.
+# trailing comment. Only the GitHub release job may write to the repository, and only the attest job
+# holds the OIDC token; neither runs the build (BLD-04).
 name: Release
 
 on:
@@ -13,7 +14,7 @@ on:
         required: true
         type: string
 
-# Nothing in this workflow may write unless the release job says so (BLD-04).
+# Nothing in this workflow may write unless a job says so (BLD-04).
 permissions:
   contents: read
 
@@ -28,10 +29,6 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 30
     environment: release
-    permissions:
-      contents: write # create the tag and the GitHub release with the SBOMs and checksums
-      id-token: write # Sigstore certificate for the build provenance attestation
-      attestations: write # store the attestation
     defaults:
       run:
         working-directory: net.akehurst.kotlin.gradle.plugin
@@ -48,6 +45,7 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
+      - uses: gradle/actions/wrapper-validation@8da46b539cd8fe6ab27ca75128919a18d757604c # v6.4.1
 
       # Guards against a typo: the version must match the catalogue (with or without -SNAPSHOT).
       - name: Check the version against gradle/libs.versions.toml
@@ -108,35 +106,65 @@ jobs:
           (cd ../release-assets && sha256sum * > SHA256SUMS)
           cat ../release-assets/SHA256SUMS
 
-      # Kept with the run, so the assets survive if creating the GitHub release fails.
+      # Kept with the run: the attest and GitHub release jobs take the assets from here, and they
+      # survive if either of those jobs fails.
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: release-assets-${{ inputs.version }}
           path: release-assets/
+          if-no-files-found: error
           retention-days: 90
 
-      # Signed SLSA build provenance for the jars and SBOMs: proves which workflow run, commit and
-      # repository built each file. Check with: gh attestation verify <file> --repo <owner/repo>
-      # Runs after the assets are saved; if it fails, the GitHub release is still created (the
-      # plug-ins are already on the Portal) and the job fails at the end, so it can be attested later.
-      - name: Attest build provenance
-        id: attest
-        continue-on-error: true
-        uses: actions/attest-build-provenance@4d101475d8b20a2381f78447822ac1eab6504dd8 # v4.2.2
+  # Signed SLSA build provenance for the jars and SBOMs: proves which workflow run, commit and
+  # repository built each file. Check with: gh attestation verify <file> --repo <owner/repo>
+  # A job that runs no build and no third-party code apart from the GitHub actions below, so that
+  # only it holds the OIDC token. If it fails, "Re-run failed jobs" attests the saved assets.
+  attest:
+    name: Attest the published files
+    needs: release
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      id-token: write # Sigstore certificate for the build provenance attestation
+      attestations: write # store the attestation
+    steps:
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
         with:
-          subject-checksums: release-assets/SHA256SUMS
+          name: release-assets-${{ inputs.version }}
+          path: ${{ runner.temp }}/assets
+      - uses: actions/attest-build-provenance@4d101475d8b20a2381f78447822ac1eab6504dd8 # v4.2.2
+        with:
+          subject-checksums: ${{ runner.temp }}/assets/SHA256SUMS
 
-      # DEP-09: the SBOMs are published with the release; the Plugin Portal does not take them.
+  # DEP-09: the SBOMs are published with the release; the Plugin Portal does not take them.
+  # A separate job, so that the job with a write token runs no build and no third-party action. It
+  # runs once the plug-ins are published, even if the attestation failed, so that the release is
+  # recorded.
+  github-release:
+    name: Tag and create the GitHub release
+    needs: [release, attest]
+    if: ${{ !cancelled() && needs.release.result == 'success' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: write # create the tag and the GitHub release with the SBOMs and checksums
+    steps:
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: release-assets-${{ inputs.version }}
+          path: ${{ runner.temp }}/assets
       - name: Tag and create the GitHub release
         env:
           GH_TOKEN: ${{ github.token }}
+          VERSION: ${{ inputs.version }}
+          ASSETS: ${{ runner.temp }}/assets
+          ATTEST_RESULT: ${{ needs.attest.result }}
         run: |
-          gh release create "v$VERSION" ../release-assets/* \
+          if [ "$ATTEST_RESULT" = success ]; then
+            attest="Build provenance attested."
+          else
+            attest="The build provenance attestation FAILED (job result: $ATTEST_RESULT); re-run the failed jobs to attest the saved assets."
+          fi
+          gh release create "v$VERSION" "$ASSETS"/* \
             --repo "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" \
-            --title "$VERSION" --notes "Published to the Gradle Plugin Portal. SBOMs (CycloneDX) and SHA-256 checksums attached."
-
-      - name: Fail if the attestation failed
-        if: steps.attest.outcome == 'failure'
-        run: |
-          echo "::error::Published and released, but the build provenance attestation failed. Attest the saved assets in a new run."
-          exit 1
+            --title "$VERSION" --notes "Published to the Gradle Plugin Portal. SBOMs (CycloneDX) and SHA-256 checksums attached. $attest"
