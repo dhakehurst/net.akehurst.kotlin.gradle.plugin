@@ -31,6 +31,19 @@ plugins {
     alias(libs.plugins.cyclonedx)
 }
 
+// The SBOM timestamp is the time of the commit built from, never the clock of the machine that built
+// it, so that rebuilding a commit gives byte-identical SBOMs (KMP-11). Where and when a release was
+// built is recorded by its build provenance attestation.
+fun git(vararg args: String): String = try {
+    providers.exec {
+        commandLine("git", *args)
+        environment("TZ", "UTC")
+        isIgnoreExitValue = true
+    }.standardOutput.asText.get().trim()
+} catch (e: Exception) {
+    "" // no git, for example a build from a source archive
+}
+val gitCommitTime = git("log", "-1", "--format=%cd", "--date=format-local:%Y-%m-%dT%H:%M:%SZ").ifEmpty { "unknown" }
 
 allprojects {
     fun getProjectProperty(s: String) = project.findProperty(s) as String?
@@ -79,6 +92,19 @@ subprojects {
         organizationalEntity = org.cyclonedx.model.OrganizationalEntity().apply {
             name = "Dr. David H. Akehurst"
             urls = listOf("https://github.com/dhakehurst/net.akehurst.kotlin.gradle.plugin")
+        }
+        // Reproducible SBOM (KMP-11): no random serial number, no CI run reference, and the commit time
+        // in place of the time the SBOM was written. The release attestation records the CI run.
+        includeBomSerialNumber = false
+        includeBuildSystem = false
+        val sbomTime = gitCommitTime
+        if (sbomTime != "unknown") doLast {
+            // Fails if the plug-in's output format changes, rather than silently losing reproducibility.
+            val file = jsonOutput.get().asFile
+            val text = file.readText()
+            val regex = Regex(""""timestamp"\s*:\s*"[^"]*"""")
+            check(regex.containsMatchIn(text)) { "No SBOM timestamp found in $file" }
+            file.writeText(text.replaceFirst(regex, "\"timestamp\" : \"$sbomTime\""))
         }
     }
 

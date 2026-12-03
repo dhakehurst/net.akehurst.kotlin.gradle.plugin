@@ -128,10 +128,23 @@ jobs:
           done
           find "$repo" -path "*/$VERSION/*" -name '*.asc' | sort
           exit $missing
-      # KMP-11: a second clean build from the same commit must give byte-identical jars.
-      - name: Check the jars are reproducible
+      # KMP-11: a second build, from clean and without any build cache, must publish the same bytes:
+      # jars, POMs, Gradle module metadata, plug-in markers and SBOMs. Signatures are left out: they
+      # differ on every run.
+      - name: Check the build is reproducible
         run: |
-          sha256sum .gradle-build/*/libs/*.jar | tee "$RUNNER_TEMP/first.sha256"
+          repo="$HOME/.m2/repository/net/akehurst/kotlin/gradle/plugin"
+          sums() {
+            { find "$repo" -path "*/$VERSION/*" -type f ! -name '*.asc' ! -name 'maven-metadata*' -print0 | xargs -0 -r sha256sum
+              sha256sum .gradle-build/*/reports/sbom/*-"$VERSION"-cyclonedx.json
+            } | sed "s#$HOME/.m2/repository/##" | LC_ALL=C sort -k2
+          }
+          sums > "$RUNNER_TEMP/first.sha256"
+          find "$repo" -type d -name "$VERSION" -prune -exec rm -rf {} +
           ./gradlew clean
-          ./gradlew assemble -PPUB_VERSION="$VERSION"
-          sha256sum --check "$RUNNER_TEMP/first.sha256"
+          export ORG_GRADLE_PROJECT_signingInMemoryKey="$(cat "$RUNNER_TEMP/key.asc")"
+          export ORG_GRADLE_PROJECT_signingInMemoryKeyPassword=dryrun
+          ./gradlew publishToMavenLocal cyclonedxDirectBom -PPUB_VERSION="$VERSION" --no-build-cache
+          sums > "$RUNNER_TEMP/second.sha256"
+          echo "$(wc -l < "$RUNNER_TEMP/first.sha256") files compared"
+          diff "$RUNNER_TEMP/first.sha256" "$RUNNER_TEMP/second.sha256"
