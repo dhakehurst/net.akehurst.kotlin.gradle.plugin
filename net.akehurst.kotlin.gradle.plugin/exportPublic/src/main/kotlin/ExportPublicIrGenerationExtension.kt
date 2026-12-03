@@ -28,7 +28,8 @@ import org.jetbrains.kotlin.name.Name
 
 class ExportPublicIrGenerationExtension(
     private val messageCollector: MessageCollector,
-    private val exportPatterns: List<String>
+    private val exportPatterns: List<String>,
+    private val excludePatterns: List<String> = emptyList()
 ) : IrGenerationExtension {
 
     companion object {
@@ -47,6 +48,8 @@ class ExportPublicIrGenerationExtension(
         }
     }
 
+    private val excludePatternsRegex = excludePatterns.filter { it.isNotBlank() }.map { it.toRegexFromGlob('.') }
+
     private val exportableCache = mutableMapOf<Any, Boolean>()
     private lateinit var irBuiltIns: IrBuiltIns
 
@@ -56,6 +59,10 @@ class ExportPublicIrGenerationExtension(
         messageCollector.report(
             CompilerMessageSeverity.INFO,
             "Exporting declarations that match one of: ${exportPatterns.map { "'$it'" }}"
+        )
+        if (excludePatterns.isNotEmpty()) messageCollector.report(
+            CompilerMessageSeverity.INFO,
+            "Not exporting declarations that match one of: ${excludePatterns.map { "'$it'" }}"
         )
         messageCollector.report(
             CompilerMessageSeverity.LOGGING,
@@ -86,8 +93,13 @@ class ExportPublicIrGenerationExtension(
                 }
             }
 
-            private fun checkIfStrong(test: () -> Boolean, lazyMessage: () -> String): Boolean =
-                checkIf(CompilerMessageSeverity.STRONG_WARNING, test, lazyMessage)
+            // A declaration that the user asked to export (it matches exportPatterns, or there are none,
+            // and it is not excluded) but that cannot be exported: a warning that says how to resolve it.
+            private fun checkIfNotExportable(qName: String, test: () -> Boolean, lazyMessage: () -> String): Boolean =
+                checkIf(CompilerMessageSeverity.STRONG_WARNING, test) {
+                    "${lazyMessage()}\n  To resolve this, change the code so that it can be exported (for example, " +
+                        "give overloads distinct names with @JsName), or add '$qName' to exportPublic.excludePatterns."
+                }
 
             private fun checkIfInfo(test: () -> Boolean, lazyMessage: () -> String): Boolean =
                 checkIf(CompilerMessageSeverity.INFO, test, lazyMessage)
@@ -119,40 +131,44 @@ class ExportPublicIrGenerationExtension(
                             { noPatternsOrMatchesOn(declaration.kotlinFqName.asString(), exportPatternsRegex).not() },
                             { "$msg it is not matched by the glob filter" }) -> super.visitClass(declaration)
 
-                        checkIfStrong(
+                        checkIfInfo(
+                            { matchesAnyOf(declaration.kotlinFqName.asString(), excludePatternsRegex) },
+                            { "$msg it is matched by excludePatterns" }) -> super.visitClass(declaration)
+
+                        checkIfNotExportable(declaration.kotlinFqName.asString(),
                             { declaration.isExpect },
                             { "$msg it is an 'expect' class" }) -> super.visitClass(declaration)
 
-                        checkIfStrong(
+                        checkIfNotExportable(declaration.kotlinFqName.asString(),
                             { declaration.isExternal },
                             { "$msg it is an 'external' class" }) -> super.visitClass(declaration)
 
-                        checkIfStrong(
+                        checkIfNotExportable(declaration.kotlinFqName.asString(),
                             { declaration.isValue },
                             { "$msg it is a 'value' class" }) -> super.visitClass(declaration)
 
-                        checkIfStrong(
+                        checkIfNotExportable(declaration.kotlinFqName.asString(),
                             { declaration.isAnnotationClass },
                             { "$msg it is an annotation class" }) -> super.visitClass(declaration)
 
-                        checkIfStrong(
+                        checkIfNotExportable(declaration.kotlinFqName.asString(),
                             { declaration.nonExportableSuperTypes.isNotEmpty() },
                             { "$msg it has superTypes that are not exportable ${declaration.nonExportableSuperTypes.asLineSeparatedString}" })
                         -> super.visitClass(declaration)
 
-                        checkIfStrong({ declaration.nonExportableConstructors.isNotEmpty() },
+                        checkIfNotExportable(declaration.kotlinFqName.asString(), { declaration.nonExportableConstructors.isNotEmpty() },
                             { "$msg it has constructors that are not exportable ${declaration.nonExportableConstructors.asLineSeparatedString}" })
                             -> super.visitClass(declaration)
 
-                        checkIfStrong({ declaration.nonExportableProperties.isNotEmpty() },
+                        checkIfNotExportable(declaration.kotlinFqName.asString(), { declaration.nonExportableProperties.isNotEmpty() },
                             { "$msg it has properties that are not exportable ${declaration.nonExportableProperties.asLineSeparatedString}" })
                         -> super.visitClass(declaration)
 
-                        checkIfStrong({ declaration.nonExportableMethods.isNotEmpty() },
+                        checkIfNotExportable(declaration.kotlinFqName.asString(), { declaration.nonExportableMethods.isNotEmpty() },
                             { "$msg it has methods that are not exportable ${declaration.nonExportableMethods.asLineSeparatedString}" })
                         -> super.visitClass(declaration)
 
-                        checkIfStrong({ declaration.overloadedMethods.isNotEmpty() },
+                        checkIfNotExportable(declaration.kotlinFqName.asString(), { declaration.overloadedMethods.isNotEmpty() },
                             { "$msg it has overloaded methods which could cause a call ambiguity in JavaScript ${declaration.overloadedMethods.asLineSeparatedString}" })
                         -> super.visitClass(declaration)
 
@@ -206,34 +222,38 @@ class ExportPublicIrGenerationExtension(
                             { noPatternsOrMatchesOn(declaration.kotlinFqName.asString(), exportPatternsRegex).not() },
                             { "$msg not matched by the glob filter" }) -> super.visitFunction(declaration)
 
-                        checkIfStrong(
+                        checkIfInfo(
+                            { matchesAnyOf(declaration.kotlinFqName.asString(), excludePatternsRegex) },
+                            { "$msg it is matched by excludePatterns" }) -> super.visitFunction(declaration)
+
+                        checkIfNotExportable(declaration.kotlinFqName.asString(),
                             { declaration.isExpect },
                             { "$msg it is an 'expect' function" }) -> super.visitFunction(declaration)
 
-                        checkIfStrong(
+                        checkIfNotExportable(declaration.kotlinFqName.asString(),
                             { declaration.isExternal },
                             { "$msg it is an 'external' function" }) -> super.visitFunction(declaration)
 
-                        checkIfStrong(
+                        checkIfNotExportable(declaration.kotlinFqName.asString(),
                             { declaration.isInline },
                             { "$msg it is an 'inline' function" }) -> super.visitFunction(declaration)
 
-                        checkIfStrong(
+                        checkIfNotExportable(declaration.kotlinFqName.asString(),
                             { declaration.returnType.isExportable.not() },
                             { "$msg it has a non-exportable return type" }) -> super.visitFunction(declaration)
 
-                        checkIfStrong(
+                        checkIfNotExportable(declaration.kotlinFqName.asString(),
                             { null != declaration.dispatchReceiverParameter && declaration.dispatchReceiverParameter!!.type.isExportable.not() },
                             { "$msg it has a non-exportable dispatch receiver parameter" }) -> super.visitFunction(
                             declaration
                         )
 
-                        checkIfStrong(
+                        checkIfNotExportable(declaration.kotlinFqName.asString(),
                             //{ null != declaration.extensionReceiverParameter && declaration.extensionReceiverParameter!!.type.isExportable.not() },
                             { declaration.hasShape(extensionReceiver = true) && declaration.parameters.first { it.kind== IrParameterKind.ExtensionReceiver}.type.isExportable.not() },
                             { "$msg it has a non-exportable extension receiver parameter" }) -> super.visitFunction(declaration)
 
-                        checkIfStrong(
+                        checkIfNotExportable(declaration.kotlinFqName.asString(),
                             { declaration.parameters.all { it.type.isExportable }.not() },
                             { "$msg it has a non-exportable parameter" }) -> super.visitFunction(declaration)
 
@@ -295,6 +315,10 @@ class ExportPublicIrGenerationExtension(
                             { noPatternsOrMatchesOn(declaration.kotlinFqName.asString(), exportPatternsRegex).not() },
                             { "$msg not matched by the glob filter" }) -> super.visitProperty(declaration)
 
+                        checkIfInfo(
+                            { matchesAnyOf(declaration.kotlinFqName.asString(), excludePatternsRegex) },
+                            { "$msg matched by excludePatterns" }) -> super.visitProperty(declaration)
+
                         else -> {
                             messageCollector.report(
                                 CompilerMessageSeverity.INFO,
@@ -320,6 +344,9 @@ class ExportPublicIrGenerationExtension(
         moduleFragment.transform(exportVisitor, null)
 
     }
+
+    private fun matchesAnyOf(qName: String, patternsRegex: List<Regex>): Boolean =
+        patternsRegex.any { it.matches(qName) }
 
     private fun noPatternsOrMatchesOn(qName: String, exportPatternsRegex: List<Regex>): Boolean =
         exportPatternsRegex.isEmpty() || exportPatternsRegex.any { it.matches(qName) }

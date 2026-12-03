@@ -85,8 +85,8 @@ class ExportPublicFunctionalTest {
      * expect/actual, `dynamic` and others (src/functionalTest/resources/edge-cases). These are the cases most
      * likely to break when the Kotlin compiler's internal API changes.
      */
-    @Test
-    fun exports_what_JavaScript_can_use_and_skips_the_rest() {
+    /** Compiles the edge cases (src/functionalTest/resources/edge-cases) with the given build script additions. */
+    private fun compileEdgeCases(extraConfig: String = "", expectFailure: Boolean = false): Pair<org.gradle.testkit.runner.BuildResult, String> {
         val build = TestBuild(dir)
         build.file("build.gradle.kts").writeText(
             """
@@ -101,33 +101,98 @@ class ExportPublicFunctionalTest {
                     generateTypeScriptDefinitions()
                 }
             }
+            $extraConfig
             """.trimIndent()
         )
         build.file("src/commonMain/kotlin/test/exportPublic/commonMain.kt").writeText(resource("edge-cases/commonMain.kt"))
         build.file("src/jsMain/kotlin/test/exportPublic/jsMain.kt").writeText(resource("edge-cases/jsMain.kt"))
-        val result = build.build("compileProductionLibraryKotlinJs", "-x", "jsProductionLibraryValidateGeneratedByCompilerTypeScript")
+        val args = arrayOf("compileProductionLibraryKotlinJs", "-x", "jsProductionLibraryValidateGeneratedByCompilerTypeScript")
+        val result = if (expectFailure) build.buildAndFail(*args) else build.build(*args)
         val dts = dir.walkTopDown().filter { it.isFile && it.name.endsWith(".d.ts") }.joinToString("\n") { it.readText() }
+        return result to dts
+    }
+
+    private fun declaredIn(dts: String, name: String) = Regex("""\b(class|interface|function) $name\b""").containsMatchIn(dts)
+
+    /** Not exportable to JavaScript; each is skipped with a warning. */
+    private val notExportable = listOf(
+        "ValueClass", "OverloadedMeths", "NonExpMeth", "WithStarProjectionFuncParam", "KotlinxReflect",
+        "functionWithNonExportableParameter", "functionWithNonExportableExtensionReceiverParameter",
+    )
+
+    /**
+     * Declarations that the plug-in must handle without breaking the compile: non-public, already exported,
+     * objects, enums, value classes, overloads, star projections, KClass and KFunction types, type parameters,
+     * expect/actual, `dynamic` and others (src/functionalTest/resources/edge-cases). These are the cases most
+     * likely to break when the Kotlin compiler's internal API changes.
+     */
+    @Test
+    fun exports_what_JavaScript_can_use_and_skips_the_rest() {
+        val (result, dts) = compileEdgeCases()
         assertFalse("Error exporting" in result.output, "the plug-in reported an error:\n${result.output}")
 
-        fun declared(name: String) = Regex("""\b(class|interface|function) $name\b""").containsMatchIn(dts)
         val exported = listOf(
             "APublicClass", "InnerClass", "AlreadyExportedClass", "AnObject", "AnEnum", "EnumProp", "WithNullableProp",
             "AException", "AThrowable", "AnAbstractClass", "WithAbstractProp", "WithInternalProperty",
             "OverloadedPrivateMeths", "WithTypeParameter", "IA", "IB", "expectedFunction", "withDynamic",
         )
-        exported.forEach { assertTrue(declared(it), "$it must be exported:\n$dts") }
-        listOf("APrivateClass", "AnInternalClass").forEach { assertFalse(declared(it), "$it is not public:\n$dts") }
+        exported.forEach { assertTrue(declaredIn(dts, it), "$it must be exported:\n$dts") }
+        listOf("APrivateClass", "AnInternalClass").forEach { assertFalse(declaredIn(dts, it), "$it is not public:\n$dts") }
         assertFalse("internalProp" in dts, "an internal property must not be exported:\n$dts")
 
-        // Not exportable to JavaScript: skipped with a warning that names the declaration, and the build goes on.
-        val skipped = listOf(
-            "ValueClass", "OverloadedMeths", "NonExpMeth", "WithStarProjectionFuncParam", "KotlinxReflect",
-            "functionWithNonExportableParameter", "functionWithNonExportableExtensionReceiverParameter",
-        )
-        skipped.forEach {
-            assertFalse(declared(it), "$it must not be exported:\n$dts")
+        // Not exportable to JavaScript: skipped with a warning that names the declaration and says how to
+        // resolve it, and the build goes on.
+        notExportable.forEach {
+            assertFalse(declaredIn(dts, it), "$it must not be exported:\n$dts")
             assertContains(result.output, "Will not export test.exportPublic.$it,")
+            assertContains(result.output, "add 'test.exportPublic.$it' to exportPublic.excludePatterns")
         }
+    }
+
+    /** With warnings as errors, a declaration that cannot be exported fails the build until it is excluded. */
+    @Test
+    fun excludePatterns_turns_the_warnings_off_so_warnings_as_errors_passes() {
+        // The edge cases use @JsExport, which needs an opt-in; without it the compiler warns about that too.
+        val werror = """
+            kotlin {
+                compilerOptions { allWarningsAsErrors.set(true) }
+                sourceSets.all { languageSettings.optIn("kotlin.js.ExperimentalJsExport") }
+            }
+        """.trimIndent()
+        val (failed, _) = compileEdgeCases(werror, expectFailure = true)
+        // Every declaration that could not be exported is named in a warning; exclude exactly those.
+        val warned = Regex("""Will not export (test\.exportPublic\.\w+),""").findAll(failed.output).map { it.groupValues[1] }.toSet()
+        notExportable.forEach { assertTrue("test.exportPublic.$it" in warned, "no warning for $it:\n${failed.output}") }
+        warned.forEach { assertContains(failed.output, "add '$it' to exportPublic.excludePatterns") }
+
+        val excludes = warned.joinToString { "\"$it\"" }
+        val (result, dts) = compileEdgeCases(
+            """
+            $werror
+            exportPublic {
+                excludePatterns.set(listOf($excludes))
+            }
+            """.trimIndent()
+        )
+        warned.forEach {
+            assertFalse(declaredIn(dts, it.substringAfterLast('.')), "$it is excluded:\n$dts")
+            assertFalse("Will not export $it," in result.output, "$it is excluded, so no warning:\n${result.output}")
+        }
+        assertTrue(declaredIn(dts, "APublicClass"), "APublicClass is not excluded:\n$dts")
+    }
+
+    @Test
+    fun excludePatterns_wins_over_exportPatterns() {
+        val dts = compileJsLibrary(
+            """
+            exportPublic {
+                exportPatterns.set(listOf("test.**"))
+                excludePatterns.set(listOf("test.other.*"))
+            }
+            """.trimIndent()
+        )
+        assertContains(dts, "class Greeter")
+        assertFalse("class Other" in dts, "test.other.Other is excluded:\n$dts")
     }
 
     private fun resource(path: String): String =

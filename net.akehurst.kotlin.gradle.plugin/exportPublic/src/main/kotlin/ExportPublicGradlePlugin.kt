@@ -41,7 +41,8 @@ class ExportPublicGradlePlugin : KotlinCompilerPluginSupportPlugin {
         val extension = project.extensions.getByType(ExportPublicGradlePluginExtension::class.java)
         return project.provider {
             listOf(
-                SubpluginOption(key = ExportPublicCommandLineProcessor.OPTION_exportPatterns, value = extension.exportPatterns.get().joinToString(separator = File.pathSeparator))
+                SubpluginOption(key = ExportPublicCommandLineProcessor.OPTION_exportPatterns, value = extension.exportPatterns.get().joinToString(separator = File.pathSeparator)),
+                SubpluginOption(key = ExportPublicCommandLineProcessor.OPTION_excludePatterns, value = extension.excludePatterns.get().joinToString(separator = File.pathSeparator))
             )
         }
         //return project.provider { emptyList() }
@@ -54,7 +55,14 @@ open class ExportPublicGradlePluginExtension(objects: ObjectFactory) {
         val NAME = "exportPublic"
     }
 
+    /** Glob patterns of qualified names to export. Empty (the default): every public declaration. */
     val exportPatterns = objects.listProperty(String::class.java)
+
+    /**
+     * Glob patterns of qualified names never to export, even if exportPatterns matches them. Use it for
+     * declarations that cannot be exported to JavaScript: they then get an info message, not a warning.
+     */
+    val excludePatterns = objects.listProperty(String::class.java)
 
 }
 
@@ -63,6 +71,8 @@ class ExportPublicCommandLineProcessor : CommandLineProcessor {
     companion object {
          const val OPTION_exportPatterns = "exportPatterns"
         val ARG_exportPatterns = CompilerConfigurationKey<List<String>>(OPTION_exportPatterns)
+        const val OPTION_excludePatterns = "excludePatterns"
+        val ARG_excludePatterns = CompilerConfigurationKey<List<String>>(OPTION_excludePatterns)
     }
 
     override val pluginId: String = KotlinPluginInfo.KOTLIN_PLUGIN_ID
@@ -72,6 +82,12 @@ class ExportPublicCommandLineProcessor : CommandLineProcessor {
             optionName = OPTION_exportPatterns,
             valueDescription = "List<Glob-Pattern-String>",
             description = "items with qualified name that match the pattern will be exported",
+            required = false,
+        ),
+        CliOption(
+            optionName = OPTION_excludePatterns,
+            valueDescription = "List<Glob-Pattern-String>",
+            description = "items with qualified name that match the pattern will not be exported",
             required = false,
         )
     )
@@ -83,6 +99,7 @@ class ExportPublicCommandLineProcessor : CommandLineProcessor {
     ) {
         return when (option.optionName) {
             OPTION_exportPatterns -> configuration.put(ARG_exportPatterns, value.split(File.pathSeparator).toList())
+            OPTION_excludePatterns -> configuration.put(ARG_excludePatterns, value.split(File.pathSeparator).toList())
             else -> throw IllegalArgumentException("Unexpected config option ${option.optionName}")
         }
     }
@@ -106,7 +123,9 @@ class ExportPublicComponentRegistrar(
         val messageCollector = configuration[CommonConfigurationKeys.MESSAGE_COLLECTOR_KEY]!!//, MessageCollector.NONE)
         val exportPatterns = configuration.get(ExportPublicCommandLineProcessor.ARG_exportPatterns, defaultExportPatterns).filter { it.isNotBlank() }
 
-        IrGenerationExtension.registerExtension(ExportPublicIrGenerationExtension(messageCollector,exportPatterns))
+        val excludePatterns = configuration.get(ExportPublicCommandLineProcessor.ARG_excludePatterns, emptyList()).filter { it.isNotBlank() }
+
+        IrGenerationExtension.registerExtension(ExportPublicIrGenerationExtension(messageCollector, exportPatterns, excludePatterns))
 
         //val enumToSealedClass = EnumToSealedClassIrGenerationExtension(messageCollector)
         //IrGenerationExtension.registerExtension(project, enumToSealedClass)
