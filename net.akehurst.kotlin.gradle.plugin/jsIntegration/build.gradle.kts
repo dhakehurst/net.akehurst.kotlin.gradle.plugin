@@ -50,7 +50,9 @@ tasks.withType<org.jetbrains.kotlin.gradle.tasks.KotlinCompilationTask<org.jetbr
         languageVersion.set(kotlin_languageVersion)
         apiVersion.set(kotlin_apiVersion)
         jvmTarget.set(jvmTargetVersion)
-        //freeCompilerArgs.add("-opt-in=org.jetbrains.kotlin.compiler.plugin.ExperimentalCompilerApi")
+        // A new compiler warning fails the build (KMP-10). Keep a warning only with a
+        // @Suppress and a comment saying why.
+        allWarningsAsErrors.set(true)
     }
 }
 
