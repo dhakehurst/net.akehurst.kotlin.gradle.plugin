@@ -203,8 +203,9 @@ then builds and tests, signs every artefact with the CI key, publishes both plug
 SHA-256 checksums of all published files. The owner fills in the change log of the draft and publishes
 it, which creates the tag `v<version>`.
 
-Each release has a signed build provenance attestation for its jars and SBOMs, issued by GitHub for
-the release workflow run. Check a jar with
+Each release has a signed build provenance attestation for all its published files (jars, sources and
+javadoc jars, POMs, module metadata and signatures) and its SBOMs, issued by GitHub for the release
+workflow run. Check a jar with
 `gh attestation verify <jar> --repo dhakehurst/net.akehurst.kotlin.gradle.plugin`.
 
 The jars are reproducible: they contain the version, git commit and commit time, but no build time,
@@ -220,7 +221,7 @@ Owner set-up of the `release` environment: required reviewer (the owner), deploy
 If a release fails part-way: before `publishPlugins` uploads, nothing is published and the workflow can be
 run again. If the Plugin Portal already has the version (it never replaces one) but the draft GitHub
 release is missing, re-run the failed "Create the draft GitHub release" job, which takes the assets saved
-on the run; if only one plug-in was uploaded, bump `project`
+on the run (if that job failed after it created the draft, delete the partial draft first); if only one plug-in was uploaded, bump `project`
 in `gradle/libs.versions.toml` on `main` (through the usual pull request) and release the next patch version.
 
 The CI job "Release dry run" runs the same build on every change, signing with a throwaway key and
