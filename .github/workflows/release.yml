@@ -84,8 +84,10 @@ jobs:
 
       # The only step that sees the secrets. First checks the Portal credentials, that the version
       # is not there yet and the metadata of both plug-ins, without uploading; then signs every
-      # artefact with the CI key (BLD-06), publishes, and writes the SBOMs, all in one Gradle run, so
-      # the jars hashed below are the ones uploaded. publishPlugins fails if no signing key is set.
+      # artefact with the CI key (BLD-06), publishes, writes the SBOMs and writes the same published
+      # files to a local repository, all in one Gradle run, so the files hashed below are the bytes
+      # uploaded. The Portal makes its own plug-in marker POMs, so the markers are not written there.
+      # publishPlugins fails if no signing key is set.
       - name: Sign and publish to the Gradle Plugin Portal
         env:
           ORG_GRADLE_PROJECT_signingInMemoryKey: ${{ secrets.SIGNING_KEY }}
@@ -94,16 +96,27 @@ jobs:
           GRADLE_PUBLISH_SECRET: ${{ secrets.GRADLE_PUBLISH_SECRET }}
         run: |
           ./gradlew publishPlugins --validate-only -PPUB_VERSION="$VERSION"
-          ./gradlew publishPlugins cyclonedxDirectBom -PPUB_VERSION="$VERSION"
+          ./gradlew publishPlugins \
+            :exportPublic:publishPluginMavenPublicationToMavenLocal \
+            :jsIntegration:publishPluginMavenPublicationToMavenLocal \
+            cyclonedxDirectBom -PPUB_VERSION="$VERSION" -Dmaven.repo.local="$RUNNER_TEMP/published"
 
-      - name: SBOMs and checksums of the published jars
+      # SHA256SUMS of every published file (jars, sources and javadoc jars, POMs, module metadata and
+      # signatures) and of the SBOMs. The attest job attests them all.
+      - name: SBOMs and checksums of the published files
         run: |
           mkdir -p ../release-assets
           for p in exportPublic jsIntegration; do
             cp ".gradle-build/$p/reports/sbom/$p-$VERSION-cyclonedx.json" ../release-assets/
             cp ".gradle-build/$p/libs/$p-$VERSION.jar" ../release-assets/
           done
-          (cd ../release-assets && sha256sum * > SHA256SUMS)
+          (cd "$RUNNER_TEMP/published" \
+            && find . -type f -path "*/$VERSION/*" ! -name 'maven-metadata*' -printf '%P\n' | LC_ALL=C sort \
+            | xargs -r -d '\n' sha256sum) > ../release-assets/SHA256SUMS
+          # 2 plug-ins x (jar, sources, javadoc, pom, module), each with its signature
+          n=$(wc -l < ../release-assets/SHA256SUMS)
+          if [ "$n" -ne 20 ]; then echo "::error::Expected 20 published files, found $n"; exit 1; fi
+          (cd ../release-assets && sha256sum *-cyclonedx.json) >> ../release-assets/SHA256SUMS
           cat ../release-assets/SHA256SUMS
 
       # Kept with the run: the attest and GitHub release jobs take the assets from here, and they
@@ -138,12 +151,11 @@ jobs:
 
   # DEP-09: the SBOMs are published with the release; the Plugin Portal does not take them.
   # A separate job, so that the job with a write token runs no build and no third-party action. It
-  # runs once the plug-ins are published, even if the attestation failed, so that the release is
-  # recorded.
+  # does not wait for the attestation: a failed attestation is re-run on its own ("Re-run failed
+  # jobs") without creating the release again.
   github-release:
     name: Tag and create the GitHub release
-    needs: [release, attest]
-    if: ${{ !cancelled() && needs.release.result == 'success' }}
+    needs: release
     runs-on: ubuntu-latest
     timeout-minutes: 10
     permissions:
@@ -158,13 +170,7 @@ jobs:
           GH_TOKEN: ${{ github.token }}
           VERSION: ${{ inputs.version }}
           ASSETS: ${{ runner.temp }}/assets
-          ATTEST_RESULT: ${{ needs.attest.result }}
         run: |
-          if [ "$ATTEST_RESULT" = success ]; then
-            attest="Build provenance attested."
-          else
-            attest="The build provenance attestation FAILED (job result: $ATTEST_RESULT); re-run the failed jobs to attest the saved assets."
-          fi
           gh release create "v$VERSION" "$ASSETS"/* \
             --repo "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" \
-            --title "$VERSION" --notes "Published to the Gradle Plugin Portal. SBOMs (CycloneDX) and SHA-256 checksums attached. $attest"
+            --title "$VERSION" --notes "Published to the Gradle Plugin Portal. SBOMs (CycloneDX) and SHA-256 checksums of all published files attached; the checksums carry a build provenance attestation."
