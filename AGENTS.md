@@ -17,14 +17,27 @@ Where these instructions and the person who owns the repository differ, ask the 
 - Make every change on its own branch, with a pull request into the `inwork-<version>` branch.
   Never push to `main` or to an `inwork-<version>` branch directly.
 - A separate agent session, not the one that wrote the change, reviews every pull request
-  (document 02, section 3). The review record is a comment on the pull request that names the
-  reviewer and lists each finding and how it was answered. Only the reviewing session sets the
-  review result (SRC-04, SRC-05); never set it for, or approve, your own change.
+  (document 02, section 3). The reviewer runs as a session of its own: a sub-agent started inside the
+  author's session does not count, because it shares the author's session. The reviewer reviews the
+  current head commit of the pull request, and then:
+  1. posts the review record as a comment on the pull request. The record names the reviewer (its
+     session link and model), the head commit it reviewed, each finding and how it was answered, and
+     the result: approve, or changes requested;
+  2. sets the commit status `review` on that head commit
+     (`POST /repos/{owner}/{repo}/statuses/{sha}` with `context=review`): `success` for approve,
+     `failure` for changes requested. Its description names the reviewing session, and its target URL
+     is the review comment.
+- Only the reviewing session posts the review record and sets the `review` status (SRC-04, SRC-05).
+  The author never sets them, for its own change or on behalf of the reviewer, and never approves its
+  own change. If the reviewer cannot post the record or set the status, it says so, and the author
+  asks the owner what to do.
+- A new commit on the pull request, including a merge from its base branch, has no `review` status,
+  so it needs a new review. That review may refer to the earlier record and cover only the new commits.
 - Merge an `inwork` pull request only when CI is green on its current head, it is up to date with its
-  base, and its review record is posted. The pull request from `inwork-<version>` into `main` is
-  made for a release, and the owner reviews and merges it. The owner also approves every change to
-  CI workflows, publishing or signing configuration, and these instruction files before it reaches
-  `main`.
+  base, and the `review` status on that head is `success`. The pull request from `inwork-<version>`
+  into `main` is made for a release, and the owner reviews and merges it. The owner also approves
+  every change to CI workflows, publishing or signing configuration, and these instruction files
+  before it reaches `main`.
 - Never change the settings of the repository, the CI system or the registry (branch protection,
   access rights, the `release` environment and its secrets, signing and publishing credentials, agent
   permissions), start the Release workflow or publish a release, publish an advisory, or approve your
