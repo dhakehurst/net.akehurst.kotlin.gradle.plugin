@@ -7,7 +7,7 @@ https://github.com/dhakehurst/requirements-secure-development/tree/4853791e1a810
 Status: **met**, **partly**, **not met**, **n/a**. Where a requirement is not fully met, this list gives
 only the status and a target date (GOV-09).
 
-Last checked: 2026-12-02, against `inwork-2.4.10`.
+Last checked: 2026-12-03, against `inwork-2.4.10`.
 
 | Id | Requirement | Status | Evidence |
 |----|-------------|--------|----------|
@@ -17,8 +17,8 @@ Last checked: 2026-12-02, against `inwork-2.4.10`.
 | GOV-10 | No user or sector information in public repositories | met | [AGENTS.md](../../AGENTS.md) |
 | SRC-02 | Least-privilege repository access | met | Repository settings |
 | SRC-03 | Multi-factor authentication | not met | Target 2026-12-31 |
-| SRC-04 | Protected main branch | partly | Target 2027-01-31 |
-| SRC-05 | Every change reviewed by another session | partly | Target 2027-01-31 |
+| SRC-04 | Protected main branch | met | Branch ruleset on `main` and `inwork-*`: no deletion or force-push, pull request and required checks, including the review check |
+| SRC-05 | Every change reviewed by another session | met | Review records on each pull request, checked by the required [Review](../../.github/workflows/review.yml) check; rules in [AGENTS.md](../../AGENTS.md) |
 | SRC-07 | No secrets in repository or files | met | Secret scan of the full history in [CI](../../.github/workflows/ci.yml) |
 | SRC-08 | Secret scanning | met | GitHub secret scanning with push protection; gitleaks in [CI](../../.github/workflows/ci.yml) |
 | DEP-01 | Trusted dependency sources | met | Repositories only in [settings.gradle.kts](../../net.akehurst.kotlin.gradle.plugin/settings.gradle.kts) (Maven Central, Gradle Plugin Portal) |
@@ -49,4 +49,4 @@ Last checked: 2026-12-02, against `inwork-2.4.10`.
 | AGT-06 | No weakening of checks | met | [AGENTS.md](../../AGENTS.md); review records |
 | AGT-18 | Agents keep private context out of public text | met | [AGENTS.md](../../AGENTS.md) |
 
-OSPS Baseline 2026.08.28 Level 1: not claimed yet (it needs SRC-03 and SRC-04).
+OSPS Baseline 2026.08.28 Level 1: not claimed yet (it needs SRC-03).
