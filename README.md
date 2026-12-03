@@ -71,7 +71,9 @@ exportPublic {
 }
 ```
 
-`excludePatterns` uses the same globs, and wins over `exportPatterns`.
+`excludePatterns` uses the same globs, and wins over `exportPatterns`. It only stops exportPublic adding the
+export: a declaration that has `@JsExport` in its source is still exported. A pattern for a class does not cover its
+nested classes; use `some.package.name.ValueClass.**` as well for those.
 
 This is a kotlin compiler plugin, published as a gradle-plugin, thus the gradlePluginPortal
 must be added as a repository in order for dependencies to be resolved.

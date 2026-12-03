@@ -59,8 +59,10 @@ open class ExportPublicGradlePluginExtension(objects: ObjectFactory) {
     val exportPatterns = objects.listProperty(String::class.java)
 
     /**
-     * Glob patterns of qualified names never to export, even if exportPatterns matches them. Use it for
-     * declarations that cannot be exported to JavaScript: they then get an info message, not a warning.
+     * Glob patterns of qualified names that exportPublic does not export, even if exportPatterns matches
+     * them. It only stops exportPublic adding the export: a declaration that has @JsExport itself is still
+     * exported. Use it for declarations that cannot be exported to JavaScript: they then get an info
+     * message, not a warning. A pattern for a class does not cover its nested classes; add `.**` for those.
      */
     val excludePatterns = objects.listProperty(String::class.java)
 

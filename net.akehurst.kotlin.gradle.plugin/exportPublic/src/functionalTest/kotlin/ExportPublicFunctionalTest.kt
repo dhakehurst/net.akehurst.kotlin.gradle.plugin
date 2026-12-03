@@ -160,10 +160,10 @@ class ExportPublicFunctionalTest {
             }
         """.trimIndent()
         val (failed, _) = compileEdgeCases(werror, expectFailure = true)
-        // Every declaration that could not be exported is named in a warning; exclude exactly those.
-        val warned = Regex("""Will not export (test\.exportPublic\.\w+),""").findAll(failed.output).map { it.groupValues[1] }.toSet()
+        // Every declaration that could not be exported is named in a warning; exclude exactly those. The
+        // "add '<name>' to exportPublic.excludePatterns" text is only in the warning, not in the info message.
+        val warned = Regex("""add '(test\.exportPublic\.\w+)' to exportPublic\.excludePatterns""").findAll(failed.output).map { it.groupValues[1] }.toSet()
         notExportable.forEach { assertTrue("test.exportPublic.$it" in warned, "no warning for $it:\n${failed.output}") }
-        warned.forEach { assertContains(failed.output, "add '$it' to exportPublic.excludePatterns") }
 
         val excludes = warned.joinToString { "\"$it\"" }
         val (result, dts) = compileEdgeCases(
@@ -176,7 +176,7 @@ class ExportPublicFunctionalTest {
         )
         warned.forEach {
             assertFalse(declaredIn(dts, it.substringAfterLast('.')), "$it is excluded:\n$dts")
-            assertFalse("Will not export $it," in result.output, "$it is excluded, so no warning:\n${result.output}")
+            assertFalse("add '$it' to exportPublic.excludePatterns" in result.output, "$it is excluded, so no warning:\n${result.output}")
         }
         assertTrue(declaredIn(dts, "APublicClass"), "APublicClass is not excluded:\n$dts")
     }
