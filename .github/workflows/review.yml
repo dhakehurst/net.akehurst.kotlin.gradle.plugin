@@ -54,8 +54,8 @@ jobs:
             exit 1
           fi
           # The result line must be exactly "Result: approve"; anything else does not approve.
-          result=${latest%%$'\t'*}
-          url=${latest#*$'\t'}
+          result=${latest%$'\t'*}
+          url=${latest##*$'\t'}
           if [ "$result" != "Result: approve" ]; then
             echo "::error::The latest review record for $HEAD_SHA does not approve it ($result): $url"
             exit 1
