@@ -169,11 +169,17 @@ Maven Central; those downloads are not covered by this build's lock files and ve
 ## Releasing
 
 Releases are published to the Gradle Plugin Portal only, from GitHub Actions, never from a personal
-computer. The owner starts the `Release` workflow by hand on `main` with the version (for example `2.4.10`),
-and approves the deployment to the `release` environment, which holds the signing key and the Plugin
-Portal key. The workflow builds and tests, signs every artefact with the CI key, publishes, then creates
-the tag `v<version>` and a GitHub release with a CycloneDX SBOM for each plug-in, the plug-in jars and
-their SHA-256 checksums. A version that already has a tag is refused.
+computer. The version released is `project` in `gradle/libs.versions.toml` on `main`: the release pull
+request from `inwork-<version>` into `main` sets it, without `-SNAPSHOT`. The owner starts the `Release`
+workflow by hand on `main` (it takes no input) and approves the deployment to the `release` environment,
+which holds the signing key and the Plugin Portal key.
+
+The workflow first checks the version: it must be `X.Y.Z`, the catalogue must have no SNAPSHOT version
+left, and the version must have no tag, no GitHub release or draft and no POM on the Plugin Portal. It
+then builds and tests, signs every artefact with the CI key, publishes both plug-ins, and creates a
+**draft** GitHub release for the commit with a CycloneDX SBOM for each plug-in, the plug-in jars and the
+SHA-256 checksums of all published files. The owner fills in the change log of the draft and publishes
+it, which creates the tag `v<version>`.
 
 Each release has a signed build provenance attestation for its jars and SBOMs, issued by GitHub for
 the release workflow run. Check a jar with
@@ -184,16 +190,15 @@ host or file timestamps, so two builds of the same commit with the same JDK (Tem
 byte-identical jars. CI checks this on every change (two builds on the same runner).
 
 The jars, SBOMs and checksums attached to the GitHub release come from the same Gradle run that
-uploads to the Plugin Portal. The version must match `project` in `gradle/libs.versions.toml`
-(with or without `-SNAPSHOT`).
+uploads to the Plugin Portal.
 
 Owner set-up of the `release` environment: required reviewer (the owner), deployment branches limited to
 `main`, and the secrets `SIGNING_KEY`, `SIGNING_KEY_PASSWORD`, `GRADLE_PUBLISH_KEY`, `GRADLE_PUBLISH_SECRET`.
 
 If a release fails part-way: before `publishPlugins` uploads, nothing is published and the workflow can be
-run again. If the Plugin Portal already has the version (it never replaces one) but the GitHub release is
-missing, create it by hand from the run's commit with the assets saved on the run
-(`gh release create v<version> <assets> --target <commit>`); if only one plug-in was uploaded, bump `project`
+run again. If the Plugin Portal already has the version (it never replaces one) but the draft GitHub
+release is missing, re-run the failed "Create the draft GitHub release" job, which takes the assets saved
+on the run; if only one plug-in was uploaded, bump `project`
 in `gradle/libs.versions.toml` on `main` (through the usual pull request) and release the next patch version.
 
 The CI job "Release dry run" runs the same build on every change, signing with a throwaway key and
