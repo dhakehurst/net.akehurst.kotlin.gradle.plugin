@@ -53,6 +53,28 @@ A glob matches qualified names, with `.` as separator: `*` matches within one na
 character from (or not from) a set, `{x,y}` either alternative, and `\` makes the next character literal.
 The same matcher is used by `toRegexFromGlob` in kotlinx-utils.
 
+Some public declarations cannot be exported to JavaScript, for example a value class, an `inline` function,
+a class with overloaded methods, or one whose constructor takes a function type. exportPublic skips each of
+them with a compiler warning that names it and says how to resolve it. With warnings as errors
+(`allWarningsAsErrors`) such a warning fails the build. Either change the code so that it can be exported (for
+example, give overloads distinct names with `@JsName`), or exclude the declaration, which then gets only an info
+message:
+
+```
+exportPublic {
+    excludePatterns.set(
+        listOf(
+            "some.package.name.ValueClass", // a value class cannot be exported
+            "some.package.name.internal.**"
+        )
+    )
+}
+```
+
+`excludePatterns` uses the same globs, and wins over `exportPatterns`. It only stops exportPublic adding the
+export: a declaration that has `@JsExport` in its source is still exported. A pattern for a class does not cover its
+nested classes; use `some.package.name.ValueClass.**` as well for those.
+
 This is a kotlin compiler plugin, published as a gradle-plugin, thus the gradlePluginPortal
 must be added as a repository in order for dependencies to be resolved.
 
@@ -71,12 +93,12 @@ two do, so you can judge that before applying them.
 
 ### exportPublic
 
-- Adds the extension `exportPublic` (`exportPatterns`).
+- Adds the extension `exportPublic` (`exportPatterns`, `excludePatterns`).
 - Adds its compiler plug-in to the `main` compilation of each Kotlin/JS target only. The Kotlin Gradle
   plug-in resolves the compiler plug-in jar (`net.akehurst.kotlin.gradle.plugin:exportPublic`) from your
   project's dependency repositories, which is why `gradlePluginPortal()` must be listed there.
-- During compilation it marks public declarations that match `exportPatterns` (all, by default) as
-  exported to JavaScript, as if they had `@JsExport`. It changes only the compiled JS output.
+- During compilation it marks public declarations that match `exportPatterns` (all, by default) and not
+  `excludePatterns` as exported to JavaScript, as if they had `@JsExport`. It changes only the compiled JS output.
 - It starts no processes, makes no network connections, reads no environment variables and writes no
   files of its own; it only reports messages in the compiler output. It collects no telemetry.
 
