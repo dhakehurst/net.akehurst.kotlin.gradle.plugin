@@ -102,5 +102,7 @@ check the diff of `gradle/verification-metadata.xml`. These points are easy to m
   ask the owner, and record the accepted assessment, with its reason, in `osv-scanner.toml`. Do not
   give an assessment an expiry date: it is checked again when the dependency or the advisory changes
   (DEP-05).
+- Compiler warnings fail the build (KMP-10). Fix the cause; keep a warning only with a `@Suppress`
+  and a comment saying why.
 - Builds and jars must stay reproducible (KMP-11): no build time, host or user in what is built. The
   CI "Release dry run" job rebuilds the jars and compares them.
