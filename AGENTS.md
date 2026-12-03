@@ -18,23 +18,37 @@ Where these instructions and the person who owns the repository differ, ask the 
   Never push to `main` or to an `inwork-<version>` branch directly.
 - A separate agent session, not the one that wrote the change, reviews every pull request
   (document 02, section 3). The reviewer runs as a session of its own: a sub-agent started inside the
-  author's session does not count, because it shares the author's session. The reviewer reviews the
-  current head commit of the pull request, and then:
-  1. posts the review record as a comment on the pull request. The record names the reviewer (its
-     session link and model), the head commit it reviewed, each finding and how it was answered, and
-     the result: approve, or changes requested;
-  2. sets the commit status `review` on that head commit
-     (`POST /repos/{owner}/{repo}/statuses/{sha}` with `context=review`): `success` for approve,
-     `failure` for changes requested. Its description names the reviewing session, and its target URL
-     is the review comment.
-- Only the reviewing session posts the review record and sets the `review` status (SRC-04, SRC-05).
-  The author never sets them, for its own change or on behalf of the reviewer, and never approves its
-  own change. If the reviewer cannot post the record or set the status, it says so, and the author
-  asks the owner what to do.
-- A new commit on the pull request, including a merge from its base branch, has no `review` status,
-  so it needs a new review. That review may refer to the earlier record and cover only the new commits.
-- Merge an `inwork` pull request only when CI is green on its current head, it is up to date with its
-  base, and the `review` status on that head is `success`. The pull request from `inwork-<version>`
+  author's session does not count, because it shares the author's session. The reviewer reads the
+  pull request text and its comments for the reasons behind the change, reviews the current head
+  commit, and then:
+  1. posts the review record as a comment on the pull request, in this form:
+
+     ```
+     ## Review record
+
+     Reviewer: <session link>, <model>
+     Head commit: <full 40-character SHA of the head commit reviewed>
+
+     <each finding, with its severity and a suggested fix; for a re-review, each earlier finding
+     with the author's answer and whether the reviewer accepts it>
+
+     Result: approve
+     ```
+
+     The last line is `Result: approve` or `Result: changes requested`;
+  2. re-runs the failed jobs of the "Review" workflow run for that head commit. The "Review" check
+     passes only when a record from the owner's account approves the exact head commit
+     (`.github/workflows/review.yml`).
+- The author answers each finding on the pull request, by a fix or a reason, before asking for the
+  next review.
+- Only the reviewing session posts the review record and re-runs the "Review" check (SRC-04,
+  SRC-05). The author never does either, for its own change or on behalf of the reviewer, and never
+  approves its own change. If the reviewer cannot post the record or re-run the check, it says so, and
+  the author asks the owner what to do.
+- A new commit on the pull request, including a merge from its base branch, fails the "Review" check
+  until it is reviewed. That review may refer to the earlier record and cover only the new commits.
+- Merge an `inwork` pull request only when CI is green on its current head, including the "Review"
+  check, and it is up to date with its base. The pull request from `inwork-<version>`
   into `main` is made for a release, and the owner reviews and merges it. The owner also approves
   every change to CI workflows, publishing or signing configuration, and these instruction files
   before it reaches `main`.

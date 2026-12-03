@@ -1,0 +1,63 @@
+# The review check of SRC-04 and SRC-05 (Secure Development Requirements for Libraries).
+#
+# Passes only when the pull request has a review record, written by the repository owner's account,
+# that approves the exact head commit of the pull request. It fails on every new commit until that
+# commit is reviewed. The reviewing session posts its record (see AGENTS.md) and then re-runs this
+# job, so the check is set as a result of the review. No actions and no secrets are used.
+name: Review
+
+on:
+  pull_request:
+    types: [opened, synchronize, reopened]
+
+# Read-only token (BLD-04): the job only reads the pull request's comments.
+permissions:
+  contents: read
+  issues: read
+  pull-requests: read
+
+jobs:
+  review:
+    name: Review
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Look for a review record approving the head commit
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+          OWNER: ${{ github.repository_owner }}
+          PR: ${{ github.event.pull_request.number }}
+          HEAD_SHA: ${{ github.event.pull_request.head.sha }}
+        run: |
+          set -euo pipefail
+          latest=""
+          page=1
+          while :; do
+            comments=$(gh api "repos/$REPO/issues/$PR/comments?per_page=100&page=$page")
+            [ "$(jq 'length' <<<"$comments")" -eq 0 ] && break
+            # A record counts only if the owner's account wrote it, it starts with the record
+            # heading, and it names this head commit. Comments come oldest first, so the last
+            # record found is the latest one, and its result decides.
+            records=$(jq -r --arg owner "$OWNER" --arg sha "$HEAD_SHA" '
+              .[] | select(.user.login == $owner)
+                  | select(.body | startswith("## Review record"))
+                  | (.body | split("\n") | map(rtrimstr("\r") | rtrimstr(" "))) as $lines
+                  | select($lines | any(. == "Head commit: " + $sha or . == "Head commit: `" + $sha + "`"))
+                  | ([$lines[] | select(startswith("Result: "))] | last // "Result: none") + " " + .html_url
+                  ' <<<"$comments")
+            if [ -n "$records" ]; then latest=$(tail -n 1 <<<"$records"); fi
+            page=$((page + 1))
+          done
+          if [ -z "$latest" ]; then
+            echo "::error::No review record names head commit $HEAD_SHA. The reviewing session posts one (see AGENTS.md) and then re-runs this job."
+            exit 1
+          fi
+          case "$latest" in
+            "Result: approve "*) ;;
+            *)
+              echo "::error::The latest review record for $HEAD_SHA does not approve it: $latest"
+              exit 1
+              ;;
+          esac
+          echo "Review record approving $HEAD_SHA: ${latest#Result: approve }"
