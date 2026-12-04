@@ -45,10 +45,13 @@ jobs:
           languages: java-kotlin
           build-mode: manual
       # Compile every source set from scratch: no build cache, and the Kotlin compiler runs inside
-      # Gradle's process (no daemons), so that CodeQL sees every compilation.
+      # Gradle's process (no daemons), so that CodeQL sees every compilation. The compiler then shares
+      # Gradle's heap, so it gets more than Gradle's default 512 MB (kotlinx sets this in its
+      # gradle.properties).
       - name: Compile the JVM code
         run: >
           ./gradlew --no-daemon --no-build-cache -Pkotlin.compiler.execution.strategy=in-process
+          "-Dorg.gradle.jvmargs=-Xmx4g -XX:MaxMetaspaceSize=1g"
           compileKotlin compileTestKotlin compileFunctionalTestKotlin
       - uses: github/codeql-action/analyze@1bd86f2fdb4b86187fa4059f16f31a3202acc9ea # v4.39.4
         with:
