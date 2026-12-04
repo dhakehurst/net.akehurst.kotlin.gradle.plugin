@@ -28,7 +28,7 @@ Last checked: 2026-12-04, against `inwork-2.4.10`.
 | DEP-08 | Open source licence, dependency licences known | met | [LICENSE.txt](../../LICENSE.txt) (Apache-2.0) and [NOTICE.txt](../../NOTICE.txt), also in every jar; dependency licences in the SBOMs |
 | DEP-09 | SBOM per release | met | CycloneDX SBOM per plug-in attached to each GitHub release by the [Release workflow](../../.github/workflows/release.yml) |
 | BLD-02 | Releases built in CI | met | [Release workflow](../../.github/workflows/release.yml) |
-| BLD-04 | Least-privilege CI | met | Read-only token by default; write permissions and secrets only in the release job |
+| BLD-04 | Least-privilege CI | met | Read-only token by default; write permissions and secrets only in the release jobs that need them, and `security-events: write` for the CodeQL upload |
 | BLD-06 | Signed artefacts with checksums | met | Signed jars and SHA-256 checksums on each release, and a build provenance attestation by the [Release workflow](../../.github/workflows/release.yml) |
 | LIB-01 | Published from CI by the person, with scoped credentials | met | Release workflow started by the owner, in the `release` environment, from `main` only |
 | LIB-03 | Published versions never changed | met | [Release workflow](../../.github/workflows/release.yml) refuses a version that has a tag, a GitHub release or draft, or a POM on the Plugin Portal; the Plugin Portal does not accept a version twice |
