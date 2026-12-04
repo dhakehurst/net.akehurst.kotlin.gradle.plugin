@@ -1,4 +1,4 @@
-/**
+/*
  * Copyright (C) 2023 Dr. David H. Akehurst (https://dr.david.h.akehurst.net)
  *
  * Licensed under the Apache License, Version 2.0 (the "License");

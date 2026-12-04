@@ -182,6 +182,13 @@ is committed. The build never contacts a key server (`key-servers enabled="false
 
 `publishToMavenLocal` needs no signing key: artefacts are signed only when a key is given.
 
+`./gradlew build` also runs detekt (static analysis and formatting, through `check`) with the configuration in
+`config/detekt/detekt.yml`: detekt's defaults, ktlint's formatting rules in the IntelliJ IDEA (Kotlin coding
+conventions) style, a few changes to follow the owner's style, and this build's own rules from the `detekt-rules`
+project (such as `ConstantFirstComparison`: `null == x`, not `x == null`). Findings that were there when detekt was
+added are listed in each project's `detekt-baseline.xml`; a new finding fails the build. `./gradlew detekt --auto-correct`
+fixes most formatting findings. CodeQL analyses the JVM code in CI.
+
 `./gradlew build` also runs the functional tests (`functionalTest`, in `src/functionalTest`). They run
 real Gradle builds with TestKit that apply each plug-in by id and version, with the Kotlin version in the
 catalogue. The plug-in comes from a repository in the build output that it is published to first. The

@@ -37,6 +37,7 @@
          <trusted-key id="28118C070CB22A0175A2E8D43D12CA2AC19F3181" group="com.fasterxml.jackson.module" name="jackson-module-kotlin" version="2.22.3"/>
          <trusted-key id="28118C070CB22A0175A2E8D43D12CA2AC19F3181" group="com.fasterxml.woodstox" name="woodstox-core" version="6.5.1"/>
          <trusted-key id="28118C070CB22A0175A2E8D43D12CA2AC19F3181" group="com.fasterxml.woodstox" name="woodstox-core" version="7.2.0"/>
+         <trusted-key id="635EE627345F3C1DD422B2E207D3516820BCF6B1" group="com.github.ben-manes.caffeine" name="caffeine" version="2.9.3"/>
          <trusted-key id="5FF1FB4BEFD8DE64CC3EE26A6A17887FBC885E08" group="com.github.gmazzo.buildconfig" name="com.github.gmazzo.buildconfig.gradle.plugin" version="6.1.2"/>
          <trusted-key id="5FF1FB4BEFD8DE64CC3EE26A6A17887FBC885E08" group="com.github.gmazzo.buildconfig" name="plugin" version="6.1.2"/>
          <trusted-key id="5D283C23D9D9DC2D9C2130E6AADF2C18DCF95764" group="com.github.package-url" name="packageurl-java" version="1.5.0"/>
@@ -49,11 +50,19 @@
          <trusted-key id="C7BE5BCC9FEC15518CFDA882B0F3710FA64900E7" group="com.google.code.gson" name="gson" version="2.14.0"/>
          <trusted-key id="C7BE5BCC9FEC15518CFDA882B0F3710FA64900E7" group="com.google.code.gson" name="gson-parent" version="2.11.0"/>
          <trusted-key id="C7BE5BCC9FEC15518CFDA882B0F3710FA64900E7" group="com.google.code.gson" name="gson-parent" version="2.14.0"/>
+         <trusted-key id="E77417AC194160A3FABD04969A259C7EE636C5ED" group="com.google.errorprone" name="error_prone_annotations" version="2.10.0"/>
+         <trusted-key id="E77417AC194160A3FABD04969A259C7EE636C5ED" group="com.google.errorprone" name="error_prone_annotations" version="2.18.0"/>
          <trusted-key id="EE0CA873074092F806F59B65D364ABAA39A47320" group="com.google.errorprone" name="error_prone_annotations" version="2.18.0"/>
+         <trusted-key id="E77417AC194160A3FABD04969A259C7EE636C5ED" group="com.google.errorprone" name="error_prone_annotations" version="2.27.0"/>
          <trusted-key id="EE0CA873074092F806F59B65D364ABAA39A47320" group="com.google.errorprone" name="error_prone_annotations" version="2.27.0"/>
+         <trusted-key id="E77417AC194160A3FABD04969A259C7EE636C5ED" group="com.google.errorprone" name="error_prone_annotations" version="2.48.0"/>
          <trusted-key id="EE0CA873074092F806F59B65D364ABAA39A47320" group="com.google.errorprone" name="error_prone_annotations" version="2.48.0"/>
+         <trusted-key id="E77417AC194160A3FABD04969A259C7EE636C5ED" group="com.google.errorprone" name="error_prone_parent" version="2.10.0"/>
+         <trusted-key id="E77417AC194160A3FABD04969A259C7EE636C5ED" group="com.google.errorprone" name="error_prone_parent" version="2.18.0"/>
          <trusted-key id="EE0CA873074092F806F59B65D364ABAA39A47320" group="com.google.errorprone" name="error_prone_parent" version="2.18.0"/>
+         <trusted-key id="E77417AC194160A3FABD04969A259C7EE636C5ED" group="com.google.errorprone" name="error_prone_parent" version="2.27.0"/>
          <trusted-key id="EE0CA873074092F806F59B65D364ABAA39A47320" group="com.google.errorprone" name="error_prone_parent" version="2.27.0"/>
+         <trusted-key id="E77417AC194160A3FABD04969A259C7EE636C5ED" group="com.google.errorprone" name="error_prone_parent" version="2.48.0"/>
          <trusted-key id="EE0CA873074092F806F59B65D364ABAA39A47320" group="com.google.errorprone" name="error_prone_parent" version="2.48.0"/>
          <trusted-key id="694621A7227D8D5289699830ABE9F3126BB741C1" group="com.google.guava" name="failureaccess" version="1.0.1"/>
          <trusted-key id="BDB5FA4FE719D787FB3D3197F6D4A1D411E9D1AE" group="com.google.guava" name="failureaccess" version="1.0.1"/>
@@ -79,6 +88,39 @@
          <trusted-key id="1D217F8475EEE9F19AB8DD6B793FD5751A0F0780" group="com.squareup" name="kotlinpoet" version="2.4.0"/>
          <trusted-key id="1D217F8475EEE9F19AB8DD6B793FD5751A0F0780" group="com.squareup" name="kotlinpoet-jvm" version="2.4.0"/>
          <trusted-key id="F4DD59C90148BDC52BEB90A4530AA5F25C25011F" group="commons-codec" name="commons-codec" version="1.22.1"/>
+         <trusted-key id="5F6C2148AD4911FE308110E5F0D0AE433308B042" group="dev.detekt" name="detekt-api" version="2.0.0-alpha.6"/>
+         <trusted-key id="5F6C2148AD4911FE308110E5F0D0AE433308B042" group="dev.detekt" name="detekt-cli" version="2.0.0-alpha.6"/>
+         <trusted-key id="5F6C2148AD4911FE308110E5F0D0AE433308B042" group="dev.detekt" name="detekt-core" version="2.0.0-alpha.6"/>
+         <trusted-key id="5F6C2148AD4911FE308110E5F0D0AE433308B042" group="dev.detekt" name="detekt-gradle-plugin" version="2.0.0-alpha.6"/>
+         <trusted-key id="5F6C2148AD4911FE308110E5F0D0AE433308B042" group="dev.detekt" name="detekt-kotlin-analysis-api" version="2.0.0-alpha.6"/>
+         <trusted-key id="5F6C2148AD4911FE308110E5F0D0AE433308B042" group="dev.detekt" name="detekt-kotlin-analysis-api-standalone" version="2.0.0-alpha.6"/>
+         <trusted-key id="5F6C2148AD4911FE308110E5F0D0AE433308B042" group="dev.detekt" name="detekt-metrics" version="2.0.0-alpha.6"/>
+         <trusted-key id="5F6C2148AD4911FE308110E5F0D0AE433308B042" group="dev.detekt" name="detekt-parser" version="2.0.0-alpha.6"/>
+         <trusted-key id="5F6C2148AD4911FE308110E5F0D0AE433308B042" group="dev.detekt" name="detekt-psi-utils" version="2.0.0-alpha.6"/>
+         <trusted-key id="5F6C2148AD4911FE308110E5F0D0AE433308B042" group="dev.detekt" name="detekt-report-checkstyle" version="2.0.0-alpha.6"/>
+         <trusted-key id="5F6C2148AD4911FE308110E5F0D0AE433308B042" group="dev.detekt" name="detekt-report-html" version="2.0.0-alpha.6"/>
+         <trusted-key id="5F6C2148AD4911FE308110E5F0D0AE433308B042" group="dev.detekt" name="detekt-report-markdown" version="2.0.0-alpha.6"/>
+         <trusted-key id="5F6C2148AD4911FE308110E5F0D0AE433308B042" group="dev.detekt" name="detekt-report-sarif" version="2.0.0-alpha.6"/>
+         <trusted-key id="5F6C2148AD4911FE308110E5F0D0AE433308B042" group="dev.detekt" name="detekt-rules" version="2.0.0-alpha.6"/>
+         <trusted-key id="5F6C2148AD4911FE308110E5F0D0AE433308B042" group="dev.detekt" name="detekt-rules-comments" version="2.0.0-alpha.6"/>
+         <trusted-key id="5F6C2148AD4911FE308110E5F0D0AE433308B042" group="dev.detekt" name="detekt-rules-complexity" version="2.0.0-alpha.6"/>
+         <trusted-key id="5F6C2148AD4911FE308110E5F0D0AE433308B042" group="dev.detekt" name="detekt-rules-coroutines" version="2.0.0-alpha.6"/>
+         <trusted-key id="5F6C2148AD4911FE308110E5F0D0AE433308B042" group="dev.detekt" name="detekt-rules-empty-blocks" version="2.0.0-alpha.6"/>
+         <trusted-key id="5F6C2148AD4911FE308110E5F0D0AE433308B042" group="dev.detekt" name="detekt-rules-exceptions" version="2.0.0-alpha.6"/>
+         <trusted-key id="5F6C2148AD4911FE308110E5F0D0AE433308B042" group="dev.detekt" name="detekt-rules-ktlint-wrapper" version="2.0.0-alpha.6"/>
+         <trusted-key id="5F6C2148AD4911FE308110E5F0D0AE433308B042" group="dev.detekt" name="detekt-rules-naming" version="2.0.0-alpha.6"/>
+         <trusted-key id="5F6C2148AD4911FE308110E5F0D0AE433308B042" group="dev.detekt" name="detekt-rules-performance" version="2.0.0-alpha.6"/>
+         <trusted-key id="5F6C2148AD4911FE308110E5F0D0AE433308B042" group="dev.detekt" name="detekt-rules-potential-bugs" version="2.0.0-alpha.6"/>
+         <trusted-key id="5F6C2148AD4911FE308110E5F0D0AE433308B042" group="dev.detekt" name="detekt-rules-style" version="2.0.0-alpha.6"/>
+         <trusted-key id="5F6C2148AD4911FE308110E5F0D0AE433308B042" group="dev.detekt" name="detekt-test" version="2.0.0-alpha.6"/>
+         <trusted-key id="5F6C2148AD4911FE308110E5F0D0AE433308B042" group="dev.detekt" name="detekt-test-utils" version="2.0.0-alpha.6"/>
+         <trusted-key id="5F6C2148AD4911FE308110E5F0D0AE433308B042" group="dev.detekt" name="detekt-tooling" version="2.0.0-alpha.6"/>
+         <trusted-key id="5F6C2148AD4911FE308110E5F0D0AE433308B042" group="dev.detekt" name="detekt-utils" version="2.0.0-alpha.6"/>
+         <trusted-key id="5F6C2148AD4911FE308110E5F0D0AE433308B042" group="dev.detekt" name="dev.detekt.gradle.plugin" version="2.0.0-alpha.6"/>
+         <trusted-key id="09939C73246B4BA7444CAA453D002DBC5EA9615F" group="dev.drewhamilton.poko" name="poko-annotations" version="0.23.1"/>
+         <trusted-key id="09939C73246B4BA7444CAA453D002DBC5EA9615F" group="dev.drewhamilton.poko" name="poko-annotations-jvm" version="0.23.1"/>
+         <trusted-key id="8569C95CADC508B09FE90F3002216ED811210DAA" group="io.github.detekt.sarif4k" name="sarif4k" version="0.6.0"/>
+         <trusted-key id="8569C95CADC508B09FE90F3002216ED811210DAA" group="io.github.detekt.sarif4k" name="sarif4k-jvm" version="0.6.0"/>
          <trusted-key id="84789D24DF77A32433CE1F079EB80E92EB2135B1" group="org.apache" name="apache" version="17"/>
          <trusted-key id="FA77DCFEF2EE6EB2DEBEDD2C012579464D01C06A" group="org.apache" name="apache" version="17"/>
          <trusted-key id="84789D24DF77A32433CE1F079EB80E92EB2135B1" group="org.apache" name="apache" version="21"/>
@@ -155,6 +197,7 @@
          <trusted-key id="7B121B76A7ED6CE6E60AD51784E913A8E3A748C0" group="org.bouncycastle" name="bcpkix-jdk18on" version="1.84"/>
          <trusted-key id="7B121B76A7ED6CE6E60AD51784E913A8E3A748C0" group="org.bouncycastle" name="bcprov-jdk18on" version="1.84"/>
          <trusted-key id="7B121B76A7ED6CE6E60AD51784E913A8E3A748C0" group="org.bouncycastle" name="bcutil-jdk18on" version="1.84"/>
+         <trusted-key id="19BEAB2D799C020F17C69126B16698A4ADF4D638" group="org.checkerframework" name="checker-qual" version="3.19.0"/>
          <trusted-key id="19BEAB2D799C020F17C69126B16698A4ADF4D638" group="org.checkerframework" name="checker-qual" version="3.33.0"/>
          <trusted-key id="32118CF76C9EC5D918E54967CA80D1F0EB6CA4BA" group="org.codehaus.plexus" name="plexus" version="16"/>
          <trusted-key id="32118CF76C9EC5D918E54967CA80D1F0EB6CA4BA" group="org.codehaus.plexus" name="plexus" version="27"/>
@@ -176,6 +219,7 @@
          <trusted-key id="88BE34F94BDB2B5357044E2E3A387D43964143E3" group="org.eclipse.sisu" name="org.eclipse.sisu.plexus" version="1.1.0"/>
          <trusted-key id="88BE34F94BDB2B5357044E2E3A387D43964143E3" group="org.eclipse.sisu" name="sisu-inject" version="1.1.0"/>
          <trusted-key id="13AC2213964ABE1D1C147C0E1939A2520BAB1D90" group="org.freemarker" name="freemarker" version="2.3.32"/>
+         <trusted-key id="1D85469D8559C2E1DF5F925131D2D79DF7E85DD3" group="org.jcommander" name="jcommander" version="1.85"/>
          <trusted-key id="2E3A1AFFE42B5F53AF19F780BCF4173966770193" group="org.jetbrains" name="annotations" version="13.0"/>
          <trusted-key id="CFBE6E7934FB211224EE1C2B0C0A9468268C79AE" group="org.jetbrains" name="annotations" version="13.0"/>
          <trusted-key id="33FD4BFD33554634053D73C0C2148900BCD3C2AF" group="org.jetbrains" name="annotations" version="23.0.0"/>
@@ -189,6 +233,9 @@
          <trusted-key id="98465301A4939C0279F2E847D89D05374952262B" group="org.jetbrains.dokka" name="dokka-gradle-plugin" version="2.2.0"/>
          <trusted-key id="98465301A4939C0279F2E847D89D05374952262B" group="org.jetbrains.dokka" name="org.jetbrains.dokka.gradle.plugin" version="2.2.0"/>
          <trusted-key id="98465301A4939C0279F2E847D89D05374952262B" group="org.jetbrains.dokka" name="templating-plugin" version="2.2.0"/>
+         <trusted-key id="33FD4BFD33554634053D73C0C2148900BCD3C2AF" group="org.jetbrains.intellij.deps.kotlinx" name="kotlinx-coroutines-bom" version="1.10.2-intellij-1"/>
+         <trusted-key id="33FD4BFD33554634053D73C0C2148900BCD3C2AF" group="org.jetbrains.intellij.deps.kotlinx" name="kotlinx-coroutines-core" version="1.10.2-intellij-1"/>
+         <trusted-key id="33FD4BFD33554634053D73C0C2148900BCD3C2AF" group="org.jetbrains.intellij.deps.kotlinx" name="kotlinx-coroutines-core-jvm" version="1.10.2-intellij-1"/>
          <trusted-key id="6F538074CCEBF35F28AF9B066A0975F8B1127B83" group="org.jetbrains.kotlin" name="fus-statistics-gradle-plugin" version="2.4.10"/>
          <trusted-key id="6F538074CCEBF35F28AF9B066A0975F8B1127B83" group="org.jetbrains.kotlin" name="kotlin-annotation-processing-gradle" version="2.4.10"/>
          <trusted-key id="6F538074CCEBF35F28AF9B066A0975F8B1127B83" group="org.jetbrains.kotlin" name="kotlin-build-statistics" version="2.4.10"/>
@@ -199,6 +246,7 @@
          <trusted-key id="6F538074CCEBF35F28AF9B066A0975F8B1127B83" group="org.jetbrains.kotlin" name="kotlin-build-tools-cri-impl" version="2.4.10"/>
          <trusted-key id="6F538074CCEBF35F28AF9B066A0975F8B1127B83" group="org.jetbrains.kotlin" name="kotlin-build-tools-impl" version="2.4.0"/>
          <trusted-key id="6F538074CCEBF35F28AF9B066A0975F8B1127B83" group="org.jetbrains.kotlin" name="kotlin-build-tools-impl" version="2.4.10"/>
+         <trusted-key id="6F538074CCEBF35F28AF9B066A0975F8B1127B83" group="org.jetbrains.kotlin" name="kotlin-compiler" version="2.4.10"/>
          <trusted-key id="6F538074CCEBF35F28AF9B066A0975F8B1127B83" group="org.jetbrains.kotlin" name="kotlin-compiler-embeddable" version="2.4.0"/>
          <trusted-key id="6F538074CCEBF35F28AF9B066A0975F8B1127B83" group="org.jetbrains.kotlin" name="kotlin-compiler-embeddable" version="2.4.10"/>
          <trusted-key id="6F538074CCEBF35F28AF9B066A0975F8B1127B83" group="org.jetbrains.kotlin" name="kotlin-compiler-runner" version="2.4.0"/>
@@ -219,6 +267,7 @@
          <trusted-key id="6F538074CCEBF35F28AF9B066A0975F8B1127B83" group="org.jetbrains.kotlin" name="kotlin-reflect" version="1.6.10"/>
          <trusted-key id="6F538074CCEBF35F28AF9B066A0975F8B1127B83" group="org.jetbrains.kotlin" name="kotlin-reflect" version="2.0.21"/>
          <trusted-key id="6F538074CCEBF35F28AF9B066A0975F8B1127B83" group="org.jetbrains.kotlin" name="kotlin-reflect" version="2.3.20"/>
+         <trusted-key id="6F538074CCEBF35F28AF9B066A0975F8B1127B83" group="org.jetbrains.kotlin" name="kotlin-reflect" version="2.4.10"/>
          <trusted-key id="6F538074CCEBF35F28AF9B066A0975F8B1127B83" group="org.jetbrains.kotlin" name="kotlin-script-runtime" version="2.4.0"/>
          <trusted-key id="6F538074CCEBF35F28AF9B066A0975F8B1127B83" group="org.jetbrains.kotlin" name="kotlin-script-runtime" version="2.4.10"/>
          <trusted-key id="6F538074CCEBF35F28AF9B066A0975F8B1127B83" group="org.jetbrains.kotlin" name="kotlin-scripting-common" version="2.4.10"/>
@@ -233,7 +282,9 @@
          <trusted-key id="6F538074CCEBF35F28AF9B066A0975F8B1127B83" group="org.jetbrains.kotlin" name="kotlin-stdlib-common" version="2.0.21"/>
          <trusted-key id="6F538074CCEBF35F28AF9B066A0975F8B1127B83" group="org.jetbrains.kotlin" name="kotlin-stdlib-common" version="2.3.20"/>
          <trusted-key id="6F538074CCEBF35F28AF9B066A0975F8B1127B83" group="org.jetbrains.kotlin" name="kotlin-stdlib-jdk7" version="1.8.20"/>
+         <trusted-key id="6F538074CCEBF35F28AF9B066A0975F8B1127B83" group="org.jetbrains.kotlin" name="kotlin-stdlib-jdk7" version="2.4.10"/>
          <trusted-key id="6F538074CCEBF35F28AF9B066A0975F8B1127B83" group="org.jetbrains.kotlin" name="kotlin-stdlib-jdk8" version="1.8.20"/>
+         <trusted-key id="6F538074CCEBF35F28AF9B066A0975F8B1127B83" group="org.jetbrains.kotlin" name="kotlin-stdlib-jdk8" version="2.4.10"/>
          <trusted-key id="6F538074CCEBF35F28AF9B066A0975F8B1127B83" group="org.jetbrains.kotlin" name="kotlin-test" version="2.4.10"/>
          <trusted-key id="6F538074CCEBF35F28AF9B066A0975F8B1127B83" group="org.jetbrains.kotlin" name="kotlin-test-junit5" version="2.4.10"/>
          <trusted-key id="6F538074CCEBF35F28AF9B066A0975F8B1127B83" group="org.jetbrains.kotlin" name="kotlin-tooling-core" version="2.4.10"/>
@@ -248,12 +299,21 @@
          <trusted-key id="E7DC75FC24FB3C8DFE8086AD3D5839A2262CBBFB" group="org.jetbrains.kotlinx" name="kotlinx-coroutines-core" version="1.8.0"/>
          <trusted-key id="E7DC75FC24FB3C8DFE8086AD3D5839A2262CBBFB" group="org.jetbrains.kotlinx" name="kotlinx-coroutines-core-jvm" version="1.7.3"/>
          <trusted-key id="E7DC75FC24FB3C8DFE8086AD3D5839A2262CBBFB" group="org.jetbrains.kotlinx" name="kotlinx-coroutines-core-jvm" version="1.8.0"/>
+         <trusted-key id="8E3A02905A1AE67E7B0F9ACD3967D4EDA591B991" group="org.jetbrains.kotlinx" name="kotlinx-html-jvm" version="0.12.0"/>
+         <trusted-key id="E7DC75FC24FB3C8DFE8086AD3D5839A2262CBBFB" group="org.jetbrains.kotlinx" name="kotlinx-html-jvm" version="0.12.0"/>
          <trusted-key id="8E3A02905A1AE67E7B0F9ACD3967D4EDA591B991" group="org.jetbrains.kotlinx" name="kotlinx-html-jvm" version="0.9.1"/>
          <trusted-key id="E7DC75FC24FB3C8DFE8086AD3D5839A2262CBBFB" group="org.jetbrains.kotlinx" name="kotlinx-html-jvm" version="0.9.1"/>
+         <trusted-key id="E7DC75FC24FB3C8DFE8086AD3D5839A2262CBBFB" group="org.jetbrains.kotlinx" name="kotlinx-serialization-bom" version="1.11.0"/>
          <trusted-key id="E7DC75FC24FB3C8DFE8086AD3D5839A2262CBBFB" group="org.jetbrains.kotlinx" name="kotlinx-serialization-bom" version="1.6.0"/>
+         <trusted-key id="E7DC75FC24FB3C8DFE8086AD3D5839A2262CBBFB" group="org.jetbrains.kotlinx" name="kotlinx-serialization-core" version="1.11.0"/>
          <trusted-key id="E7DC75FC24FB3C8DFE8086AD3D5839A2262CBBFB" group="org.jetbrains.kotlinx" name="kotlinx-serialization-core" version="1.6.0"/>
+         <trusted-key id="E7DC75FC24FB3C8DFE8086AD3D5839A2262CBBFB" group="org.jetbrains.kotlinx" name="kotlinx-serialization-core-jvm" version="1.11.0"/>
          <trusted-key id="E7DC75FC24FB3C8DFE8086AD3D5839A2262CBBFB" group="org.jetbrains.kotlinx" name="kotlinx-serialization-core-jvm" version="1.6.0"/>
+         <trusted-key id="E7DC75FC24FB3C8DFE8086AD3D5839A2262CBBFB" group="org.jetbrains.kotlinx" name="kotlinx-serialization-json" version="1.11.0"/>
+         <trusted-key id="E7DC75FC24FB3C8DFE8086AD3D5839A2262CBBFB" group="org.jetbrains.kotlinx" name="kotlinx-serialization-json" version="1.4.1"/>
          <trusted-key id="E7DC75FC24FB3C8DFE8086AD3D5839A2262CBBFB" group="org.jetbrains.kotlinx" name="kotlinx-serialization-json" version="1.6.0"/>
+         <trusted-key id="E7DC75FC24FB3C8DFE8086AD3D5839A2262CBBFB" group="org.jetbrains.kotlinx" name="kotlinx-serialization-json-jvm" version="1.11.0"/>
+         <trusted-key id="E7DC75FC24FB3C8DFE8086AD3D5839A2262CBBFB" group="org.jetbrains.kotlinx" name="kotlinx-serialization-json-jvm" version="1.4.1"/>
          <trusted-key id="E7DC75FC24FB3C8DFE8086AD3D5839A2262CBBFB" group="org.jetbrains.kotlinx" name="kotlinx-serialization-json-jvm" version="1.6.0"/>
          <trusted-key id="F3184BCD55F4D016E30D4C9BF42E87F9665015C9" group="org.jsoup" name="jsoup" version="1.16.1"/>
          <trusted-key id="41CD49B4EF5876F9E9F691DABAC30622339994C4" group="org.jspecify" name="jspecify" version="1.0.1"/>
@@ -270,9 +330,13 @@
          <trusted-key id="FF6E2C001948C5F2F38B0CC385911F425EC61B51" group="org.opentest4j" name="opentest4j" version="1.3.0"/>
          <trusted-key id="A5BD02B93E7A40482EB1D66A5F69AD087600B22C" group="org.ow2.asm" name="asm" version="9.10.1"/>
          <trusted-key id="60200AC4AE761F1614D6C46766D68DAA073BE985" group="org.slf4j" name="jcl-over-slf4j" version="2.0.19"/>
+         <trusted-key id="60200AC4AE761F1614D6C46766D68DAA073BE985" group="org.slf4j" name="slf4j-api" version="2.0.18"/>
          <trusted-key id="60200AC4AE761F1614D6C46766D68DAA073BE985" group="org.slf4j" name="slf4j-api" version="2.0.19"/>
+         <trusted-key id="60200AC4AE761F1614D6C46766D68DAA073BE985" group="org.slf4j" name="slf4j-bom" version="2.0.18"/>
          <trusted-key id="60200AC4AE761F1614D6C46766D68DAA073BE985" group="org.slf4j" name="slf4j-bom" version="2.0.19"/>
+         <trusted-key id="60200AC4AE761F1614D6C46766D68DAA073BE985" group="org.slf4j" name="slf4j-parent" version="2.0.18"/>
          <trusted-key id="60200AC4AE761F1614D6C46766D68DAA073BE985" group="org.slf4j" name="slf4j-parent" version="2.0.19"/>
+         <trusted-key id="2FC53E6B1F681184F4CCD637F5C81DE10A0B8ECC" group="org.snakeyaml" name="snakeyaml-engine" version="2.10"/>
          <trusted-key id="2FC53E6B1F681184F4CCD637F5C81DE10A0B8ECC" group="org.yaml" name="snakeyaml" version="2.5"/>
       </trusted-keys>
    </configuration>
@@ -473,6 +537,17 @@
             <sha256 value="24a55f1439060131dfd62943245bfdf79c536ae4372fef5f9446b8a0121a3945" origin="Generated by Gradle"/>
          </artifact>
       </component>
+      <component group="com.github.ben-manes.caffeine" name="caffeine" version="2.9.3">
+         <artifact name="caffeine-2.9.3.jar">
+            <sha256 value="1e0a7bbef1dd791653143f3f05d0e489934bf5481e58a87c9e619cd46b68729b" origin="Generated by Gradle"/>
+         </artifact>
+         <artifact name="caffeine-2.9.3.module">
+            <sha256 value="27dfd34ad6656990d3c73176344b0991f2c82709fab30709b3ddea8fa3003070" origin="Generated by Gradle"/>
+         </artifact>
+         <artifact name="caffeine-2.9.3.pom">
+            <sha256 value="6fa4f1c10192806f8ef05b5d4be7bd9f5ce58b876f64364d4e90c3fc092323dc" origin="Generated by Gradle"/>
+         </artifact>
+      </component>
       <component group="com.github.gmazzo.buildconfig" name="com.github.gmazzo.buildconfig.gradle.plugin" version="6.1.2">
          <artifact name="com.github.gmazzo.buildconfig.gradle.plugin-6.1.2.pom">
             <sha256 value="17eb42a09ffb8d7bc87b313c19e6b488639eab207915fdb4389f7929b58d0725" origin="Generated by Gradle">
@@ -565,6 +640,14 @@
             <sha256 value="82b0f6694c5758ab8bb07e05630208d50f589d4b5e04fd0a046d59cdf7ba3d1d" origin="Generated by Gradle"/>
          </artifact>
       </component>
+      <component group="com.google.errorprone" name="error_prone_annotations" version="2.10.0">
+         <artifact name="error_prone_annotations-2.10.0.jar">
+            <sha256 value="a249d4d25dfb86d41e6c82fc335df580189f0c9feeabdc53233fc1e5060724a1" origin="Generated by Gradle"/>
+         </artifact>
+         <artifact name="error_prone_annotations-2.10.0.pom">
+            <sha256 value="d680dc9f578a77a6dcd992b2c3250eb168a7214cf27f8f0cac1f06526710c0cc" origin="Generated by Gradle"/>
+         </artifact>
+      </component>
       <component group="com.google.errorprone" name="error_prone_annotations" version="2.18.0">
          <artifact name="error_prone_annotations-2.18.0.jar">
             <sha256 value="9e6814cb71816988a4fd1b07a993a8f21bb7058d522c162b1de849e19bea54ae" origin="Generated by Gradle"/>
@@ -587,6 +670,11 @@
          </artifact>
          <artifact name="error_prone_annotations-2.48.0.pom">
             <sha256 value="189e09ad0489c325e90daaa9d5c8f406330602fa366609bca07cbcdad03ab9da" origin="Generated by Gradle"/>
+         </artifact>
+      </component>
+      <component group="com.google.errorprone" name="error_prone_parent" version="2.10.0">
+         <artifact name="error_prone_parent-2.10.0.pom">
+            <sha256 value="07891a87c490f900c12097bee95ec1cb6e071c8a7df810666387e0c772f089fa" origin="Generated by Gradle"/>
          </artifact>
       </component>
       <component group="com.google.errorprone" name="error_prone_parent" version="2.18.0">
@@ -733,6 +821,354 @@
          </artifact>
          <artifact name="commons-codec-1.22.1.pom">
             <sha256 value="4cfc5aa20112d131c6949f80bb1e8adce39ffea9a5a935b4c9a37b7c9aab1c91" origin="Generated by Gradle"/>
+         </artifact>
+      </component>
+      <component group="dev.detekt" name="detekt-api" version="2.0.0-alpha.6">
+         <artifact name="detekt-api-2.0.0-alpha.6.jar">
+            <sha256 value="8f0034fee79fc86200a8e0fcfe2ff4e79853d58a5bc86201884e613e0f75b022" origin="Generated by Gradle"/>
+         </artifact>
+         <artifact name="detekt-api-2.0.0-alpha.6.module">
+            <sha256 value="383521e327f31baf3511e08499e7f5a7b8cbb4e9605e346c57d3fe91047a9050" origin="Generated by Gradle"/>
+         </artifact>
+         <artifact name="detekt-api-2.0.0-alpha.6.pom">
+            <sha256 value="1985828fd93f413dcaf160f2f3524d935a0bbb350e545a3658bfae141c018789" origin="Generated by Gradle"/>
+         </artifact>
+      </component>
+      <component group="dev.detekt" name="detekt-cli" version="2.0.0-alpha.6">
+         <artifact name="detekt-cli-2.0.0-alpha.6.jar">
+            <sha256 value="b721be68c1cf6ffc6be9cf38dd554ec3865622a51164e3385e7602e532e0b67e" origin="Generated by Gradle"/>
+         </artifact>
+         <artifact name="detekt-cli-2.0.0-alpha.6.module">
+            <sha256 value="ed449e593a8704beaad39d8e5ee60e9fea1fbf4da09075c856c42e368b3654c1" origin="Generated by Gradle"/>
+         </artifact>
+         <artifact name="detekt-cli-2.0.0-alpha.6.pom">
+            <sha256 value="6fe129e5d6eb0fab47f2261738c1d5edf1cbed3066586c3ce247e06d13acbc8c" origin="Generated by Gradle"/>
+         </artifact>
+      </component>
+      <component group="dev.detekt" name="detekt-core" version="2.0.0-alpha.6">
+         <artifact name="detekt-core-2.0.0-alpha.6.jar">
+            <sha256 value="8af995b6a4e164827eb227660d8d9486b596d6bd5d708bb30cb8d6f5ab5bb697" origin="Generated by Gradle"/>
+         </artifact>
+         <artifact name="detekt-core-2.0.0-alpha.6.module">
+            <sha256 value="e3e25b1a0ad7f384f05cfc7d4dce8604c097490d94a352b8a2a35acf4bbaf04e" origin="Generated by Gradle"/>
+         </artifact>
+         <artifact name="detekt-core-2.0.0-alpha.6.pom">
+            <sha256 value="1c6046b253d93c70704a39a7ef23a1300512b1afa2313b3fe52388f97bd03451" origin="Generated by Gradle"/>
+         </artifact>
+      </component>
+      <component group="dev.detekt" name="detekt-gradle-plugin" version="2.0.0-alpha.6">
+         <artifact name="detekt-gradle-plugin-2.0.0-alpha.6.jar">
+            <sha256 value="fdb03af32bc409fa78ce89aedfe992e5f2145435207ccd1bf4e01200654dec89" origin="Generated by Gradle"/>
+         </artifact>
+         <artifact name="detekt-gradle-plugin-2.0.0-alpha.6.module">
+            <sha256 value="a3509645910ece333ae9816026dec37c4f4d04adbd09989be7faa9e9ebe9fd81" origin="Generated by Gradle"/>
+         </artifact>
+      </component>
+      <component group="dev.detekt" name="detekt-kotlin-analysis-api" version="2.0.0-alpha.6">
+         <artifact name="detekt-kotlin-analysis-api-2.0.0-alpha.6.jar">
+            <sha256 value="b0dffe98e07832202d19c0cbb2a2402e3a18580a054fe06165aaffc83996b2f6" origin="Generated by Gradle"/>
+         </artifact>
+         <artifact name="detekt-kotlin-analysis-api-2.0.0-alpha.6.module">
+            <sha256 value="fc66470def3fca5387438cd1ca0f0455ff139cb124afeba8fd23eaa9247dd363" origin="Generated by Gradle"/>
+         </artifact>
+         <artifact name="detekt-kotlin-analysis-api-2.0.0-alpha.6.pom">
+            <sha256 value="dc138765ea97725ae67540ba85b9f910ae8d8f919ba9a6f328dd6bb7c8b96766" origin="Generated by Gradle"/>
+         </artifact>
+      </component>
+      <component group="dev.detekt" name="detekt-kotlin-analysis-api-standalone" version="2.0.0-alpha.6">
+         <artifact name="detekt-kotlin-analysis-api-standalone-2.0.0-alpha.6.jar">
+            <sha256 value="08fe542ba4b1552af778549035589e55540b5d167072c3c26b33918fbcfe349b" origin="Generated by Gradle"/>
+         </artifact>
+         <artifact name="detekt-kotlin-analysis-api-standalone-2.0.0-alpha.6.module">
+            <sha256 value="2efc38eaad67c077fadd949691ba2244d045f4274f575121a4aa7a7b26e0d491" origin="Generated by Gradle"/>
+         </artifact>
+         <artifact name="detekt-kotlin-analysis-api-standalone-2.0.0-alpha.6.pom">
+            <sha256 value="23cf43b476c919f2b17fdfbbf576a75a8cd1662f6636b2acd4782036b2cb2af8" origin="Generated by Gradle"/>
+         </artifact>
+      </component>
+      <component group="dev.detekt" name="detekt-metrics" version="2.0.0-alpha.6">
+         <artifact name="detekt-metrics-2.0.0-alpha.6.jar">
+            <sha256 value="e7966d514b40dabc8f5b485fd75d64b4dd61fd9c2506fc5be6126a6c9ed84761" origin="Generated by Gradle"/>
+         </artifact>
+         <artifact name="detekt-metrics-2.0.0-alpha.6.module">
+            <sha256 value="b5d269ee1ec39b195a0d92e3ff41ce52746eb7820ec440f7543adde375fd0e49" origin="Generated by Gradle"/>
+         </artifact>
+         <artifact name="detekt-metrics-2.0.0-alpha.6.pom">
+            <sha256 value="ab1f47d12aac40ab2592af9476fe3e5762b7b76b83cdee9772bd65e8464d6668" origin="Generated by Gradle"/>
+         </artifact>
+      </component>
+      <component group="dev.detekt" name="detekt-parser" version="2.0.0-alpha.6">
+         <artifact name="detekt-parser-2.0.0-alpha.6.jar">
+            <sha256 value="cbd3e36e3542f56621890f38e788a32585f7f205faad30310efb41af20deb336" origin="Generated by Gradle"/>
+         </artifact>
+         <artifact name="detekt-parser-2.0.0-alpha.6.module">
+            <sha256 value="d6fb2236961bf052c14b0c52300d34ad60d01e146cb481a78a7a1b61a0bac135" origin="Generated by Gradle"/>
+         </artifact>
+         <artifact name="detekt-parser-2.0.0-alpha.6.pom">
+            <sha256 value="69b59b8d16d24f1fd62f615d6a61ec5d937ec466dce2cf4d4bc626d121911f9c" origin="Generated by Gradle"/>
+         </artifact>
+      </component>
+      <component group="dev.detekt" name="detekt-psi-utils" version="2.0.0-alpha.6">
+         <artifact name="detekt-psi-utils-2.0.0-alpha.6.jar">
+            <sha256 value="2a840710986d98b100b9ebc474b15a699e186440194a7b3a08b692e9668f668c" origin="Generated by Gradle"/>
+         </artifact>
+         <artifact name="detekt-psi-utils-2.0.0-alpha.6.module">
+            <sha256 value="33eafe4f42a8088175d608f776b6eac8213f2f43db53908146e7828b5a693e6a" origin="Generated by Gradle"/>
+         </artifact>
+         <artifact name="detekt-psi-utils-2.0.0-alpha.6.pom">
+            <sha256 value="90ebd406edf26979827f522540aa12dfa72cdf2e7fe047c7ceaa8c54dc43df81" origin="Generated by Gradle"/>
+         </artifact>
+      </component>
+      <component group="dev.detekt" name="detekt-report-checkstyle" version="2.0.0-alpha.6">
+         <artifact name="detekt-report-checkstyle-2.0.0-alpha.6.jar">
+            <sha256 value="d7c711544a1a0d36b853f0adde3a11eb6a71fe2b9aa8ce59a022d96b8e92ce71" origin="Generated by Gradle"/>
+         </artifact>
+         <artifact name="detekt-report-checkstyle-2.0.0-alpha.6.module">
+            <sha256 value="42fd73ddc3f38d9ac588724e29f95555c4bcf3f444c09aee3f43ebd155efd052" origin="Generated by Gradle"/>
+         </artifact>
+         <artifact name="detekt-report-checkstyle-2.0.0-alpha.6.pom">
+            <sha256 value="c1b8cd7d19b890226d4b93cc0f521ff1062012ee1ea08f7e9b17380a4871e58e" origin="Generated by Gradle"/>
+         </artifact>
+      </component>
+      <component group="dev.detekt" name="detekt-report-html" version="2.0.0-alpha.6">
+         <artifact name="detekt-report-html-2.0.0-alpha.6.jar">
+            <sha256 value="e1a8169b0b0bfafdaf73424c2a4047b4ffa617162b55f30c5e715ec564cc5e3f" origin="Generated by Gradle"/>
+         </artifact>
+         <artifact name="detekt-report-html-2.0.0-alpha.6.module">
+            <sha256 value="37b88b99e8c5a1c1c57590100775da04cd0b51b6552dc69e21516c156303b49c" origin="Generated by Gradle"/>
+         </artifact>
+         <artifact name="detekt-report-html-2.0.0-alpha.6.pom">
+            <sha256 value="fa25bc271f3d076afc4562180cf506ed2d6928f81101bd0940fb594a9dadb5f8" origin="Generated by Gradle"/>
+         </artifact>
+      </component>
+      <component group="dev.detekt" name="detekt-report-markdown" version="2.0.0-alpha.6">
+         <artifact name="detekt-report-markdown-2.0.0-alpha.6.jar">
+            <sha256 value="72caa38a2817a861bb835b418e4d0a1a4010293dad978e78f90ac76ac87476a2" origin="Generated by Gradle"/>
+         </artifact>
+         <artifact name="detekt-report-markdown-2.0.0-alpha.6.module">
+            <sha256 value="7abeb521ae51609ed66b9cf4920d1fd697611dd36ab65937c04c7fd8e2aa6ba8" origin="Generated by Gradle"/>
+         </artifact>
+         <artifact name="detekt-report-markdown-2.0.0-alpha.6.pom">
+            <sha256 value="d287b24202d7a7914bf01707593ee1893d3e9723da4348eacb36b3e4ade61fef" origin="Generated by Gradle"/>
+         </artifact>
+      </component>
+      <component group="dev.detekt" name="detekt-report-sarif" version="2.0.0-alpha.6">
+         <artifact name="detekt-report-sarif-2.0.0-alpha.6.jar">
+            <sha256 value="d5399be3d48401a0ce5eeafb717acb6c8380fc4fae845625e5be42657d07259e" origin="Generated by Gradle"/>
+         </artifact>
+         <artifact name="detekt-report-sarif-2.0.0-alpha.6.module">
+            <sha256 value="07a2aece7833eab4751dee280151e7be1854efc5cffc1e1499d12ccc8b964329" origin="Generated by Gradle"/>
+         </artifact>
+         <artifact name="detekt-report-sarif-2.0.0-alpha.6.pom">
+            <sha256 value="b05dab23940fe74b3e8a9c8f92973c72cffa6abb5e1c571981ca5a08214a5705" origin="Generated by Gradle"/>
+         </artifact>
+      </component>
+      <component group="dev.detekt" name="detekt-rules" version="2.0.0-alpha.6">
+         <artifact name="detekt-rules-2.0.0-alpha.6.jar">
+            <sha256 value="c6deada2fac53b8ea6523dbda77597b128006674616f140f04df23264c6d1aa3" origin="Generated by Gradle"/>
+         </artifact>
+         <artifact name="detekt-rules-2.0.0-alpha.6.module">
+            <sha256 value="04fc97c6567e24e963559ac744b2f295abd00489d104894108359e6a1b35e63b" origin="Generated by Gradle"/>
+         </artifact>
+         <artifact name="detekt-rules-2.0.0-alpha.6.pom">
+            <sha256 value="a2e75cea49d8db0fd17c97fe837b1a31de7b413f30b073825149f36d37f528b4" origin="Generated by Gradle"/>
+         </artifact>
+      </component>
+      <component group="dev.detekt" name="detekt-rules-comments" version="2.0.0-alpha.6">
+         <artifact name="detekt-rules-comments-2.0.0-alpha.6.jar">
+            <sha256 value="db8ee70c4f1a70b55d7e0ad5a7adcde0eb85b5cc1e345296cdf9b01aa2336a0e" origin="Generated by Gradle"/>
+         </artifact>
+         <artifact name="detekt-rules-comments-2.0.0-alpha.6.module">
+            <sha256 value="c132fe204033505b29860c022ebed1fea5368d29b3b9dac4d4afccf63f091260" origin="Generated by Gradle"/>
+         </artifact>
+         <artifact name="detekt-rules-comments-2.0.0-alpha.6.pom">
+            <sha256 value="832a6beb21bfe285e369aead960820052a791d844c038b39037145916c10ec5c" origin="Generated by Gradle"/>
+         </artifact>
+      </component>
+      <component group="dev.detekt" name="detekt-rules-complexity" version="2.0.0-alpha.6">
+         <artifact name="detekt-rules-complexity-2.0.0-alpha.6.jar">
+            <sha256 value="d392170d4c52d0790f61a6298004e7b3f5b01df9fe99c4db2df110d7d1c78e8a" origin="Generated by Gradle"/>
+         </artifact>
+         <artifact name="detekt-rules-complexity-2.0.0-alpha.6.module">
+            <sha256 value="fd16eed6348923ce480c8d469283113e545a95e1acaa28e97228f1a51b920c2b" origin="Generated by Gradle"/>
+         </artifact>
+         <artifact name="detekt-rules-complexity-2.0.0-alpha.6.pom">
+            <sha256 value="398418d78845028461e4fcc8c2bfabd22dc32148bade5e3ab06f6e4fcf05a593" origin="Generated by Gradle"/>
+         </artifact>
+      </component>
+      <component group="dev.detekt" name="detekt-rules-coroutines" version="2.0.0-alpha.6">
+         <artifact name="detekt-rules-coroutines-2.0.0-alpha.6.jar">
+            <sha256 value="f827aeaf7cec376c469e85ee07621fe5b86e2e578f0c796a97d2465f81acb94a" origin="Generated by Gradle"/>
+         </artifact>
+         <artifact name="detekt-rules-coroutines-2.0.0-alpha.6.module">
+            <sha256 value="1b21c21203ce64999247e04b249c94515dea47309ad8fcd78bdc19345d7d1f42" origin="Generated by Gradle"/>
+         </artifact>
+         <artifact name="detekt-rules-coroutines-2.0.0-alpha.6.pom">
+            <sha256 value="4c8d881d5459e6892bec21e74b29fea246f1ffd38619e4a1b5bcb0f303a61f44" origin="Generated by Gradle"/>
+         </artifact>
+      </component>
+      <component group="dev.detekt" name="detekt-rules-empty-blocks" version="2.0.0-alpha.6">
+         <artifact name="detekt-rules-empty-blocks-2.0.0-alpha.6.jar">
+            <sha256 value="ba4567ee229fd411a952d6c62f445b17469a844190b5b9caa7e2b833fcf85cf1" origin="Generated by Gradle"/>
+         </artifact>
+         <artifact name="detekt-rules-empty-blocks-2.0.0-alpha.6.module">
+            <sha256 value="19f22c360ff2a9a9427afb1b9609c9b3108922a54d782793e1dc553a28115ff9" origin="Generated by Gradle"/>
+         </artifact>
+         <artifact name="detekt-rules-empty-blocks-2.0.0-alpha.6.pom">
+            <sha256 value="5016f9421e5d68fe77783631bf30f0d10cae7e00c46503948b2efdb6a2961271" origin="Generated by Gradle"/>
+         </artifact>
+      </component>
+      <component group="dev.detekt" name="detekt-rules-exceptions" version="2.0.0-alpha.6">
+         <artifact name="detekt-rules-exceptions-2.0.0-alpha.6.jar">
+            <sha256 value="e1db7894d72e7ce3b0cacf595beece178e9427d2550597d17e8c302ea2405850" origin="Generated by Gradle"/>
+         </artifact>
+         <artifact name="detekt-rules-exceptions-2.0.0-alpha.6.module">
+            <sha256 value="b0b332dd6ce7d3c00b7462a43cd38ed0adbda45be1064cb41e2f3521ca67598e" origin="Generated by Gradle"/>
+         </artifact>
+         <artifact name="detekt-rules-exceptions-2.0.0-alpha.6.pom">
+            <sha256 value="92349b58aa9b914fb80e10553801d3a5b5e9558907000a8ca60095aca35126ce" origin="Generated by Gradle"/>
+         </artifact>
+      </component>
+      <component group="dev.detekt" name="detekt-rules-ktlint-wrapper" version="2.0.0-alpha.6">
+         <artifact name="detekt-rules-ktlint-wrapper-2.0.0-alpha.6.jar">
+            <sha256 value="48a8e4aee758334dc885a88a813ae6295d4218a4ef980afa7be036dee4c9d956" origin="Generated by Gradle"/>
+         </artifact>
+         <artifact name="detekt-rules-ktlint-wrapper-2.0.0-alpha.6.module">
+            <sha256 value="2390c0c11773c7f54ec7d12a78d2a6f5aec4d3aae01a28aaf92dae7d8e1acf1f" origin="Generated by Gradle"/>
+         </artifact>
+         <artifact name="detekt-rules-ktlint-wrapper-2.0.0-alpha.6.pom">
+            <sha256 value="c424cdf3004ecfbd0401b81f0291c9517e406d40e487d70237ef3ec6be71a1bf" origin="Generated by Gradle"/>
+         </artifact>
+      </component>
+      <component group="dev.detekt" name="detekt-rules-naming" version="2.0.0-alpha.6">
+         <artifact name="detekt-rules-naming-2.0.0-alpha.6.jar">
+            <sha256 value="2fdac9546984ed686455632d353807dce8b80dbafd63581e998217d9d8d25e75" origin="Generated by Gradle"/>
+         </artifact>
+         <artifact name="detekt-rules-naming-2.0.0-alpha.6.module">
+            <sha256 value="7b2979ff764d403b098403952c87c68483c15859a765ad30a0bd3472b7c5386b" origin="Generated by Gradle"/>
+         </artifact>
+         <artifact name="detekt-rules-naming-2.0.0-alpha.6.pom">
+            <sha256 value="81f70468f5fb752cf700f0634bc96d3eb597427986ce0270a417e3422b5dfbe7" origin="Generated by Gradle"/>
+         </artifact>
+      </component>
+      <component group="dev.detekt" name="detekt-rules-performance" version="2.0.0-alpha.6">
+         <artifact name="detekt-rules-performance-2.0.0-alpha.6.jar">
+            <sha256 value="acd9eedf91ecad47a36fea47f979310c525fe6e532936be9fd3341c0a24cd30f" origin="Generated by Gradle"/>
+         </artifact>
+         <artifact name="detekt-rules-performance-2.0.0-alpha.6.module">
+            <sha256 value="a0a69771a12535cdd6f01bb28c83bbb24b56890420aa222c80bfb72e434f7c99" origin="Generated by Gradle"/>
+         </artifact>
+         <artifact name="detekt-rules-performance-2.0.0-alpha.6.pom">
+            <sha256 value="b970f77232ac9c5e7b493aea2d0f6a6f8bca6cc1e64fe68a2b0374022dea1981" origin="Generated by Gradle"/>
+         </artifact>
+      </component>
+      <component group="dev.detekt" name="detekt-rules-potential-bugs" version="2.0.0-alpha.6">
+         <artifact name="detekt-rules-potential-bugs-2.0.0-alpha.6.jar">
+            <sha256 value="8bbe2dbfeaf395d1eab0c0a4c1c22e9b9b9a3a12bde51ed7544244abc9039afe" origin="Generated by Gradle"/>
+         </artifact>
+         <artifact name="detekt-rules-potential-bugs-2.0.0-alpha.6.module">
+            <sha256 value="04d9688e3cb66ae67e8969eb6b0419c9554c105af3de0c542c8ed132a8c176df" origin="Generated by Gradle"/>
+         </artifact>
+         <artifact name="detekt-rules-potential-bugs-2.0.0-alpha.6.pom">
+            <sha256 value="067d83c5b566ab0b52a088690f4bb6cceb1bae46ea91f9818e97f7b3258c8773" origin="Generated by Gradle"/>
+         </artifact>
+      </component>
+      <component group="dev.detekt" name="detekt-rules-style" version="2.0.0-alpha.6">
+         <artifact name="detekt-rules-style-2.0.0-alpha.6.jar">
+            <sha256 value="3cc055c19fc7b542f5dfe814ce443f41d19c8c24625b2d9a6daeb272d3bf1c37" origin="Generated by Gradle"/>
+         </artifact>
+         <artifact name="detekt-rules-style-2.0.0-alpha.6.module">
+            <sha256 value="ee93fe4370f484f3cd7f0258ef652334b0a5ba7f619736dd7a1a629b4f681f98" origin="Generated by Gradle"/>
+         </artifact>
+         <artifact name="detekt-rules-style-2.0.0-alpha.6.pom">
+            <sha256 value="c77b77531b427ac0434414ef29ab91ea5e0469c96bc8cafb50b66e46696fa48a" origin="Generated by Gradle"/>
+         </artifact>
+      </component>
+      <component group="dev.detekt" name="detekt-test" version="2.0.0-alpha.6">
+         <artifact name="detekt-test-2.0.0-alpha.6.jar">
+            <sha256 value="9c148c3492d5c4bc9d7801490304bf2105679974f2074680f63ecb37d39248b7" origin="Generated by Gradle"/>
+         </artifact>
+         <artifact name="detekt-test-2.0.0-alpha.6.module">
+            <sha256 value="ebbbd1d647b60998708e0da98a3c2e51075bfbf86493a3cc01696f40ca8ad679" origin="Generated by Gradle"/>
+         </artifact>
+         <artifact name="detekt-test-2.0.0-alpha.6.pom">
+            <sha256 value="e37809c1b32c755c7b77c7a097f4a9e6bd94fabca2cd2b72986c9f715e98c667" origin="Generated by Gradle"/>
+         </artifact>
+      </component>
+      <component group="dev.detekt" name="detekt-test-utils" version="2.0.0-alpha.6">
+         <artifact name="detekt-test-utils-2.0.0-alpha.6.jar">
+            <sha256 value="382dc2f0899f554b6ef3c0f66299e29cb04c772ca5b723c93b0a0ae4957fdf96" origin="Generated by Gradle"/>
+         </artifact>
+         <artifact name="detekt-test-utils-2.0.0-alpha.6.module">
+            <sha256 value="4cf32c7b818811771125d7c55ee3d63b2440f9af942a1817ccb67be6d58e2b9c" origin="Generated by Gradle"/>
+         </artifact>
+         <artifact name="detekt-test-utils-2.0.0-alpha.6.pom">
+            <sha256 value="b6b5a6fbb8dc24b0884ac91469798ce456a41f45fc492dfd08138178bef61d30" origin="Generated by Gradle"/>
+         </artifact>
+      </component>
+      <component group="dev.detekt" name="detekt-tooling" version="2.0.0-alpha.6">
+         <artifact name="detekt-tooling-2.0.0-alpha.6.jar">
+            <sha256 value="5ea31725f051d28db19ab33153b565d27d853dd8310720c7357648c3d5d6b721" origin="Generated by Gradle"/>
+         </artifact>
+         <artifact name="detekt-tooling-2.0.0-alpha.6.module">
+            <sha256 value="8d5132be3ab2c51cb1bb9d148284bc7ba0c4589fdaac0b269b882003fb6c0642" origin="Generated by Gradle"/>
+         </artifact>
+         <artifact name="detekt-tooling-2.0.0-alpha.6.pom">
+            <sha256 value="29fe31c6b76ed50d6fbfe9395cb1e5bddfbb291e0ca8aa846f59c13eebd57ad8" origin="Generated by Gradle"/>
+         </artifact>
+      </component>
+      <component group="dev.detekt" name="detekt-utils" version="2.0.0-alpha.6">
+         <artifact name="detekt-utils-2.0.0-alpha.6.jar">
+            <sha256 value="e61a3341c0091d204c4f96d3bfe619724807b698fcb6f105df74b3051a38b474" origin="Generated by Gradle"/>
+         </artifact>
+         <artifact name="detekt-utils-2.0.0-alpha.6.module">
+            <sha256 value="dc94058bea0c0d10bb0d8c9500ee7e0d702d73984fdae2e51d887eeb7fbd7ca0" origin="Generated by Gradle"/>
+         </artifact>
+         <artifact name="detekt-utils-2.0.0-alpha.6.pom">
+            <sha256 value="94c11c9302e77832d09ba5d1d1729c483ed93322747a2c705f89ae0b9fd162ae" origin="Generated by Gradle"/>
+         </artifact>
+      </component>
+      <component group="dev.detekt" name="dev.detekt.gradle.plugin" version="2.0.0-alpha.6">
+         <artifact name="dev.detekt.gradle.plugin-2.0.0-alpha.6.pom">
+            <sha256 value="8490ffa5bad1d7f069a8dbbcd8ef90fa832c2a84aa66701f4025d4a2f95e4214" origin="Generated by Gradle"/>
+         </artifact>
+      </component>
+      <component group="dev.drewhamilton.poko" name="poko-annotations" version="0.23.1">
+         <artifact name="poko-annotations-0.23.1.module">
+            <sha256 value="e88c53baa10e483d5f0e727c2f2655a91486ff127346d126ff17d1199e71a969" origin="Generated by Gradle"/>
+         </artifact>
+         <artifact name="poko-annotations-0.23.1.pom">
+            <sha256 value="8fc6263c529ff9b1a23c44d2cba4863efcd59b6fcdc74253898a9b88b36542c7" origin="Generated by Gradle"/>
+         </artifact>
+      </component>
+      <component group="dev.drewhamilton.poko" name="poko-annotations-jvm" version="0.23.1">
+         <artifact name="poko-annotations-jvm-0.23.1.jar">
+            <sha256 value="9042e6da375ffa8e201d349e7ac926d1bab7694a818102c3a6a2f7d6e014bcc8" origin="Generated by Gradle"/>
+         </artifact>
+         <artifact name="poko-annotations-jvm-0.23.1.module">
+            <sha256 value="b47b49bdbd8a035667d68ddd13e960a100522aee03420851b6d923e617166be2" origin="Generated by Gradle"/>
+         </artifact>
+         <artifact name="poko-annotations-jvm-0.23.1.pom">
+            <sha256 value="5644897169a6516f92e7749dd3f278d49f2932f2b83218d2df0522880b2ef4dc" origin="Generated by Gradle"/>
+         </artifact>
+      </component>
+      <component group="io.github.detekt.sarif4k" name="sarif4k" version="0.6.0">
+         <artifact name="sarif4k-0.6.0.module">
+            <sha256 value="68ae13d1f4014cb8c465474ba3f1a0246016a3455c255e6edee7548f150fa8c5" origin="Generated by Gradle"/>
+         </artifact>
+         <artifact name="sarif4k-0.6.0.pom">
+            <sha256 value="4053fbd646804ffbb679b3121901b223edc1f8e41b35ca7c291e2a8dcda9c2c1" origin="Generated by Gradle"/>
+         </artifact>
+      </component>
+      <component group="io.github.detekt.sarif4k" name="sarif4k-jvm" version="0.6.0">
+         <artifact name="sarif4k-jvm-0.6.0.jar">
+            <sha256 value="b3ac96dd97acba8318dbe26f6a432d6c6db91c46c780805e8928b8103e5763dc" origin="Generated by Gradle"/>
+         </artifact>
+         <artifact name="sarif4k-jvm-0.6.0.module">
+            <sha256 value="2dfe9f7b88f728e1ad485ab9717af06a559e025ecd5f019be8b532e9352b9875" origin="Generated by Gradle"/>
+         </artifact>
+         <artifact name="sarif4k-jvm-0.6.0.pom">
+            <sha256 value="8b90fc3745f008f510886ce707539f6bb71bbdd1b7c9db8fd1db0ae566a1c0af" origin="Generated by Gradle"/>
          </artifact>
       </component>
       <component group="javax.inject" name="javax.inject" version="1">
@@ -986,6 +1422,9 @@
          <artifact name="apiguardian-api-1.1.2.module">
             <sha256 value="e08028131375b357d1d28734e9a4fb4216da84b240641cb3ef7e7c7d628223fc" origin="Generated by Gradle"/>
          </artifact>
+         <artifact name="apiguardian-api-1.1.2.pom">
+            <sha256 value="32355081d109095c3d5d374d5a43b4f4c1b75d549e983ef50723e2772e5302a0" origin="Generated by Gradle"/>
+         </artifact>
       </component>
       <component group="org.bouncycastle" name="bcpg-jdk18on" version="1.84">
          <artifact name="bcpg-jdk18on-1.84.jar">
@@ -1017,6 +1456,17 @@
          </artifact>
          <artifact name="bcutil-jdk18on-1.84.pom">
             <sha256 value="0b0cb81a65ee1737d51286350a9e56489336b8f9908198febd0494243eea2978" origin="Generated by Gradle"/>
+         </artifact>
+      </component>
+      <component group="org.checkerframework" name="checker-qual" version="3.19.0">
+         <artifact name="checker-qual-3.19.0.jar">
+            <sha256 value="a827c49183f3a632277d27a0a4673686cb341507447b9d570261094bd748aa68" origin="Generated by Gradle"/>
+         </artifact>
+         <artifact name="checker-qual-3.19.0.module">
+            <sha256 value="53e1899dde3c513ca1efd376abffac0e6907e8e84abd5f966242634c95e4d157" origin="Generated by Gradle"/>
+         </artifact>
+         <artifact name="checker-qual-3.19.0.pom">
+            <sha256 value="29ba9c5ce1a94b700bd823c4ed612f5827b590f19a49775fd7eb8f997f8aa371" origin="Generated by Gradle"/>
          </artifact>
       </component>
       <component group="org.checkerframework" name="checker-qual" version="3.33.0">
@@ -1169,6 +1619,17 @@
             <sha256 value="07a07e2eaf0976022b540567c7df622712b9a0393a6c5f6d20e6ff1579222a01" origin="Generated by Gradle"/>
          </artifact>
       </component>
+      <component group="org.jcommander" name="jcommander" version="1.85">
+         <artifact name="jcommander-1.85.jar">
+            <sha256 value="fa7552d2831a2b20778d86851d093edca68fbc0a77f792b6223110e4fae67a70" origin="Generated by Gradle"/>
+         </artifact>
+         <artifact name="jcommander-1.85.module">
+            <sha256 value="bfa36d2947d9876f32a740796399e77bb98c7328997b45bd26b3f7d92b37a54a" origin="Generated by Gradle"/>
+         </artifact>
+         <artifact name="jcommander-1.85.pom">
+            <sha256 value="e61401cfd1e4f20e2a4048872e45eeee7716a1d6f99f668a4777122dd2882c48" origin="Generated by Gradle"/>
+         </artifact>
+      </component>
       <component group="org.jetbrains" name="annotations" version="13.0">
          <artifact name="annotations-13.0.jar">
             <sha256 value="ace2a10dc8e2d5fd34925ecac03e4988b2c0f851650c94b8cef49ba1bd111478" origin="Generated by Gradle"/>
@@ -1253,6 +1714,30 @@
             <sha256 value="66b32cbea904d79d9b88d3ebab01bce04a6d88b39025055c48a6ea42891b341b" origin="Generated by Gradle"/>
          </artifact>
       </component>
+      <component group="org.jetbrains.intellij.deps.kotlinx" name="kotlinx-coroutines-bom" version="1.10.2-intellij-1">
+         <artifact name="kotlinx-coroutines-bom-1.10.2-intellij-1.pom">
+            <sha256 value="980d4f5c5c9290898410c5ab547065f6992e33a5263ba503a30cfda7e08a8888" origin="Generated by Gradle"/>
+         </artifact>
+      </component>
+      <component group="org.jetbrains.intellij.deps.kotlinx" name="kotlinx-coroutines-core" version="1.10.2-intellij-1">
+         <artifact name="kotlinx-coroutines-core-1.10.2-intellij-1.module">
+            <sha256 value="190e23440db68d794618ca22c727d1ffbb24cb49d57065748dbf31cbd09fa3a8" origin="Generated by Gradle"/>
+         </artifact>
+         <artifact name="kotlinx-coroutines-core-1.10.2-intellij-1.pom">
+            <sha256 value="90f2a156c629243b778792d03dd432184e907150301afc7a0d926998b637daa0" origin="Generated by Gradle"/>
+         </artifact>
+      </component>
+      <component group="org.jetbrains.intellij.deps.kotlinx" name="kotlinx-coroutines-core-jvm" version="1.10.2-intellij-1">
+         <artifact name="kotlinx-coroutines-core-jvm-1.10.2-intellij-1.jar">
+            <sha256 value="1e9b4b60644ca8dd5e9687ad096aee0028bd9d3a24afed3e38565b22ca726ee0" origin="Generated by Gradle"/>
+         </artifact>
+         <artifact name="kotlinx-coroutines-core-jvm-1.10.2-intellij-1.module">
+            <sha256 value="afd2baf514774efea6da6d8a67fc718ccddb42dc2ef0e3fcd289533003e77643" origin="Generated by Gradle"/>
+         </artifact>
+         <artifact name="kotlinx-coroutines-core-jvm-1.10.2-intellij-1.pom">
+            <sha256 value="0b33322446af18a27a9c6a444fdc55116db73ed7ebda8c1694a30c2374dc4784" origin="Generated by Gradle"/>
+         </artifact>
+      </component>
       <component group="org.jetbrains.kotlin" name="fus-statistics-gradle-plugin" version="2.4.10">
          <artifact name="fus-statistics-gradle-plugin-2.4.10-gradle813.jar">
             <sha256 value="d312eb7d69a8d5ac5377c712546665c9b94a63ca8fc9cdd315431f10672e8091" origin="Generated by Gradle"/>
@@ -1331,6 +1816,14 @@
          </artifact>
          <artifact name="kotlin-build-tools-impl-2.4.10.pom">
             <sha256 value="f1b431c37717f0d472cd053dc81d893204cb59280f8035d636f534bc7c5d8db4" origin="Generated by Gradle"/>
+         </artifact>
+      </component>
+      <component group="org.jetbrains.kotlin" name="kotlin-compiler" version="2.4.10">
+         <artifact name="kotlin-compiler-2.4.10.jar">
+            <sha256 value="db12b1af0db0e10eeedfc15d5dac0316604e5c556321f60e3bcd73075a66f0a3" origin="Generated by Gradle"/>
+         </artifact>
+         <artifact name="kotlin-compiler-2.4.10.pom">
+            <sha256 value="3a3bf4c9c3684159890e881b2df4d8ee79d9fc1046364ca400a28077ccea2e20" origin="Generated by Gradle"/>
          </artifact>
       </component>
       <component group="org.jetbrains.kotlin" name="kotlin-compiler-embeddable" version="2.4.0">
@@ -1496,6 +1989,14 @@
             <sha256 value="8b00bd2feb2bb5538df396954174d9ddc0ec540d3412586303539b1e9655c333" origin="Generated by Gradle"/>
          </artifact>
       </component>
+      <component group="org.jetbrains.kotlin" name="kotlin-reflect" version="2.4.10">
+         <artifact name="kotlin-reflect-2.4.10.jar">
+            <sha256 value="25a1aef7454d46548ecaaf51021b0e52e38141a62ed75af124da109b7324c4e5" origin="Generated by Gradle"/>
+         </artifact>
+         <artifact name="kotlin-reflect-2.4.10.pom">
+            <sha256 value="4258f0212f4bd72e3047f7daace38e0de2ebff3f7e923e836431fd8f5b19189d" origin="Generated by Gradle"/>
+         </artifact>
+      </component>
       <component group="org.jetbrains.kotlin" name="kotlin-script-runtime" version="2.4.0">
          <artifact name="kotlin-script-runtime-2.4.0.jar">
             <sha256 value="196e8ecbf63daf477e34e67c2f871ee232ae7bf8b377432d876d1bbf9d273de3" origin="Generated by Gradle"/>
@@ -1567,6 +2068,9 @@
          <artifact name="kotlin-stdlib-2.4.0.module">
             <sha256 value="c24a47dcbd9295d776f443be41d77ac245309601ed053711dee2b0254be02db6" origin="Generated by Gradle"/>
          </artifact>
+         <artifact name="kotlin-stdlib-2.4.0.pom">
+            <sha256 value="8194ff79a9ee24a7fa3f74a6b179c04a1859de8b987a4f0983056e59451721de" origin="Generated by Gradle"/>
+         </artifact>
       </component>
       <component group="org.jetbrains.kotlin" name="kotlin-stdlib" version="2.4.10">
          <artifact name="kotlin-stdlib-2.4.10.jar">
@@ -1602,12 +2106,28 @@
             <sha256 value="3622d106578cddcc0a9ec20f8ce815f7f49ff542f640228d2141fcaf80616b06" origin="Generated by Gradle"/>
          </artifact>
       </component>
+      <component group="org.jetbrains.kotlin" name="kotlin-stdlib-jdk7" version="2.4.10">
+         <artifact name="kotlin-stdlib-jdk7-2.4.10.jar">
+            <sha256 value="e7a8fe7cacf3b9c838f6b3fcb26dfdd41f844551a3ba67fd3f959a0d9d5c0bef" origin="Generated by Gradle"/>
+         </artifact>
+         <artifact name="kotlin-stdlib-jdk7-2.4.10.pom">
+            <sha256 value="924d4d5d53bc09bc8d03c262319dd01b7fd876d41f4cfe3096f585c42ff6aa48" origin="Generated by Gradle"/>
+         </artifact>
+      </component>
       <component group="org.jetbrains.kotlin" name="kotlin-stdlib-jdk8" version="1.8.20">
          <artifact name="kotlin-stdlib-jdk8-1.8.20.jar">
             <sha256 value="e398b67977622718bf18ff99b739c7d9da060f33fb458a2e25203221c16af010" origin="Generated by Gradle"/>
          </artifact>
          <artifact name="kotlin-stdlib-jdk8-1.8.20.pom">
             <sha256 value="3a462214a336e995687769531b1e37b0c81d8e10c9949cd5ea7ae1d7803a0232" origin="Generated by Gradle"/>
+         </artifact>
+      </component>
+      <component group="org.jetbrains.kotlin" name="kotlin-stdlib-jdk8" version="2.4.10">
+         <artifact name="kotlin-stdlib-jdk8-2.4.10.jar">
+            <sha256 value="08346b7f4cfba40c1139161c9f30b68199f425cecf3b63de67838063f34a05c7" origin="Generated by Gradle"/>
+         </artifact>
+         <artifact name="kotlin-stdlib-jdk8-2.4.10.pom">
+            <sha256 value="3b4fd7c04d7395cafe7e1e1dee849261bfe03c68d05459418cb35605750cda27" origin="Generated by Gradle"/>
          </artifact>
       </component>
       <component group="org.jetbrains.kotlin" name="kotlin-test" version="2.4.10">
@@ -1617,6 +2137,9 @@
          <artifact name="kotlin-test-2.4.10.module">
             <sha256 value="afcb7814693d94d3e62433b47b437d76fc01b842f58b1ada4422a044d29cd4f0" origin="Generated by Gradle"/>
          </artifact>
+         <artifact name="kotlin-test-2.4.10.pom">
+            <sha256 value="6ca669cf7eba1c327c4d1d312df1f625fa4d2905f396c4e5a15c5399a198f52f" origin="Generated by Gradle"/>
+         </artifact>
       </component>
       <component group="org.jetbrains.kotlin" name="kotlin-test-junit5" version="2.4.10">
          <artifact name="kotlin-test-junit5-2.4.10.jar">
@@ -1624,6 +2147,9 @@
          </artifact>
          <artifact name="kotlin-test-junit5-2.4.10.module">
             <sha256 value="e079f300f51d5efff66d5bb6772f9efe4a600c739973ab043302d2c1ae968305" origin="Generated by Gradle"/>
+         </artifact>
+         <artifact name="kotlin-test-junit5-2.4.10.pom">
+            <sha256 value="e773752ee8d8d96aeed286ef68f6d77583acb31bd0a1bff737d0c0d6f22fabb9" origin="Generated by Gradle"/>
          </artifact>
       </component>
       <component group="org.jetbrains.kotlin" name="kotlin-tooling-core" version="2.4.10">
@@ -1707,6 +2233,20 @@
          <artifact name="kotlinx-coroutines-core-jvm-1.8.0.module">
             <sha256 value="ff6a22da40040938751db0ae21177e76517dbf126a76796f5426727bf76c1228" origin="Generated by Gradle"/>
          </artifact>
+         <artifact name="kotlinx-coroutines-core-jvm-1.8.0.pom">
+            <sha256 value="a5633abd53467ceb91622d81f2e982080877145e0b76e1b75788715434885d0b" origin="Generated by Gradle"/>
+         </artifact>
+      </component>
+      <component group="org.jetbrains.kotlinx" name="kotlinx-html-jvm" version="0.12.0">
+         <artifact name="kotlinx-html-jvm-0.12.0.jar">
+            <sha256 value="f854126f39acbd963fd54e0cd226000a151a76f7225ee28185d52f44e262befb" origin="Generated by Gradle"/>
+         </artifact>
+         <artifact name="kotlinx-html-jvm-0.12.0.module">
+            <sha256 value="bc3c956efe1897688e7fb758818ed73549cec2d8d1690105612eabad30266919" origin="Generated by Gradle"/>
+         </artifact>
+         <artifact name="kotlinx-html-jvm-0.12.0.pom">
+            <sha256 value="e8d02d3406acc7fc28bbf4ccc5b26efd1198893978d40e4d2e6da3681ffbdf75" origin="Generated by Gradle"/>
+         </artifact>
       </component>
       <component group="org.jetbrains.kotlinx" name="kotlinx-html-jvm" version="0.9.1">
          <artifact name="kotlinx-html-jvm-0.9.1.jar">
@@ -1716,14 +2256,38 @@
             <sha256 value="ca273fd7d06cde0f32af83230700abd9b0f573b984ae8847ce90e3dc5d0d1353" origin="Generated by Gradle"/>
          </artifact>
       </component>
+      <component group="org.jetbrains.kotlinx" name="kotlinx-serialization-bom" version="1.11.0">
+         <artifact name="kotlinx-serialization-bom-1.11.0.pom">
+            <sha256 value="3be221b6da86dcda51cac6c4b2404b89e95ab09cc8d06a05689be2ef36735dec" origin="Generated by Gradle"/>
+         </artifact>
+      </component>
       <component group="org.jetbrains.kotlinx" name="kotlinx-serialization-bom" version="1.6.0">
          <artifact name="kotlinx-serialization-bom-1.6.0.pom">
             <sha256 value="6ca648753b81e4ee0bf7f376c0636b78cafaa3b0716c1ca45ccd00cd94977477" origin="Generated by Gradle"/>
          </artifact>
       </component>
+      <component group="org.jetbrains.kotlinx" name="kotlinx-serialization-core" version="1.11.0">
+         <artifact name="kotlinx-serialization-core-1.11.0.module">
+            <sha256 value="4e011406f2c2285a5a9ba8c3b6471ac168f6e82af82b1a93b71a0731d270364e" origin="Generated by Gradle"/>
+         </artifact>
+         <artifact name="kotlinx-serialization-core-1.11.0.pom">
+            <sha256 value="3133773fbcf9822a7f3a5e85ab19941e67bd289bf5fc3182d9db4d1cab86eb22" origin="Generated by Gradle"/>
+         </artifact>
+      </component>
       <component group="org.jetbrains.kotlinx" name="kotlinx-serialization-core" version="1.6.0">
          <artifact name="kotlinx-serialization-core-1.6.0.module">
             <sha256 value="d25c3b5a6e24de729ab05d49983c60ec2998dbdd2ae4efe24b6255d8ca82fa77" origin="Generated by Gradle"/>
+         </artifact>
+      </component>
+      <component group="org.jetbrains.kotlinx" name="kotlinx-serialization-core-jvm" version="1.11.0">
+         <artifact name="kotlinx-serialization-core-jvm-1.11.0.jar">
+            <sha256 value="f4a801c647d4351327cd9e1ac4113e2be9ea37a64ab0abae269c25a52e28f35d" origin="Generated by Gradle"/>
+         </artifact>
+         <artifact name="kotlinx-serialization-core-jvm-1.11.0.module">
+            <sha256 value="d8bee6e8a51d7c169bd6060abbc6b2d4e7bc419a265cd705d47824b83f1bd0b6" origin="Generated by Gradle"/>
+         </artifact>
+         <artifact name="kotlinx-serialization-core-jvm-1.11.0.pom">
+            <sha256 value="83039385976fdc494241f4572558a136e7b21116d7279b26daf335478bfacb57" origin="Generated by Gradle"/>
          </artifact>
       </component>
       <component group="org.jetbrains.kotlinx" name="kotlinx-serialization-core-jvm" version="1.6.0">
@@ -1734,9 +2298,38 @@
             <sha256 value="b950c265f2c3e163bfd647444db4ac1aaac05d7e7a8d2adb068447b34c31c6c8" origin="Generated by Gradle"/>
          </artifact>
       </component>
+      <component group="org.jetbrains.kotlinx" name="kotlinx-serialization-json" version="1.11.0">
+         <artifact name="kotlinx-serialization-json-1.11.0.module">
+            <sha256 value="9316b64e1d0de0a8c74134b460916dcf6d19e627941b4c4eeb63e07e907111af" origin="Generated by Gradle"/>
+         </artifact>
+         <artifact name="kotlinx-serialization-json-1.11.0.pom">
+            <sha256 value="2bd8c5e79d2fee8183a45ed869024e1d74571936960b18125d603b0718f536e3" origin="Generated by Gradle"/>
+         </artifact>
+      </component>
+      <component group="org.jetbrains.kotlinx" name="kotlinx-serialization-json" version="1.4.1">
+         <artifact name="kotlinx-serialization-json-1.4.1.module">
+            <sha256 value="e9922300aff663e55ecef7d3fca305cb60a14755b1f980d94039e3c1cab645cc" origin="Generated by Gradle"/>
+         </artifact>
+      </component>
       <component group="org.jetbrains.kotlinx" name="kotlinx-serialization-json" version="1.6.0">
          <artifact name="kotlinx-serialization-json-1.6.0.module">
             <sha256 value="21a81035213c9cd8800c76d76057cf45aa89c69da3b1292a9f8cd07fe0da2d07" origin="Generated by Gradle"/>
+         </artifact>
+      </component>
+      <component group="org.jetbrains.kotlinx" name="kotlinx-serialization-json-jvm" version="1.11.0">
+         <artifact name="kotlinx-serialization-json-jvm-1.11.0.jar">
+            <sha256 value="563a25b4eb5c9128ae9c2479f3d1a5c44dcd176112b91cf03682e906eba5c935" origin="Generated by Gradle"/>
+         </artifact>
+         <artifact name="kotlinx-serialization-json-jvm-1.11.0.module">
+            <sha256 value="44ce6b756f93c90ac3da73f35ed0ab036f43b73f57f3563ccac9e152f411272d" origin="Generated by Gradle"/>
+         </artifact>
+         <artifact name="kotlinx-serialization-json-jvm-1.11.0.pom">
+            <sha256 value="dc6ffce390f328d9bca740a63b91092afd09f4473a1f2a80d77d64b3c5b505d3" origin="Generated by Gradle"/>
+         </artifact>
+      </component>
+      <component group="org.jetbrains.kotlinx" name="kotlinx-serialization-json-jvm" version="1.4.1">
+         <artifact name="kotlinx-serialization-json-jvm-1.4.1.module">
+            <sha256 value="c8fbfde4b5ee1e41a69175165e839991d1501665a7590e23162326501ac6122c" origin="Generated by Gradle"/>
          </artifact>
       </component>
       <component group="org.jetbrains.kotlinx" name="kotlinx-serialization-json-jvm" version="1.6.0">
@@ -1810,6 +2403,9 @@
          <artifact name="junit-jupiter-api-5.10.1.module">
             <sha256 value="f87f7311549f49fe24e6282a1165e907e017a91e979cadabfdf9bf54c3f7106f" origin="Generated by Gradle"/>
          </artifact>
+         <artifact name="junit-jupiter-api-5.10.1.pom">
+            <sha256 value="3caf594b13dae7107510dd998f4d9e9fa277305cdca21321fdd59199dc87cf3d" origin="Generated by Gradle"/>
+         </artifact>
       </component>
       <component group="org.junit.jupiter" name="junit-jupiter-engine" version="5.10.1">
          <artifact name="junit-jupiter-engine-5.10.1.jar">
@@ -1817,6 +2413,9 @@
          </artifact>
          <artifact name="junit-jupiter-engine-5.10.1.module">
             <sha256 value="54121e582ccb2d4625ec9fa54679436c903fa053c74097bbe45fdfb9ddb67fb8" origin="Generated by Gradle"/>
+         </artifact>
+         <artifact name="junit-jupiter-engine-5.10.1.pom">
+            <sha256 value="307086dc5e708cb7590108685c040e08e08ade0ed4954930b2f33c06db53ea5e" origin="Generated by Gradle"/>
          </artifact>
       </component>
       <component group="org.junit.platform" name="junit-platform-commons" version="1.10.1">
@@ -1826,6 +2425,9 @@
          <artifact name="junit-platform-commons-1.10.1.module">
             <sha256 value="56d37062fce27041f0b5a35f393c68c8ad23afe34b2d30ef8e07b04fc119d4dd" origin="Generated by Gradle"/>
          </artifact>
+         <artifact name="junit-platform-commons-1.10.1.pom">
+            <sha256 value="4aef35a65e951915a13d9f76d1faff09a78c343e52242faf352043b70c7f6f30" origin="Generated by Gradle"/>
+         </artifact>
       </component>
       <component group="org.junit.platform" name="junit-platform-engine" version="1.10.1">
          <artifact name="junit-platform-engine-1.10.1.jar">
@@ -1834,6 +2436,9 @@
          <artifact name="junit-platform-engine-1.10.1.module">
             <sha256 value="297893711b92cf495f747e35a3aacb48310b1d1341a45cd84d23f9431c52e29d" origin="Generated by Gradle"/>
          </artifact>
+         <artifact name="junit-platform-engine-1.10.1.pom">
+            <sha256 value="dd7d64fd9af6789cb03c50c2586c915bb86b1e2cc8c07fb974f1db0ef861640d" origin="Generated by Gradle"/>
+         </artifact>
       </component>
       <component group="org.junit.platform" name="junit-platform-launcher" version="1.10.1">
          <artifact name="junit-platform-launcher-1.10.1.jar">
@@ -1841,6 +2446,9 @@
          </artifact>
          <artifact name="junit-platform-launcher-1.10.1.module">
             <sha256 value="dd9703c744ea0b9e15bf8c9e3febccfc1e347016a55d71ef7ffa9b0bc4c40512" origin="Generated by Gradle"/>
+         </artifact>
+         <artifact name="junit-platform-launcher-1.10.1.pom">
+            <sha256 value="ba7ae817040c72a3c26d363a47fc13648a1cd0c64e9a38180dde9818a1b50e33" origin="Generated by Gradle"/>
          </artifact>
       </component>
       <component group="org.mockito" name="mockito-bom" version="4.11.0">
@@ -1855,6 +2463,9 @@
          </artifact>
          <artifact name="opentest4j-1.3.0.module">
             <sha256 value="48bf1d6c8b5dc94f74652bd17900f654deb714350248cf5e8fca27b9090c8e0d" origin="Generated by Gradle"/>
+         </artifact>
+         <artifact name="opentest4j-1.3.0.pom">
+            <sha256 value="9bf7cffc410f3e8372c2522578df9ca56d9d43bd937e30948706c232a943b355" origin="Generated by Gradle"/>
          </artifact>
       </component>
       <component group="org.ow2" name="ow2" version="1.5.1">
@@ -1878,6 +2489,14 @@
             <sha256 value="5e27dde680acf7f360edb0d0fae9a810bc79113224e0caf9f52b051b7f5d09ec" origin="Generated by Gradle"/>
          </artifact>
       </component>
+      <component group="org.slf4j" name="slf4j-api" version="2.0.18">
+         <artifact name="slf4j-api-2.0.18.jar">
+            <sha256 value="44508fd1576500688c790b190acdd16fec4f8c79a3e0b900afd70503cf055f55" origin="Generated by Gradle"/>
+         </artifact>
+         <artifact name="slf4j-api-2.0.18.pom">
+            <sha256 value="6c2c7f2c02774cc2b7b619fbd2df7873cdad29718926e44754b87f70d1eb43cb" origin="Generated by Gradle"/>
+         </artifact>
+      </component>
       <component group="org.slf4j" name="slf4j-api" version="2.0.19">
          <artifact name="slf4j-api-2.0.19.jar">
             <sha256 value="e91ff6d720609e7a194ffe758c3ed5c84e798617ae07b0a0f6a4fe229741b4bb" origin="Generated by Gradle"/>
@@ -1886,14 +2505,32 @@
             <sha256 value="b04a4843eaa29966807cc9508a9f2513fa563d0d0794cb0edd6a8d2c8f4620d0" origin="Generated by Gradle"/>
          </artifact>
       </component>
+      <component group="org.slf4j" name="slf4j-bom" version="2.0.18">
+         <artifact name="slf4j-bom-2.0.18.pom">
+            <sha256 value="9219aab601575126c4e66e1331eb2b0c6c17a330ac4d5a07e3cd11d580a0c12d" origin="Generated by Gradle"/>
+         </artifact>
+      </component>
       <component group="org.slf4j" name="slf4j-bom" version="2.0.19">
          <artifact name="slf4j-bom-2.0.19.pom">
             <sha256 value="e14a9ab180f60247f347de369b7a44ccd591d0c47f4d96bc644056c4f83b51a0" origin="Generated by Gradle"/>
          </artifact>
       </component>
+      <component group="org.slf4j" name="slf4j-parent" version="2.0.18">
+         <artifact name="slf4j-parent-2.0.18.pom">
+            <sha256 value="0b3896bedad2c9ed9697edcbea1da0c54cd238a723583a81358a83bfb782e9fa" origin="Generated by Gradle"/>
+         </artifact>
+      </component>
       <component group="org.slf4j" name="slf4j-parent" version="2.0.19">
          <artifact name="slf4j-parent-2.0.19.pom">
             <sha256 value="452831ef96fbebe64d855dd5c98ec6086d7478a9e568422c8343c6da00b2750d" origin="Generated by Gradle"/>
+         </artifact>
+      </component>
+      <component group="org.snakeyaml" name="snakeyaml-engine" version="2.10">
+         <artifact name="snakeyaml-engine-2.10.jar">
+            <sha256 value="c99d9fd66c7c251d881a9cd95089b7c8044c29a1b02983d7036981bd4354ec37" origin="Generated by Gradle"/>
+         </artifact>
+         <artifact name="snakeyaml-engine-2.10.pom">
+            <sha256 value="56142ca298988cf64da65ae2bdc19834921d738d75ab23761a8fac4b5f583149" origin="Generated by Gradle"/>
          </artifact>
       </component>
       <component group="org.sonatype.oss" name="oss-parent" version="7">

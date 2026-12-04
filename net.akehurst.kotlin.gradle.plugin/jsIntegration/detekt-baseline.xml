@@ -1,0 +1,24 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<SmellBaseline>
+  <ManuallySuppressedIssues/>
+  <CurrentIssues>
+    <ID>CommentSpacing:JsIntegrationPlugin.kt:JsIntegrationGradlePlugin$//devTaskDeps.add(taskName)</ID>
+    <ID>CommentSpacing:JsIntegrationPlugin.kt:JsIntegrationGradlePlugin$//exec.dependsOn(NodeJsSetupTask.NAME, YarnSetupTask.NAME)</ID>
+    <ID>CommentSpacing:JsIntegrationPlugin.kt:JsIntegrationGradlePlugin$//prodTaskDeps.add(taskName)</ID>
+    <ID>CommentSpacing:JsIntegrationPlugin.kt:JsIntegrationGradlePluginExtension$//this.kotlinStdlibJsDirectory.convention(this.nodeModulesDirectory.map { it.dir("kotlin") })</ID>
+    <ID>CommentSpacing:JsIntegrationPlugin.kt:JsIntegrationGradlePluginExtension$//this.localOnly.convention(true)</ID>
+    <ID>CommentSpacing:JsIntegrationPlugin.kt:JsIntegrationGradlePluginExtension$//this.nodeBuildCommand.convention(listOf("run", "build", "--outputPath=${this.nodeOutDirectory.get()}/dist"))</ID>
+    <ID>CommentSpacing:JsIntegrationPlugin.kt:JsIntegrationGradlePluginExtension$//this.overwrite.convention(true)</ID>
+    <ID>Indentation:JsIntegrationPlugin.kt:JsIntegrationGradlePlugin$ </ID>
+    <ID>LongMethod:JsIntegrationPlugin.kt:JsIntegrationGradlePlugin$override fun apply</ID>
+    <ID>MaxLineLength:JsIntegrationPlugin.kt:JsIntegrationGradlePlugin$val ext = project.extensions.create&lt;JsIntegrationGradlePluginExtension>(JsIntegrationGradlePluginExtension.NAME, JsIntegrationGradlePluginExtension::class.java, project)</ID>
+    <ID>MaximumLineLength:JsIntegrationPlugin.kt:JsIntegrationGradlePlugin$)</ID>
+    <ID>MayBeConstant:JsIntegrationPlugin.kt:JsIntegrationGradlePluginExtension.Companion$val NAME = "jsIntegration"</ID>
+    <ID>NoBlankLineBeforeRbrace:JsIntegrationPlugin.kt:JsIntegrationGradlePlugin$ </ID>
+    <ID>NoConsecutiveBlankLines:JsIntegrationPlugin.kt:JsIntegrationGradlePlugin$ </ID>
+    <ID>NoUnusedImports:JsIntegrationPlugin.kt:net.akehurst.kotlin.gradle.plugin.jsIntegration.JsIntegrationPlugin.kt</ID>
+    <ID>NoWildcardImports:JsIntegrationPlugin.kt:import org.jetbrains.kotlin.gradle.targets.js.yarn.*</ID>
+    <ID>SpacingAroundComma:JsIntegrationPlugin.kt:JsIntegrationGradlePlugin$,</ID>
+    <ID>WildcardImport:JsIntegrationPlugin.kt:import org.jetbrains.kotlin.gradle.targets.js.yarn.*</ID>
+  </CurrentIssues>
+</SmellBaseline>

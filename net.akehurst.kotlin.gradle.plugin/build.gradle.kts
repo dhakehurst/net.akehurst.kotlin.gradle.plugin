@@ -1,4 +1,4 @@
-/**
+/*
  * Copyright (C) 2021 Dr. David H. Akehurst (https://dr.david.h.akehurst.net)
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
@@ -29,6 +29,7 @@ plugins {
     alias(libs.plugins.kotlin.kapt) apply false
     // SBOM (DEP-09). Applied to the root, it registers cyclonedxDirectBom in every project.
     alias(libs.plugins.cyclonedx)
+    alias(libs.plugins.detekt) apply false
 }
 
 // The SBOM timestamp is the time of the commit built from, never the clock of the machine that built
@@ -76,6 +77,32 @@ allprojects {
 
 
 subprojects {
+    // Static analysis (KMP-14): detekt runs as part of `check`, with the committed configuration
+    // config/detekt/detekt.yml on top of detekt's defaults. Findings that were there when detekt was
+    // added are in each project's detekt-baseline.xml; any new finding fails the build. To accept a
+    // finding on purpose, suppress it in the code with a comment saying why, rather than adding it to
+    // the baseline. `./gradlew detektBaseline` rewrites the baselines.
+    pluginManager.withPlugin("org.jetbrains.kotlin.jvm") {
+        apply(plugin = "dev.detekt")
+        configure<dev.detekt.gradle.extensions.DetektExtension> {
+            buildUponDefaultConfig.set(true)
+            config.setFrom(rootProject.layout.projectDirectory.file("config/detekt/detekt.yml"))
+            baseline.set(layout.projectDirectory.file("detekt-baseline.xml"))
+            parallel.set(true)
+        }
+        dependencies {
+            // Formatting rules (ktlint) and this build's own rules (detekt-rules).
+            "detektPlugins"(rootProject.libs.detekt.ktlint)
+            if (project.name != "detekt-rules") "detektPlugins"(project(":detekt-rules"))
+        }
+        // Generated sources (BuildConfig) are not analysed.
+        tasks.withType<dev.detekt.gradle.Detekt>().configureEach { exclude { it.file.startsWith(layout.buildDirectory.get().asFile) } }
+    }
+
+}
+
+// The plug-ins: everything below is for the published projects, not for detekt-rules.
+configure(subprojects.filter { it.name != "detekt-rules" }) {
 
     apply(plugin = "maven-publish")
 

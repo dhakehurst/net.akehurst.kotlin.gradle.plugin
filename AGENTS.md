@@ -104,5 +104,9 @@ check the diff of `gradle/verification-metadata.xml`. These points are easy to m
   (DEP-05).
 - Compiler warnings fail the build (KMP-10). Fix the cause; keep a warning only with a `@Suppress`
   and a comment saying why.
+- detekt runs in `check` (KMP-14). Fix every new finding; do not add findings to a `detekt-baseline.xml`
+  or turn a rule off to make a change pass. To keep code that a rule flags on purpose, use `@Suppress` with a
+  comment saying why. The owner's style choices are in `config/detekt/detekt.yml`; change them only with the
+  owner's approval.
 - Builds and jars must stay reproducible (KMP-11): no build time, host or user in what is built. The
   CI "Release dry run" job rebuilds everything it publishes and compares the files.
