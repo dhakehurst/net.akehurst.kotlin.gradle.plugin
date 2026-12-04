@@ -1,0 +1,142 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<SmellBaseline>
+  <ManuallySuppressedIssues/>
+  <CurrentIssues>
+    <ID>BinaryExpressionWrapping:ExportPublicIrGenerationExtension.kt:ExportPublicIrGenerationExtension$true == this.getter?.parameters?.first{it.kind== IrParameterKind.ExtensionReceiver }?.type?.isExportable?.not()</ID>
+    <ID>BinaryExpressionWrapping:ExportPublicIrGenerationExtension.kt:ExportPublicIrGenerationExtension$true==this.getter?.hasShape(extensionReceiver = true) &amp;&amp; true == this.getter?.parameters?.first{it.kind== IrParameterKind.ExtensionReceiver }?.type?.isExportable?.not()</ID>
+    <ID>BinaryExpressionWrapping:ExportPublicIrGenerationExtension.kt:ExportPublicIrGenerationExtension.&lt;no name provided>$declaration.hasShape(extensionReceiver = true) &amp;&amp; declaration.parameters.first { it.kind== IrParameterKind.ExtensionReceiver}.type.isExportable.not()</ID>
+    <ID>ClassSignature:ExportPublicGradlePlugin.kt:ExportPublicComponentRegistrar : CompilerPluginRegistrar</ID>
+    <ID>ClassSignature:RegexFromGlobTest.kt:RegexFromGlobTest.Companion$TestData</ID>
+    <ID>CommentSpacing:ExportPublicGradlePlugin.kt:ExportPublicComponentRegistrar$//, MessageCollector.NONE)</ID>
+    <ID>CommentSpacing:ExportPublicGradlePlugin.kt:ExportPublicComponentRegistrar$//IrGenerationExtension.registerExtension(project, EnumUseToSealedClassUseIrGenerationExtension(messageCollector, mapOf(), mapOf()))</ID>
+    <ID>CommentSpacing:ExportPublicGradlePlugin.kt:ExportPublicComponentRegistrar$//IrGenerationExtension.registerExtension(project, enumToSealedClass)</ID>
+    <ID>CommentSpacing:ExportPublicGradlePlugin.kt:ExportPublicComponentRegistrar$//val enumToSealedClass = EnumToSealedClassIrGenerationExtension(messageCollector)</ID>
+    <ID>CommentSpacing:ExportPublicGradlePlugin.kt:ExportPublicGradlePlugin$//return project.provider { emptyList() }</ID>
+    <ID>CommentSpacing:ExportPublicIrGenerationExtension.kt:ExportPublicIrGenerationExtension$// -> true</ID>
+    <ID>CommentSpacing:ExportPublicIrGenerationExtension.kt:ExportPublicIrGenerationExtension$//TODO: needs a warning or a conversion when actually exporting!</ID>
+    <ID>CommentSpacing:ExportPublicIrGenerationExtension.kt:ExportPublicIrGenerationExtension$//false</ID>
+    <ID>CommentSpacing:ExportPublicIrGenerationExtension.kt:ExportPublicIrGenerationExtension$//fun IrType.isException(): Boolean = isTypeFromPackage(kotlinPackageFqn) { name -> name.asString() == "Exception" }</ID>
+    <ID>CommentSpacing:ExportPublicIrGenerationExtension.kt:ExportPublicIrGenerationExtension$//messageCollector.report(CompilerMessageSeverity.INFO, "JsExport class: ${jsExportSymbol.signature}")</ID>
+    <ID>CommentSpacing:ExportPublicIrGenerationExtension.kt:ExportPublicIrGenerationExtension$//messageCollector.report(CompilerMessageSeverity.STRONG_WARNING, "*** ${it.signatureString} real target isExportable ${it.realOverrideTarget.parentAsClass.isExportable}")</ID>
+    <ID>CommentSpacing:ExportPublicIrGenerationExtension.kt:ExportPublicIrGenerationExtension$//null != this.extensionReceiverParameter &amp;&amp; this.extensionReceiverParameter!!.type.isExportable.not() -> false</ID>
+    <ID>CommentSpacing:ExportPublicIrGenerationExtension.kt:ExportPublicIrGenerationExtension$//this.isException() -> false</ID>
+    <ID>CommentSpacing:ExportPublicIrGenerationExtension.kt:ExportPublicIrGenerationExtension$//this.isJavaType() -> false</ID>
+    <ID>CommentSpacing:ExportPublicIrGenerationExtension.kt:ExportPublicIrGenerationExtension$//this.isSuspend -> false</ID>
+    <ID>CommentSpacing:ExportPublicIrGenerationExtension.kt:ExportPublicIrGenerationExtension$//this.isTypeParameter() -> true</ID>
+    <ID>CommentSpacing:ExportPublicIrGenerationExtension.kt:ExportPublicIrGenerationExtension$//this.type.isExportable</ID>
+    <ID>CommentSpacing:ExportPublicIrGenerationExtension.kt:ExportPublicIrGenerationExtension.&lt;no name provided>$//checkIfLog({ declaration.isTopLevel.not() }, { "$msg it is not a top-level class" }) -> super.visitClass(declaration)</ID>
+    <ID>CommentSpacing:ExportPublicIrGenerationExtension.kt:ExportPublicIrGenerationExtension.&lt;no name provided>$//{ null != declaration.extensionReceiverParameter &amp;&amp; declaration.extensionReceiverParameter!!.type.isExportable.not() },</ID>
+    <ID>CommentSpacing:ExportPublicIrGenerationExtension.kt:ExportPublicIrGenerationExtension.Companion$//val javaPackageFqn = FqName.fromSegments(listOf("java"))</ID>
+    <ID>CommentSpacing:RegexExtension.kt://TODO: hopefully this will be in the kotlin-stdlib at some point</ID>
+    <ID>CommentSpacing:RegexFromGlobTest.kt:RegexFromGlobTest$//pass</ID>
+    <ID>CommentSpacing:RegexFromGlobTest.kt:RegexFromGlobTest.Companion$//patterns '*'</ID>
+    <ID>CommentSpacing:RegexFromGlobTest.kt:RegexFromGlobTest.Companion$//patterns '**'</ID>
+    <ID>CommentSpacing:RegexFromGlobTest.kt:RegexFromGlobTest.Companion$//patterns '?'</ID>
+    <ID>ConstantFirstComparison:ExportPublicGradlePlugin.kt:ExportPublicGradlePlugin$kotlinCompilation.name == KotlinCompilation.MAIN_COMPILATION_NAME</ID>
+    <ID>ConstantFirstComparison:ExportPublicIrGenerationExtension.kt:ExportPublicIrGenerationExtension$it.getter?.realOverrideTarget?.parentAsClass?.typeWith()?.isBuiltInExportable == true</ID>
+    <ID>ConstantFirstComparison:ExportPublicIrGenerationExtension.kt:ExportPublicIrGenerationExtension$it.value.size != 1</ID>
+    <ID>ConstantFirstComparison:ExportPublicIrGenerationExtension.kt:ExportPublicIrGenerationExtension$name.asString() == "Collection"</ID>
+    <ID>ConstantFirstComparison:ExportPublicIrGenerationExtension.kt:ExportPublicIrGenerationExtension$name.asString() == "Enum"</ID>
+    <ID>ConstantFirstComparison:ExportPublicIrGenerationExtension.kt:ExportPublicIrGenerationExtension$name.asString() == "KClass"</ID>
+    <ID>ConstantFirstComparison:ExportPublicIrGenerationExtension.kt:ExportPublicIrGenerationExtension$name.asString() == "List"</ID>
+    <ID>ConstantFirstComparison:ExportPublicIrGenerationExtension.kt:ExportPublicIrGenerationExtension$name.asString() == "Map"</ID>
+    <ID>ConstantFirstComparison:ExportPublicIrGenerationExtension.kt:ExportPublicIrGenerationExtension$name.asString() == "MutableCollection"</ID>
+    <ID>ConstantFirstComparison:ExportPublicIrGenerationExtension.kt:ExportPublicIrGenerationExtension$name.asString() == "MutableList"</ID>
+    <ID>ConstantFirstComparison:ExportPublicIrGenerationExtension.kt:ExportPublicIrGenerationExtension$name.asString() == "MutableMap"</ID>
+    <ID>ConstantFirstComparison:ExportPublicIrGenerationExtension.kt:ExportPublicIrGenerationExtension$name.asString() == "MutableSet"</ID>
+    <ID>ConstantFirstComparison:ExportPublicIrGenerationExtension.kt:ExportPublicIrGenerationExtension$name.asString() == "Set"</ID>
+    <ID>ConstantFirstComparison:ExportPublicIrGenerationExtension.kt:ExportPublicIrGenerationExtension$this.visibility == DescriptorVisibilities.PUBLIC</ID>
+    <ID>ConstantFirstComparison:RegexExtension.kt:ch == '^'</ID>
+    <ID>ConstantFirstComparison:RegexExtension.kt:globStr[i + 1] == '*'</ID>
+    <ID>ConstantFirstComparison:RegexExtension.kt:i == 0</ID>
+    <ID>ConstantFirstComparison:RegexExtension.kt:inCharacterClass == 0</ID>
+    <ID>ConstantFirstComparison:RegexExtension.kt:inCharacterClass > 0</ID>
+    <ID>ConstantFirstComparison:RegexExtension.kt:inGroup > 0</ID>
+    <ID>ConstantFirstComparison:RegexExtension.kt:this == '-'</ID>
+    <ID>CyclomaticComplexMethod:RegexExtension.kt:internal fun String.toRegexFromGlob: Regex</ID>
+    <ID>ForbiddenComment:ExportPublicIrGenerationExtension.kt:ExportPublicIrGenerationExtension$//TODO: needs a warning or a conversion when actually exporting!</ID>
+    <ID>ForbiddenComment:RegexExtension.kt://TODO: hopefully this will be in the kotlin-stdlib at some point</ID>
+    <ID>FunctionExpressionBody:ExportPublicGradlePlugin.kt:ExportPublicCommandLineProcessor${ return when (option.optionName) { OPTION_exportPatterns -> configuration.put(ARG_exportPatterns, value.split(File.pathSeparator).toList()) OPTION_excludePatterns -> configuration.put(ARG_excludePatterns, value.split(File.pathSeparator).toList()) else -> throw IllegalArgumentException("Unexpected config option ${option.optionName}") } }</ID>
+    <ID>FunctionExpressionBody:ExportPublicIrGenerationExtension.kt:ExportPublicIrGenerationExtension.&lt;no name provided>${ return if (test.invoke()) { messageCollector.report(level, lazyMessage.invoke()) true } else { false } }</ID>
+    <ID>FunctionExpressionBody:ExportPublicIrGenerationExtension.kt:ExportPublicIrGenerationExtension.&lt;no name provided>${ return try { messageCollector.report( CompilerMessageSeverity.LOGGING, "Checking class for export: ${declaration.kotlinFqName}" ) val msg = "Will not export ${declaration.kotlinFqName}," when { checkIfLog( { declaration.isPublic.not() }, { "$msg it is not a public class" }) -> super.visitClass(declaration) checkIfInfo( { declaration.isDeprecated }, { "$msg it is deprecated" }) -> super.visitClass(declaration) //checkIfLog({ declaration.isTopLevel.not() }, { "$msg it is not a top-level class" }) -> super.visitClass(declaration) checkIfInfo( { declaration.isJsExport() }, { "$msg it is already exported by annotation" }) -> super.visitClass(declaration) checkIfInfo( { noPatternsOrMatchesOn(declaration.kotlinFqName.asString(), exportPatternsRegex).not() }, { "$msg it is not matched by the glob filter" }) -> super.visitClass(declaration) checkIfInfo( { matchesAnyOf(declaration.kotlinFqName.asString(), excludePatternsRegex) }, { "$msg it is matched by excludePatterns" }) -> super.visitClass(declaration) checkIfNotExportable(declaration.kotlinFqName.asString(), { declaration.isExpect }, { "$msg it is an 'expect' class" }) -> super.visitClass(declaration) checkIfNotExportable(declaration.kotlinFqName.asString(), { declaration.isExternal }, { "$msg it is an 'external' class" }) -> super.visitClass(declaration) checkIfNotExportable(declaration.kotlinFqName.asString(), { declaration.isValue }, { "$msg it is a 'value' class" }) -> super.visitClass(declaration) checkIfNotExportable(declaration.kotlinFqName.asString(), { declaration.isAnnotationClass }, { "$msg it is an annotation class" }) -> super.visitClass(declaration) checkIfNotExportable(declaration.kotlinFqName.asString(), { declaration.nonExportableSuperTypes.isNotEmpty() }, { "$msg it has superTypes that are not exportable ${declaration.nonExportableSuperTypes.asLineSeparatedString}" }) -> super.visitClass(declaration) checkIfNotExportable(declaration.kotlinFqName.asString(), { declaration.nonExportableConstructors.isNotEmpty() }, { "$msg it has constructors that are not exportable ${declaration.nonExportableConstructors.asLineSeparatedString}" }) -> super.visitClass(declaration) checkIfNotExportable(declaration.kotlinFqName.asString(), { declaration.nonExportableProperties.isNotEmpty() }, { "$msg it has properties that are not exportable ${declaration.nonExportableProperties.asLineSeparatedString}" }) -> super.visitClass(declaration) checkIfNotExportable(declaration.kotlinFqName.asString(), { declaration.nonExportableMethods.isNotEmpty() }, { "$msg it has methods that are not exportable ${declaration.nonExportableMethods.asLineSeparatedString}" }) -> super.visitClass(declaration) checkIfNotExportable(declaration.kotlinFqName.asString(), { declaration.overloadedMethods.isNotEmpty() }, { "$msg it has overloaded methods which could cause a call ambiguity in JavaScript ${declaration.overloadedMethods.asLineSeparatedString}" }) -> super.visitClass(declaration) else -> { messageCollector.report( CompilerMessageSeverity.INFO, "Exporting: ${declaration.kotlinFqName}" ) val cc = DeclarationIrBuilder( pluginContext, declaration.symbol ).irAnnotation(jsExportSymbol, emptyList()) declaration.annotations += cc super.visitClass(declaration) } } } catch (t: Throwable) { messageCollector.report( CompilerMessageSeverity.ERROR, "Error exporting class : ${declaration.kotlinFqName} - $t" ) super.visitClass(declaration) } }</ID>
+    <ID>FunctionExpressionBody:ExportPublicIrGenerationExtension.kt:ExportPublicIrGenerationExtension.&lt;no name provided>${ return try { messageCollector.report( CompilerMessageSeverity.LOGGING, "Checking function for export: ${declaration.kotlinFqName}" ) val msg = "Will not export ${declaration.kotlinFqName}," when { checkIfLog( { declaration.isPublic.not() }, { "$msg it is not a public function" }) -> super.visitFunction(declaration) checkIfInfo( { declaration.isDeprecated }, { "$msg it is deprecated" }) -> super.visitFunction(declaration) checkIfLog( { declaration.isTopLevel.not() }, { "$msg it is not a top-level function" }) -> super.visitFunction(declaration) checkIfInfo( { declaration.isJsExport() }, { "$msg it is already exported by annotation" }) -> super.visitFunction(declaration) checkIfInfo( { noPatternsOrMatchesOn(declaration.kotlinFqName.asString(), exportPatternsRegex).not() }, { "$msg not matched by the glob filter" }) -> super.visitFunction(declaration) checkIfInfo( { matchesAnyOf(declaration.kotlinFqName.asString(), excludePatternsRegex) }, { "$msg it is matched by excludePatterns" }) -> super.visitFunction(declaration) checkIfNotExportable(declaration.kotlinFqName.asString(), { declaration.isExpect }, { "$msg it is an 'expect' function" }) -> super.visitFunction(declaration) checkIfNotExportable(declaration.kotlinFqName.asString(), { declaration.isExternal }, { "$msg it is an 'external' function" }) -> super.visitFunction(declaration) checkIfNotExportable(declaration.kotlinFqName.asString(), { declaration.isInline }, { "$msg it is an 'inline' function" }) -> super.visitFunction(declaration) checkIfNotExportable(declaration.kotlinFqName.asString(), { declaration.returnType.isExportable.not() }, { "$msg it has a non-exportable return type" }) -> super.visitFunction(declaration) checkIfNotExportable(declaration.kotlinFqName.asString(), { null != declaration.dispatchReceiverParameter &amp;&amp; declaration.dispatchReceiverParameter!!.type.isExportable.not() }, { "$msg it has a non-exportable dispatch receiver parameter" }) -> super.visitFunction( declaration ) checkIfNotExportable(declaration.kotlinFqName.asString(), //{ null != declaration.extensionReceiverParameter &amp;&amp; declaration.extensionReceiverParameter!!.type.isExportable.not() }, { declaration.hasShape(extensionReceiver = true) &amp;&amp; declaration.parameters.first { it.kind== IrParameterKind.ExtensionReceiver}.type.isExportable.not() }, { "$msg it has a non-exportable extension receiver parameter" }) -> super.visitFunction(declaration) checkIfNotExportable(declaration.kotlinFqName.asString(), { declaration.parameters.all { it.type.isExportable }.not() }, { "$msg it has a non-exportable parameter" }) -> super.visitFunction(declaration) else -> { messageCollector.report( CompilerMessageSeverity.INFO, "Exporting: ${declaration.signatureString}" ) val cc = DeclarationIrBuilder(pluginContext, declaration.symbol).irAnnotation( jsExportSymbol, emptyList() ) declaration.annotations += cc super.visitFunction(declaration) } } } catch (t: Throwable) { messageCollector.report( CompilerMessageSeverity.ERROR, "Error exporting function : ${declaration.kotlinFqName} - $t" ) super.visitFunction(declaration) } }</ID>
+    <ID>FunctionExpressionBody:ExportPublicIrGenerationExtension.kt:ExportPublicIrGenerationExtension.&lt;no name provided>${ return try { messageCollector.report( CompilerMessageSeverity.LOGGING, "Checking property for export: ${declaration.kotlinFqName}" ) val msg = "Will not export ${declaration.kotlinFqName}, it is" when { checkIfLog( { declaration.isPublic.not() }, { "$msg not a public property" }) -> super.visitProperty(declaration) checkIfInfo( { declaration.isDeprecated }, { "$msg deprecated" }) -> super.visitProperty(declaration) checkIfLog( { declaration.isTopLevel.not() }, { "$msg not a top-level property" }) -> super.visitProperty(declaration) checkIfInfo( { declaration.isJsExport() }, { "$msg already exported by annotation" }) -> super.visitProperty(declaration) checkIfInfo({ declaration.isExpect }, { "$msg an 'expect' property" }) -> super.visitProperty( declaration ) checkIfInfo( { declaration.isExternal }, { "$msg an 'external' property" }) -> super.visitProperty(declaration) checkIfInfo( { noPatternsOrMatchesOn(declaration.kotlinFqName.asString(), exportPatternsRegex).not() }, { "$msg not matched by the glob filter" }) -> super.visitProperty(declaration) checkIfInfo( { matchesAnyOf(declaration.kotlinFqName.asString(), excludePatternsRegex) }, { "$msg matched by excludePatterns" }) -> super.visitProperty(declaration) else -> { messageCollector.report( CompilerMessageSeverity.INFO, "Exporting: ${declaration.signatureString}" ) val cc = DeclarationIrBuilder( pluginContext, declaration.symbol ).irAnnotation(jsExportSymbol, emptyList()) declaration.annotations += cc super.visitProperty(declaration) } } } catch (t: Throwable) { messageCollector.report( CompilerMessageSeverity.ERROR, "Error exporting property : ${declaration.kotlinFqName} - $t" ) super.visitProperty(declaration) } }</ID>
+    <ID>FunctionLiteral:ExportPublicIrGenerationExtension.kt:ExportPublicIrGenerationExtension$&lt;anonymous></ID>
+    <ID>FunctionLiteral:ExportPublicIrGenerationExtension.kt:ExportPublicIrGenerationExtension.&lt;no name provided>$&lt;anonymous></ID>
+    <ID>FunctionLiteral:RegexFromGlobTest.kt:RegexFromGlobTest$&lt;anonymous></ID>
+    <ID>FunctionSignature:ExportPublicGradlePlugin.kt:ExportPublicCommandLineProcessor$override fun processOption</ID>
+    <ID>FunctionSignature:ExportPublicGradlePlugin.kt:ExportPublicGradlePlugin$override fun isApplicable: Boolean</ID>
+    <ID>FunctionSignature:ExportPublicIrGenerationExtension.kt:ExportPublicIrGenerationExtension$fun IrType.isCollection: Boolean</ID>
+    <ID>FunctionSignature:ExportPublicIrGenerationExtension.kt:ExportPublicIrGenerationExtension$fun IrType.isMutableCollection: Boolean</ID>
+    <ID>FunctionSignature:ExportPublicIrGenerationExtension.kt:ExportPublicIrGenerationExtension$fun IrType.isMutableList: Boolean</ID>
+    <ID>FunctionSignature:ExportPublicIrGenerationExtension.kt:ExportPublicIrGenerationExtension$fun IrType.isMutableMap: Boolean</ID>
+    <ID>FunctionSignature:ExportPublicIrGenerationExtension.kt:ExportPublicIrGenerationExtension$fun IrType.isMutableSet: Boolean</ID>
+    <ID>FunctionSignature:ExportPublicIrGenerationExtension.kt:ExportPublicIrGenerationExtension$fun IrType.isOneOfMutableCollectionTypes: Boolean</ID>
+    <ID>FunctionSignature:ExportPublicIrGenerationExtension.kt:ExportPublicIrGenerationExtension$private fun matchesAnyOf: Boolean</ID>
+    <ID>FunctionSignature:ExportPublicIrGenerationExtension.kt:ExportPublicIrGenerationExtension.&lt;no name provided>$private fun checkIf: Boolean</ID>
+    <ID>FunctionSignature:ExportPublicIrGenerationExtension.kt:ExportPublicIrGenerationExtension.&lt;no name provided>$private fun checkIfInfo: Boolean</ID>
+    <ID>FunctionSignature:ExportPublicIrGenerationExtension.kt:ExportPublicIrGenerationExtension.&lt;no name provided>$private fun checkIfLog: Boolean</ID>
+    <ID>Indentation:ExportPublicGradlePlugin.kt:ExportPublicCommandLineProcessor.Companion$ </ID>
+    <ID>Indentation:ExportPublicGradlePlugin.kt:ExportPublicComponentRegistrar$ </ID>
+    <ID>Indentation:ExportPublicGradlePlugin.kt:ExportPublicGradlePlugin$ </ID>
+    <ID>Indentation:ExportPublicIrGenerationExtension.kt:ExportPublicIrGenerationExtension.&lt;no name provided>$ </ID>
+    <ID>Indentation:KotlinVersionCheck.kt:KotlinVersionCheck$ </ID>
+    <ID>Indentation:KotlinVersionCheckTest.kt:KotlinVersionCheckTest$ </ID>
+    <ID>LongMethod:ExportPublicIrGenerationExtension.kt:ExportPublicIrGenerationExtension.&lt;no name provided>$override fun visitClass: IrStatement</ID>
+    <ID>LongMethod:ExportPublicIrGenerationExtension.kt:ExportPublicIrGenerationExtension.&lt;no name provided>$override fun visitFunction: IrStatement</ID>
+    <ID>LongMethod:RegexExtension.kt:internal fun String.toRegexFromGlob: Regex</ID>
+    <ID>MaxLineLength:ExportPublicGradlePlugin.kt:ExportPublicComponentRegistrar$// IrGenerationExtension.registerExtension(project, EnumUseToSealedClassUseIrGenerationExtension(messageCollector, enumToSealedClass.enumToSealedClassMap, enumToSealedClass.enumEntryToSealedClassObjectMap))</ID>
+    <ID>MaxLineLength:ExportPublicGradlePlugin.kt:ExportPublicGradlePlugin$SubpluginOption(key = ExportPublicCommandLineProcessor.OPTION_excludePatterns, value = extension.excludePatterns.get().joinToString(separator = File.pathSeparator))</ID>
+    <ID>MaxLineLength:ExportPublicGradlePlugin.kt:ExportPublicGradlePlugin$SubpluginOption(key = ExportPublicCommandLineProcessor.OPTION_exportPatterns, value = extension.exportPatterns.get().joinToString(separator = File.pathSeparator))</ID>
+    <ID>MaxLineLength:ExportPublicIrGenerationExtension.kt:ExportPublicIrGenerationExtension$//messageCollector.report(CompilerMessageSeverity.STRONG_WARNING, "*** ${it.signatureString} real target isExportable ${it.realOverrideTarget.parentAsClass.isExportable}")</ID>
+    <ID>MaxLineLength:ExportPublicIrGenerationExtension.kt:ExportPublicIrGenerationExtension$true==this.getter?.hasShape(extensionReceiver = true) &amp;&amp; true == this.getter?.parameters?.first{it.kind== IrParameterKind.ExtensionReceiver }?.type?.isExportable?.not() -> false</ID>
+    <ID>MaxLineLength:ExportPublicIrGenerationExtension.kt:ExportPublicIrGenerationExtension.&lt;no name provided>${ "$msg it has overloaded methods which could cause a call ambiguity in JavaScript ${declaration.overloadedMethods.asLineSeparatedString}" }</ID>
+    <ID>MaxLineLength:ExportPublicIrGenerationExtension.kt:ExportPublicIrGenerationExtension.&lt;no name provided>${ declaration.hasShape(extensionReceiver = true) &amp;&amp; declaration.parameters.first { it.kind== IrParameterKind.ExtensionReceiver}.type.isExportable.not() }</ID>
+    <ID>MaxLineLength:RegexFromGlobTest.kt:RegexFromGlobTest$val msg = failed.joinToString(prefix = "Failed:\n", separator = "\n", postfix = "\n") { "${it} Regex(${it.globPattern.toRegexFromGlob(it.separator)})" }</ID>
+    <ID>MaximumLineLength:ExportPublicGradlePlugin.kt:ExportPublicGradlePlugin$)</ID>
+    <ID>MaximumLineLength:ExportPublicGradlePlugin.kt:ExportPublicGradlePlugin$,</ID>
+    <ID>MaximumLineLength:ExportPublicIrGenerationExtension.kt:ExportPublicIrGenerationExtension$false</ID>
+    <ID>MaximumLineLength:ExportPublicIrGenerationExtension.kt:ExportPublicIrGenerationExtension.&lt;no name provided>$)</ID>
+    <ID>MaximumLineLength:ExportPublicIrGenerationExtension.kt:ExportPublicIrGenerationExtension.&lt;no name provided>$,</ID>
+    <ID>MaximumLineLength:RegexFromGlobTest.kt:RegexFromGlobTest$}</ID>
+    <ID>MayBeConstant:ExportPublicGradlePlugin.kt:ExportPublicGradlePluginExtension.Companion$val NAME = "exportPublic"</ID>
+    <ID>MultiLineIfElse:ExportPublicIrGenerationExtension.kt:ExportPublicIrGenerationExtension$messageCollector.report( CompilerMessageSeverity.INFO, "Not exporting declarations that match one of: ${excludePatterns.map { "'$it'" }}" )</ID>
+    <ID>MultiLineIfElse:ExportPublicIrGenerationExtension.kt:ExportPublicIrGenerationExtension$return false</ID>
+    <ID>NoBlankLineBeforeRbrace:ExportPublicGradlePlugin.kt:ExportPublicComponentRegistrar$ </ID>
+    <ID>NoBlankLineBeforeRbrace:ExportPublicGradlePlugin.kt:ExportPublicGradlePluginExtension$ </ID>
+    <ID>NoBlankLineBeforeRbrace:ExportPublicIrGenerationExtension.kt:ExportPublicIrGenerationExtension$ </ID>
+    <ID>NoBlankLineBeforeRbrace:RegexFromGlobTest.kt:RegexFromGlobTest$ </ID>
+    <ID>NoBlankLineBeforeRbrace:RegexFromGlobTest.kt:RegexFromGlobTest.Companion$ </ID>
+    <ID>NoConsecutiveBlankLines:ExportPublicIrGenerationExtension.kt:ExportPublicIrGenerationExtension$ </ID>
+    <ID>NoConsecutiveBlankLines:RegexFromGlobTest.kt:RegexFromGlobTest$ </ID>
+    <ID>NoMultipleSpaces:ExportPublicGradlePlugin.kt:ExportPublicGradlePlugin$ </ID>
+    <ID>NoMultipleSpaces:ExportPublicIrGenerationExtension.kt:ExportPublicIrGenerationExtension$ </ID>
+    <ID>NoUnusedImports:ExportPublicGradlePlugin.kt:net.akehurst.kotlin.gradle.plugin.exportPublic.ExportPublicGradlePlugin.kt</ID>
+    <ID>NoWildcardImports:ExportPublicGradlePlugin.kt:import org.jetbrains.kotlin.compiler.plugin.*</ID>
+    <ID>NoWildcardImports:ExportPublicGradlePlugin.kt:import org.jetbrains.kotlin.gradle.plugin.*</ID>
+    <ID>NoWildcardImports:ExportPublicIrGenerationExtension.kt:import org.jetbrains.kotlin.ir.declarations.*</ID>
+    <ID>NoWildcardImports:ExportPublicIrGenerationExtension.kt:import org.jetbrains.kotlin.ir.types.*</ID>
+    <ID>NoWildcardImports:ExportPublicIrGenerationExtension.kt:import org.jetbrains.kotlin.ir.util.*</ID>
+    <ID>NoWildcardImports:RegexFromGlobTest.kt:import kotlin.test.*</ID>
+    <ID>PropertyName:ExportPublicGradlePlugin.kt:ExportPublicCommandLineProcessor.Companion$const val OPTION_excludePatterns = "excludePatterns"</ID>
+    <ID>PropertyName:ExportPublicGradlePlugin.kt:ExportPublicCommandLineProcessor.Companion$const val OPTION_exportPatterns = "exportPatterns"</ID>
+    <ID>ReturnCount:ExportPublicIrGenerationExtension.kt:ExportPublicIrGenerationExtension$private inline fun IrType.isTypeFromPackage: Boolean</ID>
+    <ID>SpacingAroundCurly:ExportPublicIrGenerationExtension.kt:ExportPublicIrGenerationExtension${</ID>
+    <ID>SpacingAroundCurly:ExportPublicIrGenerationExtension.kt:ExportPublicIrGenerationExtension.&lt;no name provided>$}</ID>
+    <ID>SpacingAroundOperators:ExportPublicIrGenerationExtension.kt:ExportPublicIrGenerationExtension$==</ID>
+    <ID>SpacingAroundOperators:ExportPublicIrGenerationExtension.kt:ExportPublicIrGenerationExtension.&lt;no name provided>$==</ID>
+    <ID>StringTemplate:RegexFromGlobTest.kt:RegexFromGlobTest$${it}</ID>
+    <ID>TooGenericExceptionCaught:ExportPublicIrGenerationExtension.kt:ExportPublicIrGenerationExtension$t: Throwable</ID>
+    <ID>TooGenericExceptionCaught:ExportPublicIrGenerationExtension.kt:ExportPublicIrGenerationExtension.&lt;no name provided>$t: Throwable</ID>
+    <ID>TooManyFunctions:ExportPublicIrGenerationExtension.kt:ExportPublicIrGenerationExtension : IrGenerationExtension</ID>
+    <ID>WildcardImport:ExportPublicGradlePlugin.kt:import org.jetbrains.kotlin.compiler.plugin.*</ID>
+    <ID>WildcardImport:ExportPublicGradlePlugin.kt:import org.jetbrains.kotlin.gradle.plugin.*</ID>
+    <ID>WildcardImport:ExportPublicIrGenerationExtension.kt:import org.jetbrains.kotlin.ir.declarations.*</ID>
+    <ID>WildcardImport:ExportPublicIrGenerationExtension.kt:import org.jetbrains.kotlin.ir.types.*</ID>
+    <ID>WildcardImport:ExportPublicIrGenerationExtension.kt:import org.jetbrains.kotlin.ir.util.*</ID>
+    <ID>WildcardImport:RegexFromGlobTest.kt:import kotlin.test.*</ID>
+    <ID>Wrapping:ExportPublicIrGenerationExtension.kt:ExportPublicIrGenerationExtension$it.kind== IrParameterKind.ExtensionReceiver</ID>
+    <ID>Wrapping:ExportPublicIrGenerationExtension.kt:ExportPublicIrGenerationExtension.&lt;no name provided>$(</ID>
+    <ID>Wrapping:KotlinVersionCheck.kt:KotlinVersionCheck$-></ID>
+  </CurrentIssues>
+</SmellBaseline>

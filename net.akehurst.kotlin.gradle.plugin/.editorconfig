@@ -1,0 +1,13 @@
+# Editor settings, read by IntelliJ IDEA.
+root = true
+
+[*]
+charset = utf-8
+end_of_line = lf
+insert_final_newline = true
+
+[*.{kt,kts}]
+indent_style = space
+indent_size = 4
+# The owner's line length, for IntelliJ IDEA. detekt and ktlint take theirs from config/detekt/detekt.yml.
+max_line_length = 160

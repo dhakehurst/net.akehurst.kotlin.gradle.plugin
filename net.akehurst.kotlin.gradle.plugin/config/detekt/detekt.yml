@@ -1,0 +1,107 @@
+# detekt configuration (KMP-14). Only the settings that differ from detekt's defaults are listed here;
+# the build uses this file on top of the defaults (buildUponDefaultConfig). The formatting rules are
+# ktlint's, in its intellij_idea code style (the Kotlin coding conventions), under `ktlint:`.
+
+config:
+  validation: true
+  # The detekt-rules project is analysed without its own rules loaded, so its rule set is unknown there.
+  excludes: ['akehurst.*']
+
+# This build's own rules (the detekt-rules project).
+akehurst:
+  active: true
+  # The owner's convention: the constant comes first in a comparison (`null == x`).
+  ConstantFirstComparison:
+    active: true
+
+style:
+  # The owner's line length, also in .editorconfig for IntelliJ IDEA and ktlint.
+  MaxLineLength:
+    maxLineLength: 160
+
+naming:
+  # The owner's file names: a file with one class is named after it (checked by
+  # MatchingDeclarationName, kept on); a file holding several declarations usually has a lower-case
+  # name, such as issues_ram.kt. ktlint's Filename rule (below) would want PascalCase for those too.
+  # The owner's convention for test classes: test_Xxx (as well as the standard PascalCase).
+  ClassNaming:
+    classPattern: '[A-Z][a-zA-Z0-9]*|test_[A-Za-z0-9_]*'
+  # Each project keeps its sources directly in src/<set>/kotlin, with the project's whole package
+  # left out of the directory path, as the Kotlin coding conventions allow ("the common root package
+  # omitted"). detekt can be given only one root package for all projects, so it cannot check this.
+  # Test function names may use underscores (exports_public_declarations), as the Kotlin coding
+  # conventions allow for tests.
+  FunctionNaming:
+    excludes: ['**/test/**', '**/functionalTest/**', '**/commonTest/**', '**/jvmTest/**', '**/jsTest/**', '**/wasmJsTest/**']
+  InvalidPackageDeclaration:
+    active: false
+
+comments:
+  # Every Kotlin file starts with the licence header. A regular expression: the year may differ and the
+  # URL line may be indented. It is a /* comment, not a /** KDoc.
+  AbsentOrWrongFileLicense:
+    active: true
+    licenseTemplateIsRegex: true
+    licenseTemplate: |-
+      /\*
+       \* Copyright \(C\) \d{4}(-\d{4})? Dr\. David H\. Akehurst \(https://dr\.david\.h\.akehurst\.net\)
+       \*
+       \* Licensed under the Apache License, Version 2\.0 \(the "License"\);
+       \* you may not use this file except in compliance with the License\.
+       \* You may obtain a copy of the License at
+       \*
+       \* +http://www\.apache\.org/licenses/LICENSE-2\.0
+       \*
+       \* Unless required by applicable law or agreed to in writing, software
+       \* distributed under the License is distributed on an "AS IS" BASIS,
+       \* WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied\.
+       \* See the License for the specific language governing permissions and
+       \* limitations under the License\.
+       \*/
+
+ktlint:
+  # The owner's choice: a call split over several lines may have several arguments on a line.
+  ArgumentListWrapping:
+    active: false
+  # The owner's choice: branches of a `when` may be on consecutive lines.
+  BlankLineBetweenWhenConditions:
+    active: false
+  # The owner's choice: trailing commas are allowed but not required.
+  TrailingCommaOnCallSite:
+    active: false
+  TrailingCommaOnDeclarationSite:
+    active: false
+  # See naming above: lower-case names are allowed for files with several declarations.
+  Filename:
+    active: false
+  # The owner's line length, 160 (as for MaxLineLength above), for every ktlint rule that uses it.
+  BinaryExpressionWrapping:
+    maxLineLength: 160
+  ChainMethodContinuation:
+    maxLineLength: 160
+  ClassSignature:
+    maxLineLength: 160
+  ContextReceiverListWrapping:
+    maxLineLength: 160
+  ContextReceiverMapping:
+    maxLineLength: 160
+  FunctionExpressionBody:
+    maxLineLength: 160
+  FunctionLiteral:
+    maxLineLength: 160
+  FunctionReturnTypeSpacing:
+    maxLineLength: 160
+  FunctionSignature:
+    maxLineLength: 160
+  MaximumLineLength:
+    maxLineLength: 160
+  ParameterListSpacing:
+    maxLineLength: 160
+  ParameterListWrapping:
+    maxLineLength: 160
+  ParameterWrapping:
+    maxLineLength: 160
+  PropertyWrapping:
+    maxLineLength: 160
+  Wrapping:
+    maxLineLength: 160

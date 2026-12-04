@@ -1,6 +1,4 @@
-import org.gradle.internal.jvm.Jvm
-
-/**
+/*
  * Copyright (C) 2021 Dr. David H. Akehurst (https://dr.david.h.akehurst.net)
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
@@ -15,6 +13,8 @@ import org.gradle.internal.jvm.Jvm
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
+import org.gradle.internal.jvm.Jvm
+
 println("===============================================")
 println("Gradle: ${GradleVersion.current()}")
 println("JVM: ${Jvm.current()} '${Jvm.current().javaHome}'")
