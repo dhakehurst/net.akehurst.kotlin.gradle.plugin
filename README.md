@@ -164,13 +164,21 @@ Dependencies are pinned and verified:
   `gradle/verification-metadata.xml` and `gradle/verification-keyring.keys`. The build fails if an
   artefact does not match.
 
-After changing a version in the catalogue, update the lock files and the verification data in the same change:
+After changing a version in the catalogue or the Gradle version, update the lock files and the verification data in the same change:
 
 ```
-./gradlew --refresh-dependencies --write-verification-metadata sha256 resolveAndLockAll --write-locks build publishToMavenLocal dokkaGenerate cyclonedxBom
-./gradlew --write-verification-metadata sha256,pgp --export-keys build publishToMavenLocal dokkaGenerate cyclonedxBom
+./gradlew -I gradle/scripts/ide-sources.init.gradle.kts --refresh-dependencies --write-verification-metadata sha256 resolveAndLockAll --write-locks build publishToMavenLocal dokkaGenerate cyclonedxBom idea
+./gradlew -I gradle/scripts/ide-sources.init.gradle.kts --write-verification-metadata sha256,pgp --export-keys build publishToMavenLocal dokkaGenerate cyclonedxBom idea
 python3 gradle/scripts/pin-trusted-keys.py
 ```
+
+`gradle/scripts/ide-sources.init.gradle.kts` and the `idea` task download what an IDE downloads when it
+imports the build with sources. Because the plug-ins use `java-gradle-plugin`, that includes the sources of
+the Groovy jars bundled in Gradle, which Gradle fetches with their module metadata from its "Gradle Libs"
+repository (`https://repo.gradle.org`). The build itself never downloads them, so without the `idea` task
+their metadata is missing from the file and an IDE import fails verification. Sources and javadoc jars
+(`*-sources.jar`, `*-javadoc.jar`) are trusted by a rule in the file without a checksum: only an IDE uses
+them, never a build classpath or a published jar. Their module metadata is verified like every other file.
 
 The last step narrows each trusted PGP key to the exact component versions in the file. Without it,
 Gradle trusts a key for a whole group, and a new version from that group would be accepted without a
