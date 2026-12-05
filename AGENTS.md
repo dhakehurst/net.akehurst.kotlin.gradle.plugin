@@ -97,6 +97,11 @@ check the diff of `gradle/verification-metadata.xml`. These points are easy to m
 - An artefact signed by a key that is in the keyring but not trusted for that artefact fails even
   with a checksum: trust the key for that exact version.
 - Gradle never removes entries: delete those of versions no longer used by hand.
+- `gradle/verification-metadata.xml` trusts every `*-sources.jar` and `*-javadoc.jar` by file name, without a
+  checksum, because only an IDE downloads them. The build must never resolve such a jar for its own use (on a
+  classpath, as a tool input or in a published artefact). If a change needs one, stop and ask the owner: a checksum
+  recorded for a jar that the rule matches is never checked, so the rule would first have to be narrowed so that it
+  no longer matches that jar.
 - A new advisory found by the OSV scan is fixed by moving to a fixed version where one exists.
   Otherwise check whether the vulnerable code is reachable from this build or the published plug-ins,
   ask the owner, and record the accepted assessment, with its reason, in `osv-scanner.toml`. Do not
