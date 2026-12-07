@@ -26,8 +26,8 @@ a release meets are "partly".
 | SRC-05 | Every change reviewed by another session | met | Review records on each pull request, checked by the required [Review](../../.github/workflows/review.yml) check; rules in [AGENTS.md](../../AGENTS.md) |
 | SRC-07 | No secrets in repository or files | met | Secret scan of the full history in [CI](../../.github/workflows/ci.yml) |
 | SRC-08 | Secret scanning | met | GitHub secret scanning with push protection; gitleaks in [CI](../../.github/workflows/ci.yml) |
-| DEP-01 | Trusted dependency sources | met | Repositories only in [settings.gradle.kts](../../net.akehurst.kotlin.gradle.plugin/settings.gradle.kts) (Maven Central, Gradle Plugin Portal) |
-| DEP-02 | Pinned and verified dependencies | met | [Version catalogue](../../net.akehurst.kotlin.gradle.plugin/gradle/libs.versions.toml), lock files, [verification metadata](../../net.akehurst.kotlin.gradle.plugin/gradle/verification-metadata.xml); CI actions pinned by commit hash |
+| DEP-01 | Trusted dependency sources | met | Repositories only in [settings.gradle.kts](../../net.akehurst.kotlin.gradle.plugin/settings.gradle.kts) (Maven Central, Gradle Plugin Portal, and `services.gradle.org` only for the Gradle distributions of the functional tests) |
+| DEP-02 | Pinned and verified dependencies | met | [Version catalogue](../../net.akehurst.kotlin.gradle.plugin/gradle/libs.versions.toml), lock files, [verification metadata](../../net.akehurst.kotlin.gradle.plugin/gradle/verification-metadata.xml); CI actions pinned by commit hash; the functional test builds verify their downloads with a copy of the verification metadata |
 | DEP-03 | New dependencies checked and approved | met | Owner approves each new runtime dependency on its pull request |
 | DEP-05 | Vulnerability scanning | met | [OSV scan](../../.github/workflows/vulnerability-scan.yml), [assessments](../../osv-scanner.toml), Dependabot alerts |
 | DEP-08 | Open source licence, dependency licences known | met | [LICENSE.txt](../../LICENSE.txt) (Apache-2.0) and [NOTICE.txt](../../NOTICE.txt), also in every jar; dependency licences in the SBOMs |
@@ -37,7 +37,7 @@ a release meets are "partly".
 | BLD-06 | Signed artefacts with checksums | partly | Target: release 2.4.10 |
 | LIB-01 | Published from CI by the person, with scoped credentials | partly | Target: release 2.4.10 |
 | LIB-03 | Published versions never changed | partly | Target: release 2.4.10 |
-| TST-01 | Automated tests block merges | partly | Target: 2026-12-31 |
+| TST-01 | Automated tests block merges | met | Unit tests, and functional tests with the lowest and the highest supported Gradle version ([README](../../README.md#supported-versions)), in [CI](../../.github/workflows/ci.yml); required checks in the branch ruleset |
 | VUL-01 | Security policy | met | [SECURITY.md](../../SECURITY.md) |
 | LIB-11 | Response expectations stated | met | [SECURITY.md](../../SECURITY.md#what-to-expect) |
 | VUL-05 | Security advisories | met | GitHub security advisories ([SECURITY.md](../../SECURITY.md#what-to-expect)) |

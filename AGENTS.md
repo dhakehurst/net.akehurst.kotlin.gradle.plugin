@@ -75,6 +75,8 @@ Where these instructions and the person who owns the repository differ, ask the 
 
 ## The plug-ins
 
+- The README states the supported Kotlin and Gradle versions (`gradle-lowest`, `gradle-highest` in the
+  version catalogue). Change them only with the owner's approval, and keep the README true.
 - Each release has the version number of the Kotlin version it is built for. exportPublic uses the
   Kotlin compiler's internal API and works only with that Kotlin version (see `KotlinVersionCheck`
   and the README), so a Kotlin upgrade is a new release, not a dependency bump.
@@ -86,13 +88,15 @@ Where these instructions and the person who owns the repository differ, ask the 
 
 See [README.md](README.md#building). The Gradle build is in `net.akehurst.kotlin.gradle.plugin/`, and the
 paths below are relative to it, except `osv-scanner.toml` at the repository root. The build needs JDK 17.
-`./gradlew build` also runs the functional tests, which download the Kotlin Gradle plug-in for their
-test builds. Dependencies are locked and verified: after any change to a dependency or plug-in version,
+`./gradlew build` also runs the functional tests with the lowest and the highest supported Gradle version
+(KMP-13); their test builds download the Kotlin Gradle plug-in and verify it with a copy of this build's
+verification files. Dependencies are locked and verified: after any change to a dependency or plug-in version,
 regenerate the lock files and the verification data with all the steps in the README, in that order, and
 check the diff of `gradle/verification-metadata.xml`. These points are easy to miss:
 
 - Run the sha256 pass with `--refresh-dependencies` first, then the `sha256,pgp --export-keys` pass,
-  then `gradle/scripts/pin-trusted-keys.py`. A pgp pass alone writes no checksum for artefacts that a
+  each followed by the functional tests with `-PfunctionalTest.writeVerificationMetadata`, then
+  `gradle/scripts/pin-trusted-keys.py`. A pgp pass alone writes no checksum for artefacts that a
   trusted key covers, and those then fail on a fresh CI runner.
 - An artefact signed by a key that is in the keyring but not trusted for that artefact fails even
   with a checksum: trust the key for that exact version.
