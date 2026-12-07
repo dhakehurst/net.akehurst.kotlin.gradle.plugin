@@ -99,8 +99,18 @@ class TestBuild(val dir: File) {
         verificationDir.resolve("verification-metadata.xml").writeText(
             metadata.replaceFirst(trustLine, "").replace(PLUGIN_UNDER_TEST_COMPONENTS, "")
         )
-        file("gradle/verification-keyring.keys").copyTo(verificationDir.resolve("verification-keyring.keys"), overwrite = true)
+        // Only when the test build added a key: Gradle versions differ in how they order and encode the file, and a rewrite
+        // without a new key would only add noise to the diff.
+        val keyring = verificationDir.resolve("verification-keyring.keys")
+        val written = file("gradle/verification-keyring.keys")
+        if (!keyIds(keyring).containsAll(keyIds(written))) {
+            written.copyTo(keyring, overwrite = true)
+        }
     }
+
+    /** The ids of the keys in an exported keyring, from its "pub" lines. */
+    private fun keyIds(keyring: File): Set<String> =
+        keyring.readLines().filter { it.startsWith("pub ") }.map { it.trim() }.toSet()
 
     private fun runner(args: Array<out String>): GradleRunner {
         val write = writeVerificationMetadata?.let { if (it.contains("pgp")) arrayOf("--write-verification-metadata", it, "--export-keys") else arrayOf("--write-verification-metadata", it) } ?: emptyArray()
