@@ -120,7 +120,9 @@ class TestBuild(val dir: File) {
         val write = when {
             null == writeVerificationMetadata -> emptyList()
             writeVerificationMetadata.contains("pgp") -> listOf("--write-verification-metadata", writeVerificationMetadata, "--export-keys")
-            else -> listOf("--write-verification-metadata", writeVerificationMetadata)
+            // --refresh-dependencies: an artefact already in the TestKit cache would otherwise get no entry,
+            // and then fail on a fresh CI runner.
+            else -> listOf("--write-verification-metadata", writeVerificationMetadata, "--refresh-dependencies")
         }
         return GradleRunner.create()
             .withGradleDistribution(gradleDistribution.toURI())
