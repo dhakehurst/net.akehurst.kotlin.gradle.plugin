@@ -59,8 +59,10 @@ class TestBuild(val dir: File) {
                         forRepository { $localRepo }
                         filter { includeGroupAndSubgroups("$PLUGIN_GROUP") }
                     }
-                    gradlePluginPortal()
+                    // Maven Central first, as in this build: the Plugin Portal's copies of the Kotlin plug-in marker POMs
+                    // differ from Central's, which gradle/verification-metadata.xml records.
                     mavenCentral()
+                    gradlePluginPortal()
                 }
             }
             dependencyResolutionManagement {
