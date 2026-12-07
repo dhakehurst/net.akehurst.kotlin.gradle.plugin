@@ -1,11 +1,11 @@
 # Instructions for code agents
 
-This repository follows the Secure Development Requirements for Libraries, version 0.11 (draft).
+This repository follows the Secure Development Requirements for Libraries, version 0.13 (draft).
 Read these documents at that version before you change anything, and apply them to every change:
 
-- [01 Requirements](https://github.com/dhakehurst/requirements-secure-development/blob/4853791e1a81023457cd56f3506780c380dfdddf/libraries/01-requirements.md)
-- [02 Guidance for code agents](https://github.com/dhakehurst/requirements-secure-development/blob/4853791e1a81023457cd56f3506780c380dfdddf/libraries/02-agent-guidance.md)
-- [A1 Kotlin and Gradle annex](https://github.com/dhakehurst/requirements-secure-development/blob/4853791e1a81023457cd56f3506780c380dfdddf/libraries/A1-kotlin-multiplatform-annex.md)
+- [01 Requirements](https://github.com/dhakehurst/requirements-secure-development/blob/6d361108c9ae6ca1e96e4e4cf32475411ddba7b8/libraries/01-requirements.md)
+- [02 Guidance for code agents](https://github.com/dhakehurst/requirements-secure-development/blob/6d361108c9ae6ca1e96e4e4cf32475411ddba7b8/libraries/02-agent-guidance.md)
+- [A1 Kotlin and Gradle annex](https://github.com/dhakehurst/requirements-secure-development/blob/6d361108c9ae6ca1e96e4e4cf32475411ddba7b8/libraries/A1-kotlin-multiplatform-annex.md)
 
 Read them there, or fetch them into your scratch area. Never commit a copy of them to this repository.
 Where these instructions and the person who owns the repository differ, ask the person.
