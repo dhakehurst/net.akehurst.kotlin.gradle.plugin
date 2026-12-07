@@ -1,11 +1,11 @@
 # Compliance checklist
 
-This repository follows the Secure Development Requirements for Libraries, version 0.13:
-https://github.com/dhakehurst/requirements-secure-development/tree/6d361108c9ae6ca1e96e4e4cf32475411ddba7b8
+This repository follows the Secure Development Requirements for Libraries, version 0.14:
+https://github.com/dhakehurst/requirements-secure-development/tree/d10c64dd1f8b7132fe4abd268acdbf41845f794a
 (document 01, with annex A1 for Kotlin and Gradle).
 
 Status: **met**, **partly**, **not met**, **n/a**. Where a requirement is not fully met, this list gives
-only the status and a target date (GOV-09).
+only the status and a target date (GOV-09). Reasons are kept privately.
 
 Last checked: 2026-12-07, against `inwork-2.4.10`.
 
