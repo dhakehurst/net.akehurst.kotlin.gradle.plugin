@@ -1,13 +1,17 @@
 # Compliance checklist
 
-This repository follows the Secure Development Requirements for Libraries, version 0.11:
-https://github.com/dhakehurst/requirements-secure-development/tree/4853791e1a81023457cd56f3506780c380dfdddf
+This repository follows the Secure Development Requirements for Libraries, version 0.13:
+https://github.com/dhakehurst/requirements-secure-development/tree/6d361108c9ae6ca1e96e4e4cf32475411ddba7b8
 (document 01, with annex A1 for Kotlin and Gradle).
 
 Status: **met**, **partly**, **not met**, **n/a**. Where a requirement is not fully met, this list gives
 only the status and a target date (GOV-09).
 
-Last checked: 2026-12-04, against `inwork-2.4.10`.
+Last checked: 2026-12-07, against `inwork-2.4.10`.
+
+The requirements are adopted on the in-work branch `inwork-2.4.10` (adoption guide, "Adopting on an
+In-Work Branch"). Users see them from release 2.4.10, which brings that branch into `main`. Until then,
+the requirements met by a release are "partly", with that release as the target.
 
 | Id | Requirement | Status | Evidence |
 |----|-------------|--------|----------|
@@ -26,20 +30,20 @@ Last checked: 2026-12-04, against `inwork-2.4.10`.
 | DEP-03 | New dependencies checked and approved | met | Owner approves each new runtime dependency on its pull request |
 | DEP-05 | Vulnerability scanning | met | [OSV scan](../../.github/workflows/vulnerability-scan.yml), [assessments](../../osv-scanner.toml), Dependabot alerts |
 | DEP-08 | Open source licence, dependency licences known | met | [LICENSE.txt](../../LICENSE.txt) (Apache-2.0) and [NOTICE.txt](../../NOTICE.txt), also in every jar; dependency licences in the SBOMs |
-| DEP-09 | SBOM per release | met | CycloneDX SBOM per plug-in attached to each GitHub release by the [Release workflow](../../.github/workflows/release.yml) |
+| DEP-09 | SBOM per release | partly | Target: release 2.4.10 |
 | BLD-02 | Releases built in CI | met | [Release workflow](../../.github/workflows/release.yml) |
 | BLD-04 | Least-privilege CI | met | Read-only token by default; write permissions and secrets only in the release jobs that need them, and `security-events: write` for the CodeQL upload |
-| BLD-06 | Signed artefacts with checksums | met | Signed jars and SHA-256 checksums on each release, and a build provenance attestation by the [Release workflow](../../.github/workflows/release.yml) |
-| LIB-01 | Published from CI by the person, with scoped credentials | met | Release workflow started by the owner, in the `release` environment, from `main` only |
-| LIB-03 | Published versions never changed | met | [Release workflow](../../.github/workflows/release.yml) refuses a version that has a tag, a GitHub release or draft, or a POM on the Plugin Portal; the Plugin Portal does not accept a version twice |
-| TST-01 | Automated tests block merges | met | Unit and functional tests in [CI](../../.github/workflows/ci.yml), required checks in the branch ruleset |
+| BLD-06 | Signed artefacts with checksums | partly | Target: release 2.4.10 |
+| LIB-01 | Published from CI by the person, with scoped credentials | partly | Target: release 2.4.10 |
+| LIB-03 | Published versions never changed | partly | Target: release 2.4.10 |
+| TST-01 | Automated tests block merges | partly | Target: 2026-12-14 |
 | VUL-01 | Security policy | met | [SECURITY.md](../../SECURITY.md) |
 | LIB-11 | Response expectations stated | met | [SECURITY.md](../../SECURITY.md#what-to-expect) |
 | VUL-05 | Security advisories | met | GitHub security advisories ([SECURITY.md](../../SECURITY.md#what-to-expect)) |
 | VUL-09 | Coordinated disclosure | met | Private vulnerability reporting ([SECURITY.md](../../SECURITY.md#reporting-a-vulnerability)) |
 | LIB-07 | No hidden network use or telemetry | met | [README: What the plug-ins do to your build](../../README.md#what-the-plug-ins-do-to-your-build) |
 | LIB-12 | Public repository and history | met | This repository |
-| LIB-13 | User guide | met | [README](../../README.md#add-the-plugin) |
+| LIB-13 | User guide | partly | Target: release 2.4.10 |
 | LIB-14 | Defect reporting and public discussion | met | [README](../../README.md#security-defects-and-contributions), GitHub issues |
 | LIB-15 | Contribution statement | met | [CONTRIBUTING.md](../../CONTRIBUTING.md) |
 | LIB-16 | No binaries in the repository | met | Only the Gradle wrapper jar, validated in [CI](../../.github/workflows/ci.yml) |
@@ -49,4 +53,4 @@ Last checked: 2026-12-04, against `inwork-2.4.10`.
 | AGT-06 | No weakening of checks | met | [AGENTS.md](../../AGENTS.md); review records |
 | AGT-18 | Agents keep private context out of public text | met | [AGENTS.md](../../AGENTS.md) |
 
-OSPS Baseline 2026.08.28 Level 1: met (all requirements of the set are met or n/a).
+OSPS Baseline 2026.08.28 Level 1: claimed at release 2.4.10, when every requirement of the set is met or n/a.
