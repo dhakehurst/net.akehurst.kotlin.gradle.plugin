@@ -216,7 +216,9 @@ catalogue, once with the lowest and once with the highest supported Gradle versi
 `gradle-highest` in the catalogue; tasks `functionalTestLowestGradle` and `functionalTestHighestGradle`).
 The plug-in comes from a repository in the build output that it is published to first, and only that
 repository may supply its group. The Gradle distributions are resolved by this build from
-`services.gradle.org`, so they are locked and verified like any other dependency. Each test build
+`services.gradle.org`, so they are locked and verified like any other dependency, including their PGP
+signatures (Gradle's signing keys are published at https://gradle.org/keys/; a new Gradle version may be
+signed by a new key, which then has to be added to the keyring). Each test build
 verifies its own downloads (the Kotlin Gradle plug-in and the rest, from the Plugin Portal and Maven
 Central) with a copy of `gradle/verification-metadata.xml` and the keyring, which trusts only the
 plug-in under test without a checksum. That is why the regeneration commands above run the functional
