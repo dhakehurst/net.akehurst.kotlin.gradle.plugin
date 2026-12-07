@@ -105,10 +105,13 @@ check the diff of `gradle/verification-metadata.xml`. These points are easy to m
 - A new advisory found by the OSV scan is fixed by moving to a fixed version where one exists.
   Where there is no fixed version, or the only fix needs a Kotlin upgrade (which is a new release of
   the plug-ins, not a dependency update; see "The plug-ins"), check whether the vulnerable code is
-  reachable from this build or the published plug-ins, ask the owner, and record the accepted
-  assessment, with its reason, in `osv-scanner.toml`. Such an assessment says that the fix comes with
-  the next Kotlin upgrade. Do not give an assessment an expiry date: it is checked again when the
-  dependency or the advisory changes, and at the next Kotlin upgrade (DEP-05).
+  reachable from this build or the published plug-ins. An assessment may only conclude that the
+  plug-ins are not affected: if the vulnerable code is reachable from the published plug-ins, stop and
+  ask the owner what to do (for example, make the Kotlin upgrade now). Otherwise ask the owner, and
+  record the accepted assessment, with its reason, in `osv-scanner.toml`. An assessment for an advisory
+  that a newer Kotlin version fixes says that the fix comes with the next Kotlin upgrade. Do not give
+  an assessment an expiry date: it is checked again when the dependency or the advisory changes, and
+  at the next Kotlin upgrade (DEP-05).
 - Compiler warnings fail the build (KMP-10). Fix the cause; keep a warning only with a `@Suppress`
   and a comment saying why.
 - detekt runs in `check` (KMP-14). Fix every new finding; do not add findings to a `detekt-baseline.xml`
