@@ -9,9 +9,10 @@ only the status and a target date (GOV-09).
 
 Last checked: 2026-12-07, against `inwork-2.4.10`.
 
-The requirements are adopted on the in-work branch `inwork-2.4.10` (adoption guide, "Adopting on an
-In-Work Branch"). Users see them from release 2.4.10, which brings that branch into `main`. Until then,
-the requirements met by a release are "partly", with that release as the target.
+The requirements are adopted on the in-work branch `inwork-2.4.10`, and no release has been made with
+them yet (adoption guide, "Adopting on an In-Work Branch"). Until release 2.4.10, GitHub shows the
+security policy of `main` and runs the weekly vulnerability scan from `main`, and the requirements that
+a release meets are "partly".
 
 | Id | Requirement | Status | Evidence |
 |----|-------------|--------|----------|
@@ -36,7 +37,7 @@ the requirements met by a release are "partly", with that release as the target.
 | BLD-06 | Signed artefacts with checksums | partly | Target: release 2.4.10 |
 | LIB-01 | Published from CI by the person, with scoped credentials | partly | Target: release 2.4.10 |
 | LIB-03 | Published versions never changed | partly | Target: release 2.4.10 |
-| TST-01 | Automated tests block merges | partly | Target: 2026-12-14 |
+| TST-01 | Automated tests block merges | partly | Target: 2026-12-31 |
 | VUL-01 | Security policy | met | [SECURITY.md](../../SECURITY.md) |
 | LIB-11 | Response expectations stated | met | [SECURITY.md](../../SECURITY.md#what-to-expect) |
 | VUL-05 | Security advisories | met | GitHub security advisories ([SECURITY.md](../../SECURITY.md#what-to-expect)) |
@@ -53,4 +54,4 @@ the requirements met by a release are "partly", with that release as the target.
 | AGT-06 | No weakening of checks | met | [AGENTS.md](../../AGENTS.md); review records |
 | AGT-18 | Agents keep private context out of public text | met | [AGENTS.md](../../AGENTS.md) |
 
-OSPS Baseline 2026.08.28 Level 1: claimed at release 2.4.10, when every requirement of the set is met or n/a.
+OSPS Baseline 2026.08.28 Level 1: to be claimed at release 2.4.10, the first release made with these requirements.
