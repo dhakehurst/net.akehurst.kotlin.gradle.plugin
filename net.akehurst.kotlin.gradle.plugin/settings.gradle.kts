@@ -35,6 +35,20 @@ dependencyResolutionManagement {
     repositoriesMode.set(RepositoriesMode.FAIL_ON_PROJECT_REPOS)
     repositories {
         mavenCentral()
+        // Gradle distributions for the functional tests (KMP-13), resolved as gradle:gradle:<version>@zip so
+        // that they are locked and verified like other dependencies (DEP-02). Only the group "gradle" comes
+        // from here, and nothing else does.
+        exclusiveContent {
+            forRepository {
+                ivy {
+                    name = "Gradle distributions"
+                    url = uri("https://services.gradle.org/distributions")
+                    patternLayout { artifact("[module]-[revision]-bin.[ext]") }
+                    metadataSources { artifact() }
+                }
+            }
+            filter { includeGroup("gradle") }
+        }
     }
 }
 
@@ -45,6 +59,8 @@ fileTree(".") {
     include ("**/build.gradle.kts")
     exclude ("build.gradle") // Exclude the root _build file.
     exclude ("build.gradle.kts") // Exclude the root _build file.
+    exclude (".gradle-build/**") // build output, including the Gradle homes of the functional test builds
+    exclude (".gradle/**")
 }.forEach {
     val prj = it.parentFile.name
     println( "including $prj at "+relativePath(it.parent))

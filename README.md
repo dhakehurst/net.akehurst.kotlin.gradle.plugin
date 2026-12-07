@@ -34,6 +34,17 @@ which changes between Kotlin versions, so each release is built against exactly 
   When Kotlin is resolved first, for example declared in the root project with `apply false` and exportPublic
   applied in a subproject, exportPublic fails your build with the same message.
 
+### Supported versions
+
+| Plug-in | Kotlin | Gradle |
+|---------|--------|--------|
+| exportPublic | the release's own version only (2.4.10 for release 2.4.10) | 8.14.4 to 9.9.3 |
+| jsIntegration | the release's own version (2.4.10 for release 2.4.10) | 8.14.4 to 9.9.3 |
+
+Both plug-ins need Java 17 or newer. The functional tests apply each plug-in in real builds with the lowest and the
+highest supported Gradle version, with that Kotlin version. Older Gradle versions do not work: the plug-ins are
+built against the Gradle 9.5 API. Newer Gradle versions are not tested.
+
 By default it exports all public declarations.
 To limit this add some configuration
 
@@ -167,8 +178,10 @@ Dependencies are pinned and verified:
 After changing a version in the catalogue or the Gradle version, update the lock files and the verification data in the same change:
 
 ```
-./gradlew -I gradle/scripts/ide-sources.init.gradle.kts --refresh-dependencies --write-verification-metadata sha256 resolveAndLockAll --write-locks build publishToMavenLocal dokkaGenerate cyclonedxBom idea
-./gradlew -I gradle/scripts/ide-sources.init.gradle.kts --write-verification-metadata sha256,pgp --export-keys build publishToMavenLocal dokkaGenerate cyclonedxBom idea
+./gradlew -I gradle/scripts/ide-sources.init.gradle.kts --refresh-dependencies --write-verification-metadata sha256 resolveAndLockAll --write-locks build -x functionalTest publishToMavenLocal dokkaGenerate cyclonedxBom idea
+./gradlew functionalTest -PfunctionalTest.writeVerificationMetadata=sha256
+./gradlew -I gradle/scripts/ide-sources.init.gradle.kts --write-verification-metadata sha256,pgp --export-keys build -x functionalTest publishToMavenLocal dokkaGenerate cyclonedxBom idea
+./gradlew functionalTest -PfunctionalTest.writeVerificationMetadata=sha256,pgp
 python3 gradle/scripts/pin-trusted-keys.py
 ```
 
@@ -199,9 +212,16 @@ fixes most formatting findings. CodeQL analyses the JVM code in CI.
 
 `./gradlew build` also runs the functional tests (`functionalTest`, in `src/functionalTest`). They run
 real Gradle builds with TestKit that apply each plug-in by id and version, with the Kotlin version in the
-catalogue. The plug-in comes from a repository in the build output that it is published to first. The
-test builds download the Kotlin Gradle plug-in and their other dependencies from the Plugin Portal and
-Maven Central; those downloads are not covered by this build's lock files and verification metadata.
+catalogue, once with the lowest and once with the highest supported Gradle version (`gradle-lowest` and
+`gradle-highest` in the catalogue; tasks `functionalTestLowestGradle` and `functionalTestHighestGradle`).
+The plug-in comes from a repository in the build output that it is published to first, and only that
+repository may supply its group. The Gradle distributions are resolved by this build from
+`services.gradle.org`, so they are locked and verified like any other dependency. Each test build
+verifies its own downloads (the Kotlin Gradle plug-in and the rest, from the Plugin Portal and Maven
+Central) with a copy of `gradle/verification-metadata.xml` and the keyring, which trusts only the
+plug-in under test without a checksum. That is why the regeneration commands above run the functional
+tests twice: `-PfunctionalTest.writeVerificationMetadata` makes each test build add the entries it needs
+to this repository's files.
 
 ## Releasing
 

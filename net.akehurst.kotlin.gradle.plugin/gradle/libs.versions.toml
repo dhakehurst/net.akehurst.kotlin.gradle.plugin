@@ -11,6 +11,10 @@ cyclonedx = "3.6.1"
 # Static analysis (KMP-14). 2.0.0-alpha.6 is the detekt release built on Kotlin 2.4.10; 1.23.x analyses
 # with Kotlin 2.0.21.
 detekt = "2.0.0-alpha.6"
+# The lowest and the highest Gradle version that the plug-ins support (README, KMP-13). The functional
+# tests run with both; the Gradle distributions are verified like any other dependency.
+gradle-lowest = "8.14.4"
+gradle-highest = "9.9.3"
 
 [libraries]
 kotlin-gradle-plugin = { module = "org.jetbrains.kotlin:kotlin-gradle-plugin", version.ref = "kotlin" }

@@ -160,10 +160,13 @@ configure(subprojects.filter { it.name != "detekt-rules" }) {
         }
     }
 
-    // Functional tests (KMP-13): src/functionalTest runs real builds with Gradle TestKit. Each test
-    // build applies the plug-in as a user would, by id and version, from a repository in this
-    // build's output that the plug-in is published to first; the Kotlin Gradle plug-in and other
-    // dependencies of the test builds come from the Plugin Portal and Maven Central. Part of `check`.
+    // Functional tests (KMP-13): src/functionalTest runs real builds with Gradle TestKit, once with the
+    // lowest and once with the highest supported Gradle version (gradle-lowest, gradle-highest in the
+    // version catalogue). Each test build applies the plug-in as a user would, by id and version, from a
+    // repository in this build's output that the plug-in is published to first; the Kotlin Gradle plug-in
+    // and other dependencies of the test builds come from the Plugin Portal and Maven Central. The Gradle
+    // distributions are resolved here, so they are locked and verified, and each test build verifies its own
+    // downloads with a copy of gradle/verification-metadata.xml (DEP-02). Part of `check`.
     pluginManager.withPlugin("org.jetbrains.kotlin.jvm") {
         val functionalTestRepo = layout.buildDirectory.dir("functional-test-repo")
         the<PublishingExtension>().repositories.maven {
@@ -180,21 +183,54 @@ configure(subprojects.filter { it.name != "detekt-rules" }) {
             "functionalTestImplementation"(kotlin("test-junit5"))
             "functionalTestImplementation"(gradleTestKit())
         }
-        val functionalTestTask = tasks.register<Test>("functionalTest") {
-            description = "Runs builds that apply the plug-in, with Gradle TestKit."
+        val verificationDir = rootProject.layout.projectDirectory.dir("gradle")
+        // Set -PfunctionalTest.writeVerificationMetadata=sha256 (or sha256,pgp) to let the test builds add the
+        // entries they need to gradle/verification-metadata.xml (README, Building).
+        val writeVerificationMetadata = providers.gradleProperty("functionalTest.writeVerificationMetadata")
+        val gradleVersions = mapOf(
+            "LowestGradle" to rootProject.libs.versions.gradle.lowest.get(),
+            "HighestGradle" to rootProject.libs.versions.gradle.highest.get(),
+        )
+        val functionalTestTasks = gradleVersions.map { (label, gradleVersion) ->
+            val distribution = configurations.create("functionalTest${label}Distribution") {
+                isCanBeConsumed = false
+                isTransitive = false
+            }
+            dependencies { distribution("gradle:gradle:$gradleVersion@zip") }
+            tasks.register<Test>("functionalTest$label") {
+                description = "Runs builds that apply the plug-in, with Gradle TestKit and Gradle $gradleVersion."
+                group = LifecycleBasePlugin.VERIFICATION_GROUP
+                testClassesDirs = functionalTest.output.classesDirs
+                classpath = functionalTest.runtimeClasspath
+                useJUnitPlatform()
+                dependsOn("publishAllPublicationsToFunctionalTestRepository")
+                // The jars, not the repository: each SNAPSHOT publish gets a new timestamp, but the jars
+                // are reproducible, so the tests run again only when the plug-in changes.
+                inputs.files(tasks.named("jar")).withPropertyName("pluginJar")
+                inputs.files(tasks.withType<GenerateMavenPom>(), tasks.withType<GenerateModuleMetadata>()).withPropertyName("pluginMetadata")
+                inputs.files(distribution).withPropertyName("gradleDistribution")
+                inputs.files(verificationDir.file("verification-metadata.xml"), verificationDir.file("verification-keyring.keys"))
+                    .withPropertyName("verification")
+                // A separate TestKit directory per Gradle version, so that the two tasks can run at the same time.
+                val testKitDir = layout.buildDirectory.dir("tmp/functionalTest$label/testkit").get().asFile.absolutePath
+                val distributionFiles: FileCollection = distribution
+                doFirst { systemProperty("functionalTest.gradleDistribution", distributionFiles.singleFile.absolutePath) }
+                systemProperty("functionalTest.testKitDir", testKitDir)
+                systemProperty("functionalTest.repo", functionalTestRepo.get().asFile.absolutePath)
+                systemProperty("functionalTest.pluginVersion", project.version.toString())
+                systemProperty("functionalTest.kotlinVersion", rootProject.libs.versions.kotlin.get())
+                systemProperty("functionalTest.verificationDir", verificationDir.asFile.absolutePath)
+                if (writeVerificationMetadata.isPresent) {
+                    systemProperty("functionalTest.writeVerificationMetadata", writeVerificationMetadata.get())
+                    outputs.upToDateWhen { false }
+                }
+                shouldRunAfter(tasks.named("test"))
+            }
+        }
+        val functionalTestTask = tasks.register("functionalTest") {
+            description = "Runs the functional tests with the lowest and the highest supported Gradle version."
             group = LifecycleBasePlugin.VERIFICATION_GROUP
-            testClassesDirs = functionalTest.output.classesDirs
-            classpath = functionalTest.runtimeClasspath
-            useJUnitPlatform()
-            dependsOn("publishAllPublicationsToFunctionalTestRepository")
-            // The jars, not the repository: each SNAPSHOT publish gets a new timestamp, but the jars
-            // are reproducible, so the tests run again only when the plug-in changes.
-            inputs.files(tasks.named("jar")).withPropertyName("pluginJar")
-            inputs.files(tasks.withType<GenerateMavenPom>(), tasks.withType<GenerateModuleMetadata>()).withPropertyName("pluginMetadata")
-            systemProperty("functionalTest.repo", functionalTestRepo.get().asFile.absolutePath)
-            systemProperty("functionalTest.pluginVersion", project.version.toString())
-            systemProperty("functionalTest.kotlinVersion", rootProject.libs.versions.kotlin.get())
-            shouldRunAfter(tasks.named("test"))
+            dependsOn(functionalTestTasks)
         }
         tasks.named("check") { dependsOn(functionalTestTask) }
     }
