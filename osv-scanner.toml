@@ -94,7 +94,7 @@ reason = "bcprov 1.84 (fixed in 1.85). The lock files have it only in kotlinBoun
 
 [[IgnoredVulns]]
 id = "GHSA-qp49-qgx5-5m26"
-reason = "bcprov 1.84 (fixed in 1.85). The lock files have it only in kotlinBouncyCastleConfiguration, for the Kotlin Gradle plug-in's optional PGP helper tasks, which this build does not run. The Gradle 9.5.0 distribution has its own copy of bcprov 1.84: Gradle's signing plug-in uses it to sign releases with an in-memory OpenPGP key, and dependency verification uses it to check the PGP signatures of downloaded artefacts. The flaw is a nesting-depth bypass when parsing nested ASN.1 sequences (denial of service); OpenPGP keys and signatures are not ASN.1 structures, and the signing key is the owner's own key. Not in the published plug-ins."
+reason = "bcprov 1.84 (fixed in 1.85). The lock files have it only in kotlinBouncyCastleConfiguration, for the Kotlin Gradle plug-in's optional PGP helper tasks, which this build does not run. The Gradle 9.5.0 distribution has its own copy of bcprov 1.84: Gradle's signing plug-in uses it to sign releases with an in-memory OpenPGP key, and dependency verification uses it to check the PGP signatures of downloaded artefacts. The flaw is a nesting-depth bypass when parsing nested ASN.1 sequences (denial of service); OpenPGP keys and signatures contain no nested ASN.1 sequences (an elliptic-curve key carries only a curve OID), and the signing key is the owner's own key. Not in the published plug-ins."
 
 
 [[IgnoredVulns]]
