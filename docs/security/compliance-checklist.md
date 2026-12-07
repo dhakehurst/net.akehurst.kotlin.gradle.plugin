@@ -26,7 +26,7 @@ a release meets are "partly".
 | SRC-05 | Every change reviewed by another session | met | Review records on each pull request, checked by the required [Review](../../.github/workflows/review.yml) check; rules in [AGENTS.md](../../AGENTS.md) |
 | SRC-07 | No secrets in repository or files | met | Secret scan of the full history in [CI](../../.github/workflows/ci.yml) |
 | SRC-08 | Secret scanning | met | GitHub secret scanning with push protection; gitleaks in [CI](../../.github/workflows/ci.yml) |
-| DEP-01 | Trusted dependency sources | met | Repositories only in [settings.gradle.kts](../../net.akehurst.kotlin.gradle.plugin/settings.gradle.kts) (Maven Central, Gradle Plugin Portal) |
+| DEP-01 | Trusted dependency sources | met | Repositories only in [settings.gradle.kts](../../net.akehurst.kotlin.gradle.plugin/settings.gradle.kts) (Maven Central, Gradle Plugin Portal, and `services.gradle.org` only for the Gradle distributions of the functional tests) |
 | DEP-02 | Pinned and verified dependencies | met | [Version catalogue](../../net.akehurst.kotlin.gradle.plugin/gradle/libs.versions.toml), lock files, [verification metadata](../../net.akehurst.kotlin.gradle.plugin/gradle/verification-metadata.xml); CI actions pinned by commit hash; the functional test builds verify their downloads with a copy of the verification metadata |
 | DEP-03 | New dependencies checked and approved | met | Owner approves each new runtime dependency on its pull request |
 | DEP-05 | Vulnerability scanning | met | [OSV scan](../../.github/workflows/vulnerability-scan.yml), [assessments](../../osv-scanner.toml), Dependabot alerts |

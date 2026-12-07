@@ -103,22 +103,28 @@ class TestBuild(val dir: File) {
         // without a new key would only add noise to the diff.
         val keyring = verificationDir.resolve("verification-keyring.keys")
         val written = file("gradle/verification-keyring.keys")
-        if (!keyIds(keyring).containsAll(keyIds(written))) {
+        val keptIds = keyIds(keyring)
+        val writtenIds = keyIds(written)
+        check(writtenIds.containsAll(keptIds)) { "the test build dropped keys from the keyring: ${keptIds - writtenIds}" }
+        if (writtenIds != keptIds) {
             written.copyTo(keyring, overwrite = true)
         }
     }
 
     /** The ids of the keys in an exported keyring, from its "pub" lines. */
-    private fun keyIds(keyring: File): Set<String> =
-        keyring.readLines().filter { it.startsWith("pub ") }.map { it.trim() }.toSet()
+    private fun keyIds(keyring: File): Set<String> = keyring.readLines().filter { it.startsWith("pub ") }.map { it.trim() }.toSet()
 
     private fun runner(args: Array<out String>): GradleRunner {
-        val write = writeVerificationMetadata?.let { if (it.contains("pgp")) arrayOf("--write-verification-metadata", it, "--export-keys") else arrayOf("--write-verification-metadata", it) } ?: emptyArray()
+        val write = when {
+            null == writeVerificationMetadata -> emptyList()
+            writeVerificationMetadata.contains("pgp") -> listOf("--write-verification-metadata", writeVerificationMetadata, "--export-keys")
+            else -> listOf("--write-verification-metadata", writeVerificationMetadata)
+        }
         return GradleRunner.create()
             .withGradleDistribution(gradleDistribution.toURI())
             .withTestKitDir(testKitDir)
             .withProjectDir(dir)
-            .withArguments(*args, *write, "--stacktrace")
+            .withArguments(args.toList() + write + "--stacktrace")
             .forwardOutput()
     }
 
@@ -128,7 +134,8 @@ class TestBuild(val dir: File) {
             return action(runner(args))
         }
         // Test builds that write the verification files run one at a time, across all test tasks.
-        RandomAccessFile(verificationDir.resolveSibling(".gradle-build").resolve(VERIFICATION_FILES_LOCK).also { it.parentFile.mkdirs() }, "rw").use { lockFile ->
+        val lock = verificationDir.resolveSibling(".gradle-build").resolve(VERIFICATION_FILES_LOCK).also { it.parentFile.mkdirs() }
+        RandomAccessFile(lock, "rw").use { lockFile ->
             lockFile.channel.lock().use {
                 copyVerificationFilesIn()
                 try {
