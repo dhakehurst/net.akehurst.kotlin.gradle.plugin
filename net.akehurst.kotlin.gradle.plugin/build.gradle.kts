@@ -182,9 +182,8 @@ configure(subprojects.filter { it.name != "detekt-rules" }) {
             bom.metadata.supplier = supplierOf(bom.metadata.component.group)
             bom.metadata.component.supplier = bom.metadata.supplier
             bom.components.orEmpty().forEach { it.supplier = supplierOf(it) }
-            json.writeText(
-                org.cyclonedx.generators.BomGeneratorFactory.createJson(org.cyclonedx.Version.VERSION_16, bom).toJsonString()
-            )
+            val schema = schemaVersion.get() // the version the plug-in wrote
+            json.writeText(org.cyclonedx.generators.BomGeneratorFactory.createJson(schema, bom).toJsonString())
         }
         val sbomTime = gitCommitTime
         if (sbomTime != "unknown") doLast {
