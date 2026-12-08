@@ -124,7 +124,12 @@ jobs:
             if [ ! -f "$f.asc" ]; then echo "::error::No signature for $f"; missing=1; fi
           done
           for p in exportPublic jsIntegration; do
-            test -s ".gradle-build/$p/reports/sbom/$p-$VERSION-cyclonedx.json" || { echo "::error::No SBOM for $p"; missing=1; }
+            f=".gradle-build/$p/reports/sbom/$p-$VERSION-cyclonedx.json"
+            test -s "$f" || { echo "::error::No SBOM for $p"; missing=1; continue; }
+            # Every SBOM names the supplier of the plug-in and of every component (DEP-09, A1 KMP-08).
+            jq -e '(.metadata.supplier.name // "") != "" and (.metadata.component.supplier.name // "") != ""
+                   and all(.components[]?; (.supplier.name // "") != "")' "$f" > /dev/null \
+              || { echo "::error::Supplier missing in the SBOM $f"; missing=1; }
           done
           find "$repo" -path "*/$VERSION/*" -name '*.asc' | sort
           exit $missing
