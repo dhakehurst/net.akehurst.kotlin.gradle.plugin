@@ -32,7 +32,7 @@ naming:
   # Test function names may use underscores (exports_public_declarations), as the Kotlin coding
   # conventions allow for tests.
   FunctionNaming:
-    excludes: ['**/test/**', '**/functionalTest/**', '**/commonTest/**', '**/jvmTest/**', '**/jsTest/**', '**/wasmJsTest/**']
+    excludes: ['**/test/**', '**/functionalTest/**', '**/commonTest/**', '**/jvmTest/**', '**/jsTest/**', '**/wasmJsTest/**', '**/webTest/**']
   InvalidPackageDeclaration:
     active: false
 
