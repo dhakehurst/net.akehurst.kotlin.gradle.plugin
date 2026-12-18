@@ -15,13 +15,13 @@
  */
 package test.vc
 
-sealed interface PossiblyQualifiedName {
+sealed interface Named {
     val value: String
 }
 
-interface PublicValueType
+interface Marker
 
-value class SimpleName(override val value: String) : PossiblyQualifiedName, PublicValueType {
+value class Label(override val value: String) : Named, Marker {
     val length: Int get() = value.length
 
     // not exportable without @JsName: not exported, with a warning
@@ -29,29 +29,34 @@ value class SimpleName(override val value: String) : PossiblyQualifiedName, Publ
 
     companion object {
         // not exportable: not exported, with a warning
-        val SimpleName.shout: String get() = value.uppercase()
+        val Label.shout: String get() = value.uppercase()
 
-        fun of(s: String): SimpleName = SimpleName(s)
+        fun of(s: String): Label = Label(s)
     }
 }
 
-class Holder(val name: SimpleName, val nameN: SimpleName?, val names: List<SimpleName>) {
-    val pqn: PossiblyQualifiedName get() = name
+class Holder(val name: Label, val nameN: Label?, val names: List<Label>) {
+    val asNamed: Named get() = name
 
-    fun withName(n: SimpleName): Holder = Holder(n, nameN, names)
+    fun withName(n: Label): Holder = Holder(n, nameN, names)
+
+    // use a value class that is not exported: not exported, with a warning, but Holder is
+    val hidden: Hidden get() = Hidden(name.value)
+
+    fun hiddenName(h: Hidden): String = h.value
 }
 
-fun makeName(s: String): SimpleName = SimpleName(s)
+fun makeName(s: String): Label = Label(s)
 
-fun roundTrip(n: SimpleName): SimpleName = n
+fun roundTrip(n: Label): Label = n
 
-fun nameOf(n: PossiblyQualifiedName): String = n.value
+fun nameOf(n: Named): String = n.value
 
-fun isSimpleName(n: PossiblyQualifiedName): Boolean = n is SimpleName
+fun isLabel(n: Named): Boolean = n is Label
 
-fun makeHolder(): Holder = Holder(SimpleName("a"), null, listOf(SimpleName("b"), SimpleName("c")))
+fun makeHolder(): Holder = Holder(Label("a"), null, listOf(Label("b"), Label("c")))
 
 // excluded by the test build: not exported, so neither is anything that uses it
-value class Hidden(override val value: String) : PossiblyQualifiedName
+value class Hidden(override val value: String) : Named
 
 fun hiddenOf(s: String): Hidden = Hidden(s)

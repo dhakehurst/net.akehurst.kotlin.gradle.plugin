@@ -245,6 +245,12 @@ class ExportPublicIrGenerationExtension(
                     member is IrProperty && member.isPublic && member.isFakeOverride.not() && member.isExtension ->
                         "${owner.kotlinFqName}.${member.name}" to "an extension property"
 
+                    member is IrProperty && member.isPublic && member.isFakeOverride.not() && member.type.usesNonExportedValueClass ->
+                        "${owner.kotlinFqName}.${member.name}" to "of a 'value' class type that is not exported"
+
+                    member is IrSimpleFunction && member.isPublic && member.usesNonExportedValueClass ->
+                        "${owner.kotlinFqName}.${member.name}" to "using a 'value' class type that is not exported"
+
                     else -> return
                 }
                 val msg = "Will not export ${(member as IrAnnotationContainer).signatureString}, it is $reason"
@@ -530,7 +536,7 @@ class ExportPublicIrGenerationExtension(
         get() =
             this.properties
                 .filter { it.isPublic }
-                .filter { (it.isFakeOverride.not() && it.isExtension).not() } // not exported, see ignoreIfNotExportable
+                .filter { (it.isFakeOverride.not() && (it.isExtension || it.type.usesNonExportedValueClass)).not() } // not exported, see ignoreIfNotExportable
                 .filter {
                     try {
                         if (it.getter?.realOverrideTarget?.parentAsClass?.typeWith()?.isBuiltInExportable == true) {
@@ -559,6 +565,7 @@ class ExportPublicIrGenerationExtension(
         get() =
             this.functions
                 .filter { it.isPublic }
+                .filter { it.usesNonExportedValueClass.not() } // not exported, see ignoreIfNotExportable
                 .filter {
                     try {
                         //messageCollector.report(CompilerMessageSeverity.STRONG_WARNING, "*** ${it.signatureString} real target isExportable ${it.realOverrideTarget.parentAsClass.isExportable}")
@@ -656,6 +663,13 @@ class ExportPublicIrGenerationExtension(
 
     private val IrConstructor.isIgnoredSecondaryConstructor: Boolean
         get() = this.isPrimary.not() && this.hasAnnotation(jsNameFqName).not()
+
+    /** a declared (not inherited) method whose return or parameter types use a 'value' class that is not exported */
+    private val IrSimpleFunction.usesNonExportedValueClass: Boolean
+        get() = this.isFakeOverride.not() && (
+            this.returnType.usesNonExportedValueClass ||
+                this.parameters.any { IrParameterKind.DispatchReceiver != it.kind && it.type.usesNonExportedValueClass }
+            )
 
     private val IrProperty.isExtension: Boolean
         get() = true == this.getter?.parameters?.any { it.kind == IrParameterKind.ExtensionReceiver }

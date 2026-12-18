@@ -93,7 +93,9 @@ warning. Their patterns are `<class>.<init>` (all secondary constructors of the 
 Value classes are exported like other classes, so JavaScript gets objects of the class (for example
 `obj.name.value`), not the underlying value, and can pass them back. A value class that is not exported (for
 example, one that is excluded) in the module being compiled makes every declaration that uses it in its type not exportable either, so the
-generated TypeScript never declares a type that JavaScript does not get. A value class that wraps `Long` can be
+generated TypeScript never declares a type that JavaScript does not get: a top-level function or property is skipped,
+and a property or method of an exported class is left out (`@JsExport.Ignore`), each with a warning. A class whose
+constructor takes such a value class is not exported. A value class that wraps `Long` can be
 exported only with the compiler argument `-Xes-long-as-bigint` (in each module that links it); without it,
 exportPublic reports a compiler error, unless the class is excluded. On Kotlin/Wasm, exportPublic does nothing.
 

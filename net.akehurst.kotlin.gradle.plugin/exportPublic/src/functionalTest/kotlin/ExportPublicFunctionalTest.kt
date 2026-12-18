@@ -251,23 +251,26 @@ class ExportPublicFunctionalTest {
         val (result, dts) = compileValueClasses()
         assertFalse("Error exporting" in result.output, "the plug-in reported an error:\n${result.output}")
 
-        assertContains(dts, "export declare class SimpleName implements PossiblyQualifiedName, PublicValueType {")
-        assertContains(dts, "get name(): SimpleName;")
-        assertContains(dts, "get nameN(): Nullable<SimpleName>;")
-        assertContains(dts, "get names(): KtList<SimpleName>;")
-        assertContains(dts, "export declare function roundTrip(n: SimpleName): SimpleName;")
+        assertContains(dts, "export declare class Label implements Named, Marker {")
+        assertContains(dts, "get name(): Label;")
+        assertContains(dts, "get nameN(): Nullable<Label>;")
+        assertContains(dts, "get names(): KtList<Label>;")
+        assertContains(dts, "export declare function roundTrip(n: Label): Label;")
 
         // members that @JsExport in source would reject: not exported, with a warning
-        assertFalse("new_test_vc_SimpleName" in dts, "a secondary constructor without @JsName must not be exported:\n$dts")
+        assertFalse("new_test_vc_Label" in dts, "a secondary constructor without @JsName must not be exported:\n$dts")
         assertFalse("shout" in dts, "an extension property must not be exported:\n$dts")
         assertContains(result.output, "it is a secondary constructor without @JsName")
-        assertContains(result.output, "add 'test.vc.SimpleName.<init>' to exportPublic.excludePatterns")
-        assertContains(result.output, "add 'test.vc.SimpleName.Companion.shout' to exportPublic.excludePatterns")
+        assertContains(result.output, "add 'test.vc.Label.<init>' to exportPublic.excludePatterns")
+        assertContains(result.output, "add 'test.vc.Label.Companion.shout' to exportPublic.excludePatterns")
 
         // a value class that is not exported, and so neither is what uses it: TypeScript would get the wrong type
         assertFalse(declaredIn(dts, "Hidden"), "test.vc.Hidden is excluded:\n$dts")
         assertFalse(declaredIn(dts, "hiddenOf"), "hiddenOf uses a value class that is not exported:\n$dts")
         assertContains(result.output, "add 'test.vc.hiddenOf' to exportPublic.excludePatterns")
+        assertFalse("hidden" in dts, "members that use test.vc.Hidden must not be exported:\n$dts")
+        assertContains(result.output, "add 'test.vc.Holder.hidden' to exportPublic.excludePatterns")
+        assertContains(result.output, "add 'test.vc.Holder.hiddenName' to exportPublic.excludePatterns")
 
         val module = dir.walkTopDown().single { it.isFile && it.name == "test-build.mjs" && "productionLibrary" in it.path }
         val check = dir.resolve("check.mjs").also { it.writeText(resource("value-classes/check.mjs")) }
