@@ -64,9 +64,9 @@ A glob matches qualified names, with `.` as separator: `*` matches within one na
 character from (or not from) a set, `{x,y}` either alternative, and `\` makes the next character literal.
 The same matcher is used by `toRegexFromGlob` in kotlinx-utils.
 
-Some public declarations cannot be exported to JavaScript, for example a value class, an `inline` function,
-a class with overloaded methods, or one whose constructor takes a function type. exportPublic skips each of
-them with a compiler warning that names it and says how to resolve it. With warnings as errors
+Some public declarations cannot be exported to JavaScript, for example an `inline` function, a class with
+overloaded methods, or one whose constructor takes a function type. exportPublic skips each of them with a
+compiler warning that names it and says how to resolve it. With warnings as errors
 (`allWarningsAsErrors`) such a warning fails the build. Either change the code so that it can be exported (for
 example, give overloads distinct names with `@JsName`), or exclude the declaration, which then gets only an info
 message:
@@ -75,7 +75,7 @@ message:
 exportPublic {
     excludePatterns.set(
         listOf(
-            "some.package.name.ValueClass", // a value class cannot be exported
+            "some.package.name.Overloads", // has overloaded methods
             "some.package.name.internal.**"
         )
     )
@@ -84,7 +84,20 @@ exportPublic {
 
 `excludePatterns` uses the same globs, and wins over `exportPatterns`. It only stops exportPublic adding the
 export: a declaration that has `@JsExport` in its source is still exported. A pattern for a class does not cover its
-nested classes; use `some.package.name.ValueClass.**` as well for those.
+nested classes; use `some.package.name.Overloads.**` as well for those.
+
+Members of an exported class that `@JsExport` in source would reject, a secondary constructor without `@JsName`
+and an extension property, are left out of the export (exportPublic marks them `@JsExport.Ignore`), each with a
+warning. Their patterns are `<class>.<init>` (all secondary constructors of the class) and `<class>.<property>`.
+
+Value classes are exported like other classes, so JavaScript gets objects of the class (for example
+`obj.name.value`), not the underlying value, and can pass them back. A value class that is not exported (for
+example, one that is excluded) in the module being compiled makes every declaration that uses it in its type not exportable either, so the
+generated TypeScript never declares a type that JavaScript does not get: a top-level function or property is skipped,
+and a property or method of an exported class is left out (`@JsExport.Ignore`), each with a warning. A class whose
+constructor takes such a value class is not exported. A value class that wraps `Long` can be
+exported only with the compiler argument `-Xes-long-as-bigint` (in each module that links it); without it,
+exportPublic reports a compiler error, unless the class is excluded. On Kotlin/Wasm, exportPublic does nothing.
 
 This is a kotlin compiler plugin, published as a gradle-plugin, thus the gradlePluginPortal
 must be added as a repository in order for dependencies to be resolved.
@@ -109,7 +122,10 @@ two do, so you can judge that before applying them.
   plug-in resolves the compiler plug-in jar (`net.akehurst.kotlin.gradle.plugin:exportPublic`) from your
   project's dependency repositories, which is why `gradlePluginPortal()` must be listed there.
 - During compilation it marks public declarations that match `exportPatterns` (all, by default) and not
-  `excludePatterns` as exported to JavaScript, as if they had `@JsExport`. It changes only the compiled JS output.
+  `excludePatterns` as exported to JavaScript, as if they had `@JsExport`, including value classes. Members of
+  those classes that cannot be exported (secondary constructors without `@JsName`, extension properties) are
+  marked `@JsExport.Ignore`, with a warning. It changes only the compiled JS output. It reports a compiler error for
+  a value class that wraps `Long` when `-Xes-long-as-bigint` is not set.
 - It starts no processes, makes no network connections, reads no environment variables and writes no
   files of its own; it only reports messages in the compiler output. It collects no telemetry.
 

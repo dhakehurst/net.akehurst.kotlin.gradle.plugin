@@ -27,6 +27,7 @@ import org.jetbrains.kotlin.config.CommonConfigurationKeys
 import org.jetbrains.kotlin.config.CompilerConfiguration
 import org.jetbrains.kotlin.config.CompilerConfigurationKey
 import org.jetbrains.kotlin.gradle.plugin.*
+import org.jetbrains.kotlin.js.config.JSConfigurationKeys
 import org.jetbrains.kotlin.konan.file.File
 
 class ExportPublicGradlePlugin : KotlinCompilerPluginSupportPlugin {
@@ -142,7 +143,9 @@ class ExportPublicComponentRegistrar(
 
         val excludePatterns = configuration.get(ExportPublicCommandLineProcessor.ARG_excludePatterns, emptyList()).filter { it.isNotBlank() }
 
-        IrGenerationExtension.registerExtension(ExportPublicIrGenerationExtension(messageCollector, exportPatterns, excludePatterns))
+        val longAsBigInt = configuration.getBoolean(JSConfigurationKeys.COMPILE_LONG_AS_BIGINT)
+
+        IrGenerationExtension.registerExtension(ExportPublicIrGenerationExtension(messageCollector, exportPatterns, excludePatterns, longAsBigInt))
 
         //val enumToSealedClass = EnumToSealedClassIrGenerationExtension(messageCollector)
         //IrGenerationExtension.registerExtension(project, enumToSealedClass)

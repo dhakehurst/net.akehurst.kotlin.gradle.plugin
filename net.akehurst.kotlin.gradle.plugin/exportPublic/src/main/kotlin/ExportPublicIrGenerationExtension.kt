@@ -24,7 +24,9 @@ import org.jetbrains.kotlin.backend.wasm.ir2wasm.getRuntimeClass
 import org.jetbrains.kotlin.cli.common.messages.CompilerMessageSeverity
 import org.jetbrains.kotlin.cli.common.messages.MessageCollector
 import org.jetbrains.kotlin.descriptors.DescriptorVisibilities
+import org.jetbrains.kotlin.descriptors.InlineClassRepresentation
 import org.jetbrains.kotlin.ir.IrBuiltIns
+import org.jetbrains.kotlin.ir.IrElement
 import org.jetbrains.kotlin.ir.IrStatement
 import org.jetbrains.kotlin.ir.backend.js.utils.isJsExport
 import org.jetbrains.kotlin.ir.backend.js.utils.realOverrideTarget
@@ -37,6 +39,8 @@ import org.jetbrains.kotlin.ir.util.*
 import org.jetbrains.kotlin.ir.util.getArrayElementType
 import org.jetbrains.kotlin.ir.util.isNullable
 import org.jetbrains.kotlin.ir.visitors.IrElementTransformerVoid
+import org.jetbrains.kotlin.ir.visitors.IrVisitorVoid
+import org.jetbrains.kotlin.ir.visitors.acceptChildrenVoid
 import org.jetbrains.kotlin.name.ClassId
 import org.jetbrains.kotlin.name.FqName
 import org.jetbrains.kotlin.name.Name
@@ -44,7 +48,9 @@ import org.jetbrains.kotlin.name.Name
 class ExportPublicIrGenerationExtension(
     private val messageCollector: MessageCollector,
     private val exportPatterns: List<String>,
-    private val excludePatterns: List<String> = emptyList()
+    private val excludePatterns: List<String> = emptyList(),
+    /** whether Kotlin/JS compiles Long as a JavaScript bigint (-Xes-long-as-bigint); only then can Long be exported */
+    private val longAsBigInt: Boolean = false
 ) : IrGenerationExtension {
 
     companion object {
@@ -68,8 +74,18 @@ class ExportPublicIrGenerationExtension(
     private val exportableCache = mutableMapOf<Any, Boolean>()
     private lateinit var irBuiltIns: IrBuiltIns
 
+    /** the classes declared in the module being compiled, the only ones whose export this plug-in decides */
+    private val moduleClasses = mutableSetOf<IrClass>()
+
     override fun generate(moduleFragment: IrModuleFragment, pluginContext: IrPluginContext) {
         irBuiltIns = pluginContext.irBuiltIns
+        moduleFragment.acceptChildrenVoid(object : IrVisitorVoid() {
+            override fun visitElement(element: IrElement) = element.acceptChildrenVoid(this)
+            override fun visitClass(declaration: IrClass) {
+                moduleClasses += declaration
+                super.visitClass(declaration)
+            }
+        })
 
         messageCollector.report(
             CompilerMessageSeverity.INFO,
@@ -86,7 +102,8 @@ class ExportPublicIrGenerationExtension(
 
         val jsExportSymbol =
             pluginContext.finderForBuiltins().findConstructors(ClassId(FqName("kotlin.js"), Name.identifier("JsExport"))).first()
-        //messageCollector.report(CompilerMessageSeverity.INFO, "JsExport class: ${jsExportSymbol.signature}")
+        val jsExportIgnoreSymbol =
+            pluginContext.finderForBuiltins().findConstructors(ClassId(FqName("kotlin.js"), FqName("JsExport.Ignore"), false)).first()
 
         val exportVisitor = object : IrElementTransformerVoid() {
             private val <E : IrAnnotationContainer> List<E>.asLineSeparatedString
@@ -116,244 +133,288 @@ class ExportPublicIrGenerationExtension(
                         "give overloads distinct names with @JsName), or add '$qName' to exportPublic.excludePatterns."
                 }
 
+            private fun checkIfError(test: () -> Boolean, lazyMessage: () -> String): Boolean = checkIf(CompilerMessageSeverity.ERROR, test, lazyMessage)
+
             private fun checkIfInfo(test: () -> Boolean, lazyMessage: () -> String): Boolean =
                 checkIf(CompilerMessageSeverity.INFO, test, lazyMessage)
 
             private fun checkIfLog(test: () -> Boolean, lazyMessage: () -> String): Boolean =
                 checkIf(CompilerMessageSeverity.LOGGING, test, lazyMessage)
 
-            override fun visitClass(declaration: IrClass): IrStatement {
-                return try {
-                    messageCollector.report(
-                        CompilerMessageSeverity.LOGGING,
-                        "Checking class for export: ${declaration.kotlinFqName}"
-                    )
-                    val msg = "Will not export ${declaration.kotlinFqName},"
-                    when {
-                        checkIfLog(
-                            { declaration.isPublic.not() },
-                            { "$msg it is not a public class" }) -> super.visitClass(declaration)
+            override fun visitClass(declaration: IrClass): IrStatement = try {
+                messageCollector.report(
+                    CompilerMessageSeverity.LOGGING,
+                    "Checking class for export: ${declaration.kotlinFqName}"
+                )
+                val msg = "Will not export ${declaration.kotlinFqName},"
+                when {
+                    checkIfLog(
+                        { declaration.isPublic.not() },
+                        { "$msg it is not a public class" }) -> super.visitClass(declaration)
 
-                        checkIfInfo(
-                            { declaration.isDeprecated },
-                            { "$msg it is deprecated" }) -> super.visitClass(declaration)
-                        //checkIfLog({ declaration.isTopLevel.not() }, { "$msg it is not a top-level class" }) -> super.visitClass(declaration)
-                        checkIfInfo(
-                            { declaration.isJsExport() },
-                            { "$msg it is already exported by annotation" }) -> super.visitClass(declaration)
+                    checkIfInfo(
+                        { declaration.isDeprecated },
+                        { "$msg it is deprecated" }) -> super.visitClass(declaration)
+                    //checkIfLog({ declaration.isTopLevel.not() }, { "$msg it is not a top-level class" }) -> super.visitClass(declaration)
+                    checkIfInfo(
+                        { declaration.isJsExport() },
+                        { "$msg it is already exported by annotation" }) -> super.visitClass(declaration)
 
-                        checkIfInfo(
-                            { noPatternsOrMatchesOn(declaration.kotlinFqName.asString(), exportPatternsRegex).not() },
-                            { "$msg it is not matched by the glob filter" }) -> super.visitClass(declaration)
+                    checkIfInfo(
+                        { noPatternsOrMatchesOn(declaration.kotlinFqName.asString(), exportPatternsRegex).not() },
+                        { "$msg it is not matched by the glob filter" }) -> super.visitClass(declaration)
 
-                        checkIfInfo(
-                            { matchesAnyOf(declaration.kotlinFqName.asString(), excludePatternsRegex) },
-                            { "$msg it is matched by excludePatterns" }) -> super.visitClass(declaration)
+                    checkIfInfo(
+                        { matchesAnyOf(declaration.kotlinFqName.asString(), excludePatternsRegex) },
+                        { "$msg it is matched by excludePatterns" }) -> super.visitClass(declaration)
 
-                        checkIfNotExportable(declaration.kotlinFqName.asString(),
-                            { declaration.isExpect },
-                            { "$msg it is an 'expect' class" }) -> super.visitClass(declaration)
+                    checkIfNotExportable(declaration.kotlinFqName.asString(),
+                        { declaration.isExpect },
+                        { "$msg it is an 'expect' class" }) -> super.visitClass(declaration)
 
-                        checkIfNotExportable(declaration.kotlinFqName.asString(),
-                            { declaration.isExternal },
-                            { "$msg it is an 'external' class" }) -> super.visitClass(declaration)
+                    checkIfNotExportable(declaration.kotlinFqName.asString(),
+                        { declaration.isExternal },
+                        { "$msg it is an 'external' class" }) -> super.visitClass(declaration)
 
-                        checkIfNotExportable(declaration.kotlinFqName.asString(),
-                            { declaration.isValue },
-                            { "$msg it is a 'value' class" }) -> super.visitClass(declaration)
+                    checkIfError(
+                        { declaration.wrapsLongWithoutBigInt },
+                        {
+                            "$msg it is a 'value' class that wraps Long, and Long can be exported only as a JavaScript bigint." +
+                                "\n  To resolve this, add the compiler argument -Xes-long-as-bigint to this module and to every module " +
+                                "that links it, or add '${declaration.kotlinFqName}' to exportPublic.excludePatterns."
+                        }) -> super.visitClass(declaration)
 
-                        checkIfNotExportable(declaration.kotlinFqName.asString(),
-                            { declaration.isAnnotationClass },
-                            { "$msg it is an annotation class" }) -> super.visitClass(declaration)
+                    checkIfNotExportable(declaration.kotlinFqName.asString(),
+                        { declaration.isAnnotationClass },
+                        { "$msg it is an annotation class" }) -> super.visitClass(declaration)
 
-                        checkIfNotExportable(declaration.kotlinFqName.asString(),
-                            { declaration.nonExportableSuperTypes.isNotEmpty() },
-                            { "$msg it has superTypes that are not exportable ${declaration.nonExportableSuperTypes.asLineSeparatedString}" })
+                    checkIfNotExportable(declaration.kotlinFqName.asString(),
+                        { declaration.nonExportableSuperTypes.isNotEmpty() },
+                        { "$msg it has superTypes that are not exportable ${declaration.nonExportableSuperTypes.asLineSeparatedString}" })
+                    -> super.visitClass(declaration)
+
+                    checkIfNotExportable(declaration.kotlinFqName.asString(), { declaration.nonExportableConstructors.isNotEmpty() },
+                        { "$msg it has constructors that are not exportable ${declaration.nonExportableConstructors.asLineSeparatedString}" })
                         -> super.visitClass(declaration)
 
-                        checkIfNotExportable(declaration.kotlinFqName.asString(), { declaration.nonExportableConstructors.isNotEmpty() },
-                            { "$msg it has constructors that are not exportable ${declaration.nonExportableConstructors.asLineSeparatedString}" })
-                            -> super.visitClass(declaration)
+                    checkIfNotExportable(declaration.kotlinFqName.asString(), { declaration.nonExportableProperties.isNotEmpty() },
+                        { "$msg it has properties that are not exportable ${declaration.nonExportableProperties.asLineSeparatedString}" })
+                    -> super.visitClass(declaration)
 
-                        checkIfNotExportable(declaration.kotlinFqName.asString(), { declaration.nonExportableProperties.isNotEmpty() },
-                            { "$msg it has properties that are not exportable ${declaration.nonExportableProperties.asLineSeparatedString}" })
-                        -> super.visitClass(declaration)
+                    checkIfNotExportable(declaration.kotlinFqName.asString(), { declaration.nonExportableMethods.isNotEmpty() },
+                        { "$msg it has methods that are not exportable ${declaration.nonExportableMethods.asLineSeparatedString}" })
+                    -> super.visitClass(declaration)
 
-                        checkIfNotExportable(declaration.kotlinFqName.asString(), { declaration.nonExportableMethods.isNotEmpty() },
-                            { "$msg it has methods that are not exportable ${declaration.nonExportableMethods.asLineSeparatedString}" })
-                        -> super.visitClass(declaration)
+                    checkIfNotExportable(declaration.kotlinFqName.asString(), { declaration.overloadedMethods.isNotEmpty() },
+                        { "$msg it has overloaded methods which could cause a call ambiguity in JavaScript ${declaration.overloadedMethods.asLineSeparatedString}" })
+                    -> super.visitClass(declaration)
 
-                        checkIfNotExportable(declaration.kotlinFqName.asString(), { declaration.overloadedMethods.isNotEmpty() },
-                            { "$msg it has overloaded methods which could cause a call ambiguity in JavaScript ${declaration.overloadedMethods.asLineSeparatedString}" })
-                        -> super.visitClass(declaration)
-
-                        else -> {
-                            messageCollector.report(
-                                CompilerMessageSeverity.INFO,
-                                "Exporting: ${declaration.kotlinFqName}"
-                            )
-                            val cc = DeclarationIrBuilder(
-                                pluginContext,
-                                declaration.symbol
-                            ).irAnnotation(jsExportSymbol, emptyList())
-                            declaration.annotations += cc
-                            super.visitClass(declaration)
-                        }
+                    else -> {
+                        messageCollector.report(
+                            CompilerMessageSeverity.INFO,
+                            "Exporting: ${declaration.kotlinFqName}"
+                        )
+                        val cc = DeclarationIrBuilder(
+                            pluginContext,
+                            declaration.symbol
+                        ).irAnnotation(jsExportSymbol, emptyList())
+                        declaration.annotations += cc
+                        declaration.declarations.forEach { ignoreIfNotExportable(declaration, it) }
+                        super.visitClass(declaration)
                     }
-                } catch (t: Throwable) {
-                    messageCollector.report(
-                        CompilerMessageSeverity.ERROR,
-                        "Error exporting class : ${declaration.kotlinFqName} - $t"
-                    )
-                    super.visitClass(declaration)
                 }
+            } catch (t: Throwable) {
+                messageCollector.report(
+                    CompilerMessageSeverity.ERROR,
+                    "Error exporting class : ${declaration.kotlinFqName} - $t"
+                )
+                super.visitClass(declaration)
             }
 
-            override fun visitFunction(declaration: IrFunction): IrStatement {
-                return try {
-                    messageCollector.report(
-                        CompilerMessageSeverity.LOGGING,
-                        "Checking function for export: ${declaration.kotlinFqName}"
-                    )
-                    val msg = "Will not export ${declaration.kotlinFqName},"
-                    when {
-                        checkIfLog(
-                            { declaration.isPublic.not() },
-                            { "$msg it is not a public function" }) -> super.visitFunction(declaration)
+            /**
+             * Members of a class that the plug-in exports which @JsExport in source would reject. Through the plug-in the
+             * compiler does not reject them; it renames secondary constructors and leaves out extension properties without
+             * saying so. Instead, they are marked @JsExport.Ignore, with a warning, or with an info message when they match
+             * excludePatterns.
+             */
+            private fun ignoreIfNotExportable(owner: IrClass, member: IrDeclaration) {
+                val (qName, reason) = when {
+                    member is IrConstructor && member.isPublic && member.isIgnoredSecondaryConstructor ->
+                        "${owner.kotlinFqName}.<init>" to "a secondary constructor without @JsName"
 
-                        checkIfInfo(
-                            { declaration.isDeprecated },
-                            { "$msg it is deprecated" }) -> super.visitFunction(declaration)
+                    member is IrProperty && member.isPublic && member.isFakeOverride.not() && member.isExtension ->
+                        "${owner.kotlinFqName}.${member.name}" to "an extension property"
 
-                        checkIfLog(
-                            { declaration.isTopLevel.not() },
-                            { "$msg it is not a top-level function" }) -> super.visitFunction(declaration)
+                    member is IrProperty && member.isPublic && member.isFakeOverride.not() && member.type.usesNonExportedValueClass ->
+                        "${owner.kotlinFqName}.${member.name}" to "of a 'value' class type that is not exported"
 
-                        checkIfInfo(
-                            { declaration.isJsExport() },
-                            { "$msg it is already exported by annotation" }) -> super.visitFunction(declaration)
+                    member is IrSimpleFunction && member.isPublic && member.usesNonExportedValueClass ->
+                        "${owner.kotlinFqName}.${member.name}" to "using a 'value' class type that is not exported"
 
-                        checkIfInfo(
-                            { noPatternsOrMatchesOn(declaration.kotlinFqName.asString(), exportPatternsRegex).not() },
-                            { "$msg not matched by the glob filter" }) -> super.visitFunction(declaration)
-
-                        checkIfInfo(
-                            { matchesAnyOf(declaration.kotlinFqName.asString(), excludePatternsRegex) },
-                            { "$msg it is matched by excludePatterns" }) -> super.visitFunction(declaration)
-
-                        checkIfNotExportable(declaration.kotlinFqName.asString(),
-                            { declaration.isExpect },
-                            { "$msg it is an 'expect' function" }) -> super.visitFunction(declaration)
-
-                        checkIfNotExportable(declaration.kotlinFqName.asString(),
-                            { declaration.isExternal },
-                            { "$msg it is an 'external' function" }) -> super.visitFunction(declaration)
-
-                        checkIfNotExportable(declaration.kotlinFqName.asString(),
-                            { declaration.isInline },
-                            { "$msg it is an 'inline' function" }) -> super.visitFunction(declaration)
-
-                        checkIfNotExportable(declaration.kotlinFqName.asString(),
-                            { declaration.returnType.isExportable.not() },
-                            { "$msg it has a non-exportable return type" }) -> super.visitFunction(declaration)
-
-                        checkIfNotExportable(declaration.kotlinFqName.asString(),
-                            { null != declaration.dispatchReceiverParameter && declaration.dispatchReceiverParameter!!.type.isExportable.not() },
-                            { "$msg it has a non-exportable dispatch receiver parameter" }) -> super.visitFunction(
-                            declaration
-                        )
-
-                        checkIfNotExportable(declaration.kotlinFqName.asString(),
-                            //{ null != declaration.extensionReceiverParameter && declaration.extensionReceiverParameter!!.type.isExportable.not() },
-                            { declaration.hasShape(extensionReceiver = true) && declaration.parameters.first { it.kind== IrParameterKind.ExtensionReceiver}.type.isExportable.not() },
-                            { "$msg it has a non-exportable extension receiver parameter" }) -> super.visitFunction(declaration)
-
-                        checkIfNotExportable(declaration.kotlinFqName.asString(),
-                            { declaration.parameters.all { it.type.isExportable }.not() },
-                            { "$msg it has a non-exportable parameter" }) -> super.visitFunction(declaration)
-
-                        else -> {
-                            messageCollector.report(
-                                CompilerMessageSeverity.INFO,
-                                "Exporting: ${declaration.signatureString}"
-                            )
-                            val cc = DeclarationIrBuilder(pluginContext, declaration.symbol).irAnnotation(
-                                jsExportSymbol,
-                                emptyList()
-                            )
-                            declaration.annotations += cc
-                            super.visitFunction(declaration)
-                        }
-                    }
-                } catch (t: Throwable) {
-                    messageCollector.report(
-                        CompilerMessageSeverity.ERROR,
-                        "Error exporting function : ${declaration.kotlinFqName} - $t"
-                    )
-                    super.visitFunction(declaration)
+                    else -> return
                 }
+                val msg = "Will not export ${(member as IrAnnotationContainer).signatureString}, it is $reason"
+                if (matchesAnyOf(qName, excludePatternsRegex)) {
+                    messageCollector.report(CompilerMessageSeverity.INFO, "$msg; it is matched by excludePatterns")
+                } else {
+                    messageCollector.report(
+                        CompilerMessageSeverity.STRONG_WARNING,
+                        "$msg\n  To resolve this, change the code so that it can be exported, or add '$qName' to exportPublic.excludePatterns."
+                    )
+                }
+                (member as IrMutableAnnotationContainer).annotations +=
+                    DeclarationIrBuilder(pluginContext, (member as IrSymbolOwner).symbol).irAnnotation(jsExportIgnoreSymbol, emptyList())
             }
 
-            override fun visitProperty(declaration: IrProperty): IrStatement {
-                return try {
-                    messageCollector.report(
-                        CompilerMessageSeverity.LOGGING,
-                        "Checking property for export: ${declaration.kotlinFqName}"
+            override fun visitFunction(declaration: IrFunction): IrStatement = try {
+                messageCollector.report(
+                    CompilerMessageSeverity.LOGGING,
+                    "Checking function for export: ${declaration.kotlinFqName}"
+                )
+                val msg = "Will not export ${declaration.kotlinFqName},"
+                when {
+                    checkIfLog(
+                        { declaration.isPublic.not() },
+                        { "$msg it is not a public function" }) -> super.visitFunction(declaration)
+
+                    checkIfInfo(
+                        { declaration.isDeprecated },
+                        { "$msg it is deprecated" }) -> super.visitFunction(declaration)
+
+                    checkIfLog(
+                        { declaration.isTopLevel.not() },
+                        { "$msg it is not a top-level function" }) -> super.visitFunction(declaration)
+
+                    checkIfLog(
+                        { true == (declaration as? IrSimpleFunction)?.correspondingPropertySymbol?.owner?.type?.usesNonExportedValueClass },
+                        { "$msg it is an accessor of a property of a 'value' class type that is not exported" }) -> super.visitFunction(declaration)
+
+                    checkIfInfo(
+                        { declaration.isJsExport() },
+                        { "$msg it is already exported by annotation" }) -> super.visitFunction(declaration)
+
+                    checkIfInfo(
+                        { noPatternsOrMatchesOn(declaration.kotlinFqName.asString(), exportPatternsRegex).not() },
+                        { "$msg not matched by the glob filter" }) -> super.visitFunction(declaration)
+
+                    checkIfInfo(
+                        { matchesAnyOf(declaration.kotlinFqName.asString(), excludePatternsRegex) },
+                        { "$msg it is matched by excludePatterns" }) -> super.visitFunction(declaration)
+
+                    checkIfNotExportable(declaration.kotlinFqName.asString(),
+                        { declaration.isExpect },
+                        { "$msg it is an 'expect' function" }) -> super.visitFunction(declaration)
+
+                    checkIfNotExportable(declaration.kotlinFqName.asString(),
+                        { declaration.isExternal },
+                        { "$msg it is an 'external' function" }) -> super.visitFunction(declaration)
+
+                    checkIfNotExportable(declaration.kotlinFqName.asString(),
+                        { declaration.isInline },
+                        { "$msg it is an 'inline' function" }) -> super.visitFunction(declaration)
+
+                    checkIfNotExportable(declaration.kotlinFqName.asString(),
+                        { declaration.returnType.isExportable.not() },
+                        { "$msg it has a non-exportable return type" }) -> super.visitFunction(declaration)
+
+                    checkIfNotExportable(declaration.kotlinFqName.asString(),
+                        { null != declaration.dispatchReceiverParameter && declaration.dispatchReceiverParameter!!.type.isExportable.not() },
+                        { "$msg it has a non-exportable dispatch receiver parameter" }) -> super.visitFunction(
+                        declaration
                     )
-                    val msg = "Will not export ${declaration.kotlinFqName}, it is"
-                    when {
-                        checkIfLog(
-                            { declaration.isPublic.not() },
-                            { "$msg not a public property" }) -> super.visitProperty(declaration)
 
-                        checkIfInfo(
-                            { declaration.isDeprecated },
-                            { "$msg deprecated" }) -> super.visitProperty(declaration)
+                    checkIfNotExportable(declaration.kotlinFqName.asString(),
+                        //{ null != declaration.extensionReceiverParameter && declaration.extensionReceiverParameter!!.type.isExportable.not() },
+                        { declaration.parameters.any { it.kind == IrParameterKind.ExtensionReceiver && it.type.isExportable.not() } },
+                        { "$msg it has a non-exportable extension receiver parameter" }) -> super.visitFunction(declaration)
 
-                        checkIfLog(
-                            { declaration.isTopLevel.not() },
-                            { "$msg not a top-level property" }) -> super.visitProperty(declaration)
+                    checkIfNotExportable(declaration.kotlinFqName.asString(),
+                        { declaration.parameters.all { it.type.isExportable }.not() },
+                        { "$msg it has a non-exportable parameter" }) -> super.visitFunction(declaration)
 
-                        checkIfInfo(
-                            { declaration.isJsExport() },
-                            { "$msg already exported by annotation" }) -> super.visitProperty(declaration)
-
-                        checkIfInfo({ declaration.isExpect }, { "$msg an 'expect' property" }) -> super.visitProperty(
-                            declaration
+                    else -> {
+                        messageCollector.report(
+                            CompilerMessageSeverity.INFO,
+                            "Exporting: ${declaration.signatureString}"
                         )
-
-                        checkIfInfo(
-                            { declaration.isExternal },
-                            { "$msg an 'external' property" }) -> super.visitProperty(declaration)
-
-                        checkIfInfo(
-                            { noPatternsOrMatchesOn(declaration.kotlinFqName.asString(), exportPatternsRegex).not() },
-                            { "$msg not matched by the glob filter" }) -> super.visitProperty(declaration)
-
-                        checkIfInfo(
-                            { matchesAnyOf(declaration.kotlinFqName.asString(), excludePatternsRegex) },
-                            { "$msg matched by excludePatterns" }) -> super.visitProperty(declaration)
-
-                        else -> {
-                            messageCollector.report(
-                                CompilerMessageSeverity.INFO,
-                                "Exporting: ${declaration.signatureString}"
-                            )
-                            val cc = DeclarationIrBuilder(
-                                pluginContext,
-                                declaration.symbol
-                            ).irAnnotation(jsExportSymbol, emptyList())
-                            declaration.annotations += cc
-                            super.visitProperty(declaration)
-                        }
+                        val cc = DeclarationIrBuilder(pluginContext, declaration.symbol).irAnnotation(
+                            jsExportSymbol,
+                            emptyList()
+                        )
+                        declaration.annotations += cc
+                        super.visitFunction(declaration)
                     }
-                } catch (t: Throwable) {
-                    messageCollector.report(
-                        CompilerMessageSeverity.ERROR,
-                        "Error exporting property : ${declaration.kotlinFqName} - $t"
-                    )
-                    super.visitProperty(declaration)
                 }
+            } catch (t: Throwable) {
+                messageCollector.report(
+                    CompilerMessageSeverity.ERROR,
+                    "Error exporting function : ${declaration.kotlinFqName} - $t"
+                )
+                super.visitFunction(declaration)
+            }
+
+            override fun visitProperty(declaration: IrProperty): IrStatement = try {
+                messageCollector.report(
+                    CompilerMessageSeverity.LOGGING,
+                    "Checking property for export: ${declaration.kotlinFqName}"
+                )
+                val msg = "Will not export ${declaration.kotlinFqName}, it is"
+                when {
+                    checkIfLog(
+                        { declaration.isPublic.not() },
+                        { "$msg not a public property" }) -> super.visitProperty(declaration)
+
+                    checkIfInfo(
+                        { declaration.isDeprecated },
+                        { "$msg deprecated" }) -> super.visitProperty(declaration)
+
+                    checkIfLog(
+                        { declaration.isTopLevel.not() },
+                        { "$msg not a top-level property" }) -> super.visitProperty(declaration)
+
+                    checkIfInfo(
+                        { declaration.isJsExport() },
+                        { "$msg already exported by annotation" }) -> super.visitProperty(declaration)
+
+                    checkIfInfo({ declaration.isExpect }, { "$msg an 'expect' property" }) -> super.visitProperty(
+                        declaration
+                    )
+
+                    checkIfInfo(
+                        { declaration.isExternal },
+                        { "$msg an 'external' property" }) -> super.visitProperty(declaration)
+
+                    checkIfInfo(
+                        { noPatternsOrMatchesOn(declaration.kotlinFqName.asString(), exportPatternsRegex).not() },
+                        { "$msg not matched by the glob filter" }) -> super.visitProperty(declaration)
+
+                    checkIfInfo(
+                        { matchesAnyOf(declaration.kotlinFqName.asString(), excludePatternsRegex) },
+                        { "$msg matched by excludePatterns" }) -> super.visitProperty(declaration)
+
+                    checkIfNotExportable(declaration.kotlinFqName.asString(),
+                        { declaration.type.usesNonExportedValueClass },
+                        { "$msg of a 'value' class type that is not exported" }) -> super.visitProperty(declaration)
+
+                    else -> {
+                        messageCollector.report(
+                            CompilerMessageSeverity.INFO,
+                            "Exporting: ${declaration.signatureString}"
+                        )
+                        val cc = DeclarationIrBuilder(
+                            pluginContext,
+                            declaration.symbol
+                        ).irAnnotation(jsExportSymbol, emptyList())
+                        declaration.annotations += cc
+                        super.visitProperty(declaration)
+                    }
+                }
+            } catch (t: Throwable) {
+                messageCollector.report(
+                    CompilerMessageSeverity.ERROR,
+                    "Error exporting property : ${declaration.kotlinFqName} - $t"
+                )
+                super.visitProperty(declaration)
             }
         }
         moduleFragment.transform(exportVisitor, null)
@@ -376,7 +437,8 @@ class ExportPublicIrGenerationExtension(
                 this.isExternal -> false
                 null != this.getter?.dispatchReceiverParameter && this.getter?.dispatchReceiverParameter!!.type.isExportable.not() -> false
 //                null != this.getter?.extensionReceiverParameter && this.getter?.extensionReceiverParameter!!.type.isExportable.not() -> false
-                true==this.getter?.hasShape(extensionReceiver = true) && true == this.getter?.parameters?.first{it.kind== IrParameterKind.ExtensionReceiver }?.type?.isExportable?.not() -> false
+                true == this.getter?.parameters?.any { it.kind == IrParameterKind.ExtensionReceiver && it.type.isExportable.not() } -> false
+                this.type.usesNonExportedValueClass -> false
                 else -> true //this.type.isExportable
             }
         } catch (t: Throwable) {
@@ -405,7 +467,7 @@ class ExportPublicIrGenerationExtension(
                 this.returnType.isExportable.not() -> false
                 null != this.dispatchReceiverParameter && this.dispatchReceiverParameter!!.type.isExportable.not() -> false
                 //null != this.extensionReceiverParameter && this.extensionReceiverParameter!!.type.isExportable.not() -> false
-                this.hasShape(extensionReceiver = true) && this.parameters.first{it.kind== IrParameterKind.ExtensionReceiver }.type.isExportable.not() -> false
+                this.parameters.any { it.kind == IrParameterKind.ExtensionReceiver && it.type.isExportable.not() } -> false
                 else -> this.parameters.all { it.type.isExportable }
             }
         } catch (t: Throwable) {
@@ -422,7 +484,6 @@ class ExportPublicIrGenerationExtension(
                 this.isJsExport() -> true
                 this.isExpect -> false
                 this.isExternal -> false
-                this.isValue -> false
                 this.isAnnotationClass -> false
                 this.isAnonymousObject -> false
                 this.isEnumClass -> true //false
@@ -438,7 +499,7 @@ class ExportPublicIrGenerationExtension(
                 false -> {
                     exportableCache[this] = true // top stop recursion & stop type from making itself not exportable
                     val exportable = when {
-                        this.isValue -> false
+                        this.wrapsLongWithoutBigInt -> false
                         this.typeWith().isBuiltInExportable -> true
                         this.isPotentiallyExportable.not() -> false
                         this.nonExportableSuperTypes.isNotEmpty() -> false
@@ -475,6 +536,7 @@ class ExportPublicIrGenerationExtension(
         get() =
             this.properties
                 .filter { it.isPublic }
+                .filter { (it.isFakeOverride.not() && (it.isExtension || it.type.usesNonExportedValueClass)).not() } // not exported, see ignoreIfNotExportable
                 .filter {
                     try {
                         if (it.getter?.realOverrideTarget?.parentAsClass?.typeWith()?.isBuiltInExportable == true) {
@@ -494,6 +556,7 @@ class ExportPublicIrGenerationExtension(
     private val IrClass.nonExportableConstructors: List<IrConstructor>
         get() = this.constructors
             .filter { it.isPublic }
+            .filter { it.isIgnoredSecondaryConstructor.not() } // not exported, see ignoreIfNotExportable
             .filter {
                 it.isExportable.not()
             }.toList()
@@ -502,6 +565,7 @@ class ExportPublicIrGenerationExtension(
         get() =
             this.functions
                 .filter { it.isPublic }
+                .filter { it.usesNonExportedValueClass.not() } // not exported, see ignoreIfNotExportable
                 .filter {
                     try {
                         //messageCollector.report(CompilerMessageSeverity.STRONG_WARNING, "*** ${it.signatureString} real target isExportable ${it.realOverrideTarget.parentAsClass.isExportable}")
@@ -584,6 +648,7 @@ class ExportPublicIrGenerationExtension(
                     val exportable = when {
                         //this.isTypeParameter() -> true
                         this.hasStarProjections -> false
+                        this.usesNonExportedValueClass -> false
                         this.isBuiltInExportable -> true
                         this.isJsExport() -> true
                         this.isDynamic() -> true
@@ -594,6 +659,50 @@ class ExportPublicIrGenerationExtension(
                     exportable
                 }
             }
+        }
+
+    private val IrConstructor.isIgnoredSecondaryConstructor: Boolean
+        get() = this.isPrimary.not() && this.hasAnnotation(jsNameFqName).not()
+
+    /** a declared (not inherited) method whose return or parameter types use a 'value' class that is not exported */
+    private val IrSimpleFunction.usesNonExportedValueClass: Boolean
+        get() = this.isFakeOverride.not() && (
+            this.returnType.usesNonExportedValueClass ||
+                this.parameters.any { IrParameterKind.DispatchReceiver != it.kind && it.type.usesNonExportedValueClass }
+            )
+
+    private val IrProperty.isExtension: Boolean
+        get() = true == this.getter?.parameters?.any { it.kind == IrParameterKind.ExtensionReceiver }
+
+    private val IrClass.wrapsLongWithoutBigInt: Boolean
+        get() = this.isValue && longAsBigInt.not() &&
+            true == (this.valueClassRepresentation as? InlineClassRepresentation<IrSimpleType>)?.underlyingType?.let { it.makeNotNull().isLong() }
+
+    /**
+     * A 'value' class of the module being compiled that will not be exported. JavaScript gets its underlying value, so
+     * a declaration with this type would have the wrong type in the generated TypeScript (the class's exported
+     * interfaces, while JavaScript gets, for example, a string). Value classes of other modules are not checked:
+     * the generated TypeScript gives them the type 'any'.
+     */
+    private val IrType.usesNonExportedValueClass: Boolean
+        get() {
+            val cls = this.classOrNull?.owner
+            val self = null != cls && cls.isValue && cls in moduleClasses && cls.willBeExported.not()
+            return self || ((this as? IrSimpleType)?.arguments?.any { true == (it as? IrTypeProjection)?.type?.usesNonExportedValueClass } ?: false)
+        }
+
+    /** whether the class is exported, by annotation or by this plug-in; the same tests as in visitClass, without the messages */
+    private val IrClass.willBeExported: Boolean
+        get() = when {
+            this.isJsExport() -> true
+            this.isPublic.not() -> false
+            this.isDeprecated -> false
+            noPatternsOrMatchesOn(this.kotlinFqName.asString(), exportPatternsRegex).not() -> false
+            matchesAnyOf(this.kotlinFqName.asString(), excludePatternsRegex) -> false
+            this.isExpect || this.isExternal || this.isAnnotationClass -> false
+            this.isExportable.not() -> false
+            this.overloadedMethods.isNotEmpty() -> false
+            else -> true
         }
 
     private val IrType.hasStarProjections: Boolean
