@@ -131,7 +131,7 @@ class ExportPublicFunctionalTest {
 
     /** Not exportable to JavaScript; each is skipped with a warning. */
     private val notExportable = listOf(
-        "ValueClass", "OverloadedMeths", "NonExpMeth", "WithStarProjectionFuncParam", "KotlinxReflect",
+        "OverloadedMeths", "NonExpMeth", "WithStarProjectionFuncParam", "KotlinxReflect",
         "functionWithNonExportableParameter", "functionWithNonExportableExtensionReceiverParameter",
     )
 
@@ -150,6 +150,7 @@ class ExportPublicFunctionalTest {
             "APublicClass", "InnerClass", "AlreadyExportedClass", "AnObject", "AnEnum", "EnumProp", "WithNullableProp",
             "AException", "AThrowable", "AnAbstractClass", "WithAbstractProp", "WithInternalProperty",
             "OverloadedPrivateMeths", "WithTypeParameter", "IA", "IB", "expectedFunction", "withDynamic",
+            "ValueClass", "WithVClsConstructor",
         )
         exported.forEach { assertTrue(declaredIn(dts, it), "$it must be exported:\n$dts") }
         listOf("APrivateClass", "AnInternalClass").forEach { assertFalse(declaredIn(dts, it), "$it is not public:\n$dts") }
@@ -208,6 +209,93 @@ class ExportPublicFunctionalTest {
         )
         assertContains(dts, "class Greeter")
         assertFalse("class Other" in dts, "test.other.Other is excluded:\n$dts")
+    }
+
+    /** Compiles the value-class sources (src/functionalTest/resources/value-classes) as ES modules. */
+    private fun compileValueClasses(extraConfig: String = "", source: String = resource("value-classes/jsMain.kt"), expectFailure: Boolean = false):
+        Pair<org.gradle.testkit.runner.BuildResult, String> {
+        val build = TestBuild(dir)
+        build.file("build.gradle.kts").writeText(
+            """
+            plugins {
+                kotlin("multiplatform") version "${TestBuild.kotlinVersion}"
+                id("$id") version "${TestBuild.pluginVersion}"
+            }
+            kotlin {
+                js {
+                    nodejs()
+                    useEsModules()
+                    binaries.library()
+                    generateTypeScriptDefinitions()
+                }
+            }
+            exportPublic {
+                excludePatterns.set(listOf("test.vc.Hidden"))
+            }
+            $extraConfig
+            """.trimIndent()
+        )
+        build.file("src/jsMain/kotlin/test/vc/jsMain.kt").writeText(source)
+        val args = arrayOf("compileProductionLibraryKotlinJs", "-x", "jsProductionLibraryValidateGeneratedByCompilerTypeScript")
+        val result = if (expectFailure) build.buildAndFail(*args) else build.build(*args)
+        val dts = dir.walkTopDown().filter { it.isFile && it.name.endsWith(".d.mts") }.joinToString("\n") { it.readText() }
+        return result to dts
+    }
+
+    /**
+     * Value classes are exported like other classes, so JavaScript gets objects of the exported class, not the
+     * underlying value. The compiled module is run with Node.js (node on the PATH) by value-classes/check.mjs.
+     */
+    @Test
+    fun exports_value_classes_as_classes() {
+        val (result, dts) = compileValueClasses()
+        assertFalse("Error exporting" in result.output, "the plug-in reported an error:\n${result.output}")
+
+        assertContains(dts, "export declare class SimpleName implements PossiblyQualifiedName, PublicValueType {")
+        assertContains(dts, "get name(): SimpleName;")
+        assertContains(dts, "get nameN(): Nullable<SimpleName>;")
+        assertContains(dts, "get names(): KtList<SimpleName>;")
+        assertContains(dts, "export declare function roundTrip(n: SimpleName): SimpleName;")
+
+        // members that @JsExport in source would reject: not exported, with a warning
+        assertFalse("new_test_vc_SimpleName" in dts, "a secondary constructor without @JsName must not be exported:\n$dts")
+        assertFalse("shout" in dts, "an extension property must not be exported:\n$dts")
+        assertContains(result.output, "it is a secondary constructor without @JsName")
+        assertContains(result.output, "add 'test.vc.SimpleName.<init>' to exportPublic.excludePatterns")
+        assertContains(result.output, "add 'test.vc.SimpleName.Companion.shout' to exportPublic.excludePatterns")
+
+        // a value class that is not exported, and so neither is what uses it: TypeScript would get the wrong type
+        assertFalse(declaredIn(dts, "Hidden"), "test.vc.Hidden is excluded:\n$dts")
+        assertFalse(declaredIn(dts, "hiddenOf"), "hiddenOf uses a value class that is not exported:\n$dts")
+        assertContains(result.output, "add 'test.vc.hiddenOf' to exportPublic.excludePatterns")
+
+        val module = dir.walkTopDown().single { it.isFile && it.name == "test-build.mjs" && "productionLibrary" in it.path }
+        val check = dir.resolve("check.mjs").also { it.writeText(resource("value-classes/check.mjs")) }
+        val node = ProcessBuilder("node", check.absolutePath, module.absolutePath).redirectErrorStream(true).start()
+        val nodeOutput = node.inputStream.bufferedReader().readText()
+        assertTrue(0 == node.waitFor(), "the JavaScript check failed:\n$nodeOutput")
+        assertContains(nodeOutput, "value classes OK")
+    }
+
+    /** A value class that wraps Long can be exported only as a bigint (-Xes-long-as-bigint); without it the build fails. */
+    @Test
+    fun a_value_class_that_wraps_Long_needs_bigint() {
+        val source = "package test.vc\nvalue class Id(val value: Long)\n"
+        val (failed, _) = compileValueClasses(source = source, expectFailure = true)
+        assertContains(failed.output, "Will not export test.vc.Id, it is a 'value' class that wraps Long")
+        assertContains(failed.output, "-Xes-long-as-bigint")
+
+        val (result, dts) = compileValueClasses(
+            """
+            kotlin {
+                js { compilerOptions { freeCompilerArgs.add("-Xes-long-as-bigint") } }
+            }
+            """.trimIndent(),
+            source = source
+        )
+        assertFalse("wraps Long" in result.output, result.output)
+        assertContains(dts, "export declare class Id {")
+        assertContains(dts, "get value(): bigint;")
     }
 
     private fun resource(path: String): String =
