@@ -7,6 +7,29 @@
 # id = "GHSA-xxxx-xxxx-xxxx"
 # reason = "Only in the Dokka documentation tool's classpath; not in the published plug-ins."
 
+# Not a finding of the scan, recorded here with the owner's agreement (DEP-05): the Gradle 9.5.0
+# distribution (gradle/wrapper/gradle-wrapper.properties) bundles its own bcprov 1.84, which the scan
+# cannot see, and GHSA-cggx-vw4r-j93f (CVE-2026-12860, fixed in 1.85) is in that version. The flaw is in
+# RSADigestSigner: an RSA PKCS#1 signature whose DigestInfo leaves out the NULL parameters is accepted
+# without checking the last two bytes of the hash. Dependency verification does reach that code: it
+# checks the PGP signatures of downloaded artefacts with bcpg's Bc provider, which uses RSADigestSigner
+# for RSA keys. Signing does not (it only creates signatures). It cannot be used in practice here: a
+# forged signature would still need either the publisher's private key or another file whose hash
+# matches a signed hash in all but its last two bytes (at least 144 bits of SHA-1, 240 of SHA-256),
+# and the artefacts without a trusted key are checked by SHA-256 checksum only. Two more advisories fixed
+# in 1.85 are in that copy. GHSA-9pwp-9qqc-pr26 is in X.509 certificate path validation (name
+# constraints), and OpenPGP signing and signature checks use no X.509 certificates. GHSA-qp49-qgx5-5m26 is
+# a nesting-depth bypass when parsing nested ASN.1 sequences (denial of service), and OpenPGP keys and
+# signatures contain none. None of this is in the published plug-ins. The fix comes with the next Gradle
+# upgrade (Gradle 9.9.3 bundles bcprov 1.86).
+#
+# The functional tests also run with the lowest supported Gradle version, 8.14.4, which bundles bcprov and
+# bcpg 1.78.1. Its dependency verification uses the same code in the same way, so the assessment above holds
+# for it too. The other advisories for 1.78.1 are in code that signature checks do not use: GOST CTR
+# encryption (GHSA-574f-3g2m-x479), LDAP certificate stores (GHSA-c3fc-8qff-9hwx), FrodoKEM
+# (GHSA-p93r-85wp-75v3) and decryption of PGP AEAD messages (GHSA-cj8j-37rh-8475). It only runs test builds:
+# nothing that is published is built with it. This copy stays while 8.14.4 is supported.
+
 [[IgnoredVulns]]
 id = "GHSA-72hv-8253-57qq"
 reason = "jackson-core 2.15.3, only in the Dokka plug-in and its HTML generator (build-time documentation). It reads only Dokka's own configuration from this build; no untrusted JSON. Not in the published plug-ins."
