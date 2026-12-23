@@ -11,6 +11,10 @@ cyclonedx = "3.6.1"
 # Static analysis (KMP-14). 2.0.0-alpha.6 is the detekt release built on Kotlin 2.4.10; 1.23.x analyses
 # with Kotlin 2.0.21.
 detekt = "2.0.0-alpha.6"
+# Raises the Bouncy Castle that the Kotlin Gradle plug-in uses for its optional PGP helper tasks (build only,
+# never published). Kotlin 2.4.10 asks for 1.84, which has GHSA-cggx-vw4r-j93f, GHSA-9pwp-9qqc-pr26 and
+# GHSA-qp49-qgx5-5m26. Remove it when a Kotlin upgrade asks for 1.85 or newer.
+bouncycastle = "1.85"
 # The lowest and the highest Gradle version that the plug-ins support (README, KMP-13). The functional
 # tests run with both; the Gradle distributions are verified like any other dependency.
 gradle-lowest = "8.14.4"
@@ -19,6 +23,10 @@ gradle-highest = "9.9.3"
 [libraries]
 kotlin-gradle-plugin = { module = "org.jetbrains.kotlin:kotlin-gradle-plugin", version.ref = "kotlin" }
 auto-service = { module = "com.google.auto.service:auto-service", version.ref = "autoService" }
+bouncycastle-bcpg = { module = "org.bouncycastle:bcpg-jdk18on", version.ref = "bouncycastle" }
+bouncycastle-bcpkix = { module = "org.bouncycastle:bcpkix-jdk18on", version.ref = "bouncycastle" }
+bouncycastle-bcprov = { module = "org.bouncycastle:bcprov-jdk18on", version.ref = "bouncycastle" }
+bouncycastle-bcutil = { module = "org.bouncycastle:bcutil-jdk18on", version.ref = "bouncycastle" }
 detekt-ktlint = { module = "dev.detekt:detekt-rules-ktlint-wrapper", version.ref = "detekt" }
 detekt-api = { module = "dev.detekt:detekt-api", version.ref = "detekt" }
 detekt-test = { module = "dev.detekt:detekt-test", version.ref = "detekt" }

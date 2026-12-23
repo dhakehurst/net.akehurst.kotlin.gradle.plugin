@@ -221,6 +221,17 @@ configure(subprojects.filter { it.name != "detekt-rules" }) {
         }
     }
 
+    // The Kotlin Gradle plug-in's optional PGP helper tasks use Bouncy Castle: raise it to a version without
+    // known vulnerabilities (DEP-05; see `bouncycastle` in the version catalogue). The configuration is not published.
+    configurations.named { "kotlinBouncyCastleConfiguration" == it }.configureEach {
+        listOf(
+            rootProject.libs.bouncycastle.bcpg,
+            rootProject.libs.bouncycastle.bcpkix,
+            rootProject.libs.bouncycastle.bcprov,
+            rootProject.libs.bouncycastle.bcutil,
+        ).forEach { dependencyConstraints.add(project.dependencies.constraints.create(it.get())) }
+    }
+
     // Functional tests (KMP-13): src/functionalTest runs real builds with Gradle TestKit, once with the
     // lowest and once with the highest supported Gradle version (gradle-lowest, gradle-highest in the
     // version catalogue). Each test build applies the plug-in as a user would, by id and version, from a
