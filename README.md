@@ -68,8 +68,8 @@ Some public declarations cannot be exported to JavaScript, for example an `inlin
 overloaded methods, or one whose constructor takes a function type. exportPublic skips each of them with a
 compiler warning that names it and says how to resolve it. With warnings as errors
 (`allWarningsAsErrors`) such a warning fails the build. Either change the code so that it can be exported (for
-example, give overloads distinct names with `@JsName`), or exclude the declaration, which then gets only an info
-message:
+example, give overloaded functions distinct names, or use `@JsName`), or exclude the declaration, which then gets
+only an info message:
 
 ```
 exportPublic {
