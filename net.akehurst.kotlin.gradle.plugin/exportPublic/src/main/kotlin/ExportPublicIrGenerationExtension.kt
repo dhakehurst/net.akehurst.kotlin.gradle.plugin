@@ -130,7 +130,7 @@ class ExportPublicIrGenerationExtension(
             private fun checkIfNotExportable(qName: String, test: () -> Boolean, lazyMessage: () -> String): Boolean =
                 checkIf(CompilerMessageSeverity.STRONG_WARNING, test) {
                     "${lazyMessage()}\n  To resolve this, change the code so that it can be exported (for example, " +
-                        "give overloads distinct names with @JsName), or add '$qName' to exportPublic.excludePatterns."
+                        "give overloaded functions distinct names, or use @JsName), or add '$qName' to exportPublic.excludePatterns."
                 }
 
             private fun checkIfError(test: () -> Boolean, lazyMessage: () -> String): Boolean = checkIf(CompilerMessageSeverity.ERROR, test, lazyMessage)

@@ -163,6 +163,7 @@ class ExportPublicFunctionalTest {
             assertContains(result.output, "Will not export test.exportPublic.$it,")
             assertContains(result.output, "add 'test.exportPublic.$it' to exportPublic.excludePatterns")
         }
+        assertContains(result.output, "give overloaded functions distinct names, or use @JsName")
     }
 
     /** With warnings as errors, a declaration that cannot be exported fails the build until it is excluded. */
