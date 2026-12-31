@@ -23,6 +23,26 @@
 // fails verification. Sources and javadoc jars are trusted by a rule in the verification file; the
 // metadata is recorded with checksums and keys. The IDE files go to ide-sources in the build directory, not into the
 // working tree.
+// IntelliJ IDEA also downloads the source zip of the Gradle version itself (gradle-<version>-src.zip)
+// from services.gradle.org ("Gradle distributions"); `idea` resolves it the same way, so its SHA-256
+// is recorded too. Gradle does not sign that zip, so the checksum is its only check.
+rootProject {
+    val gradleSources = buildscript.configurations.detachedConfiguration(
+        buildscript.dependencies.create("gradle:gradle:${gradle.gradleVersion}:src@zip"),
+    )
+    buildscript.repositories.ivy {
+        name = "Gradle distributions"
+        url = uri("https://services.gradle.org")
+        patternLayout { artifact("/distributions/[module]-[revision](-[classifier])(.[ext])") }
+        metadataSources { artifact() }
+        content { includeModule("gradle", "gradle") }
+    }
+    val ideGradleSources = tasks.register("ideGradleSources") {
+        doLast { gradleSources.resolve() }
+    }
+    tasks.matching { it.name == "idea" }.configureEach { dependsOn(ideGradleSources) }
+}
+
 allprojects {
     apply(plugin = "idea")
     val ideDir = layout.buildDirectory.dir("ide-sources")

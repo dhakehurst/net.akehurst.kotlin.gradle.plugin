@@ -209,6 +209,11 @@ their metadata is missing from the file and an IDE import fails verification. So
 (`*-sources.jar`, `*-javadoc.jar`) are trusted by a rule in the file without a checksum: only an IDE uses
 them, never a build classpath or a published jar. Their module metadata is verified like every other file.
 
+IntelliJ IDEA also downloads the source zip of the Gradle version itself (`gradle-<version>-src.zip`) from
+`https://services.gradle.org/distributions`. The `idea` task resolves it too, so its SHA-256 is recorded.
+Gradle does not sign this zip: after a Gradle upgrade, compare the new checksum with the `.sha256` file
+that Gradle publishes next to the zip (`gradle-<version>-src.zip.sha256`).
+
 The last step narrows each trusted PGP key to the exact component versions in the file. Without it,
 Gradle trusts a key for a whole group, and a new version from that group would be accepted without a
 recorded checksum.
